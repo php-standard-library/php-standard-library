@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.4.3
+
+### fixes
+
+- fix(io): end reading a TLS stream on Windows at the peer's close_notify, or at a read that fails, when PHP sets no EOF bit for it, as PHP before 8.4.27 and 8.5.12 does because it decides the bit from an `errno` that Winsock never resets; since 6.4.0, which reads that bit instead of calling `feof()`, reading such a stream to the end, as `readAll()` does, spun at full CPU until the cancellation token ended it (forever with the default token)
+
 ## 6.4.2
 
 ### fixes

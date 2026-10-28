@@ -78,6 +78,21 @@ final class CloseTest extends TestCase
         static::assertSame('end of stream', $end);
     }
 
+    public function testReadingToTheEndStopsAtThePeersClose(): void
+    {
+        [$client, $server] = self::connectPair();
+        $deadline = new Async\TimeoutCancellationToken(Duration::seconds(5));
+
+        // Closing sends close_notify, then closes the socket. On Windows, PHP before 8.4.27 and 8.5.12 set no EOF bit
+        // for the read that met the close_notify, nor for any later one, so reading to the end spun until the deadline.
+        $server->writeAll('pong', $deadline);
+        $server->close();
+
+        static::assertSame('pong', $client->readAll(cancellation: $deadline));
+        static::assertTrue($client->reachedEndOfDataSource());
+        $client->close();
+    }
+
     /**
      * @return array{TLS\StreamInterface, TLS\StreamInterface}
      */

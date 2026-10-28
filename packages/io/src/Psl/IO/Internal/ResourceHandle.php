@@ -25,9 +25,13 @@ use function stream_get_meta_data;
 use function stream_set_blocking;
 use function stream_set_read_buffer;
 use function stream_set_write_buffer;
+use function stream_socket_recvfrom;
 use function strlen;
 use function strpbrk;
 use function substr;
+
+use const PHP_OS_FAMILY;
+use const STREAM_PEEK;
 
 /**
  * @internal
@@ -466,7 +470,8 @@ class ResourceHandle implements
             $this->buffered -= strlen($result);
         }
 
-        if ('' === $result && $this->hasReachedNativeEof($this->stream)) {
+        $stream = $this->stream;
+        if ('' === $result && ($this->hasReachedNativeEof($stream) || $this->hasReachedUnreportedEof($stream))) {
             // On a TLS stream, `fread()` never returns false: a connection reset, or an error in the TLS layer,
             // returns nothing, sets the EOF bit and raises a warning (`ext/openssl/xp_ssl.c`: `php_openssl_sockop_io()`
             // returns 0 where a plain socket read returns -1). A socket read that reaches the end of the data cleanly
@@ -502,6 +507,29 @@ class ResourceHandle implements
         }
 
         return feof($stream);
+    }
+
+    /**
+     * Whether a TLS read that returned nothing reached the end of the data, or failed, while PHP set no EOF bit.
+     *
+     * On Windows, PHP before 8.4.27 and 8.5.12 decides the EOF bit of a TLS read from an `errno` that Winsock never
+     * resets (php-src commit 614c62872a), so a read that meets the peer's close_notify, or that fails, returns nothing
+     * without setting it, as does every later read of the socket, which stays readable. A read that failed raised a
+     * warning. Otherwise a peek of the raw socket, below the TLS layer, returns nothing once the peer has closed the
+     * connection; a peer that sent close_notify but keeps the connection open ends the data only when it closes it.
+     * Later versions set the bit; there, a read that returns nothing without it waits for the rest of a record, so the
+     * peek returns the next bytes, or fails while none have arrived.
+     *
+     * @param resource $stream
+     */
+    private function hasReachedUnreportedEof(mixed $stream): bool
+    {
+        /** @mago-expect analysis:redundant-logical-operation - PHP reports `crypto` only once crypto is enabled. */
+        if (PHP_OS_FAMILY !== 'Windows' || !$this->socket || !isset(stream_get_meta_data($stream)['crypto'])) {
+            return false;
+        }
+
+        return null !== error_get_last() || '' === @stream_socket_recvfrom($stream, 1, STREAM_PEEK);
     }
 
     /**
