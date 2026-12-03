@@ -132,8 +132,9 @@ final class ClientHelloInspectionTest extends TestCase
             $server = $listener->accept($deadline);
             $client->writeAll(substr($record, 0, self::STALLED_PREFIX_LENGTH), $deadline);
 
-            $token =
-                new CountingCancellationToken(new Async\TimeoutCancellationToken(Duration::milliseconds(self::STALL_MILLISECONDS)));
+            $token = new CountingCancellationToken(new Async\TimeoutCancellationToken(Duration::milliseconds(
+                self::STALL_MILLISECONDS,
+            )));
             $lazy = TLS\LazyAcceptor::default();
 
             $failure = null;

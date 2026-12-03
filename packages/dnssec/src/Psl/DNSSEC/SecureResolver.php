@@ -390,9 +390,11 @@ final readonly class SecureResolver implements ResolverInterface
             }
 
             foreach ($dnskeys as $key) {
-                if (self::normalizeName($key->name) === self::normalizeName($rrsig->signer)) {
-                    $ids[AnswerRrsets::id($rrsig->name, $rrsig->typeCovered)] = true;
+                if (self::normalizeName($key->name) !== self::normalizeName($rrsig->signer)) {
+                    continue;
                 }
+
+                $ids[AnswerRrsets::id($rrsig->name, $rrsig->typeCovered)] = true;
             }
         }
 
@@ -487,9 +489,11 @@ final readonly class SecureResolver implements ResolverInterface
         $verifiedSignatures = [];
         $rrsets = [];
         foreach ($answers as $record) {
-            if (!$record instanceof RRSIGRecord) {
-                $rrsets[AnswerRrsets::id($record->name, $record->kind)][] = $record;
+            if ($record instanceof RRSIGRecord) {
+                continue;
             }
+
+            $rrsets[AnswerRrsets::id($record->name, $record->kind)][] = $record;
         }
 
         foreach ($rrsets as $id => $rrset) {

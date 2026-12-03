@@ -34,10 +34,9 @@ HTML;
 $certFile = __DIR__ . '/certs/server.crt';
 $keyFile = __DIR__ . '/certs/server.key';
 
-$tlsConfig = TLS\ServerConfiguration::create(TLS\Certificate::create(
-    $certFile,
-    $keyFile,
-))->withMinimumVersion(TLS\Version::Tls12);
+$tlsConfig = TLS\ServerConfiguration::create(TLS\Certificate::create($certFile, $keyFile))->withMinimumVersion(
+    TLS\Version::Tls12,
+);
 
 $acceptor = new TLS\Acceptor($tlsConfig);
 $listener = TCP\listen('127.0.0.1', 3443, new TCP\ListenConfiguration(idleConnections: 1024));

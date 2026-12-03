@@ -762,7 +762,9 @@ final class SocketPoolTest extends TestCase
                 static::addToAssertionCount(1);
             }
 
-            $server = $listener->accept(new Async\TimeoutCancellationToken(Duration::milliseconds(self::SETTLE_TIMEOUT_MILLISECONDS)));
+            $server = $listener->accept(new Async\TimeoutCancellationToken(Duration::milliseconds(
+                self::SETTLE_TIMEOUT_MILLISECONDS,
+            )));
 
             try {
                 static::assertSame('', $server->readAll(

@@ -53,7 +53,6 @@ function upgrade_server(
 
     $sslContext = namespace\server_ssl_context($serverConfiguration);
 
-    /** @var array<string, mixed> $existing */
     $existing = stream_context_get_options($resource)['ssl'] ?? [];
     foreach ([
         'cafile',

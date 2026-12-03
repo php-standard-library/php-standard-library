@@ -319,17 +319,19 @@ final class NSECProofValidator
         }
 
         foreach ($nsecRecords as $nsec) {
-            if (self::nsecCoversName($nsec, $queryName)) {
-                if (
-                    in_array(RecordType::NS, $nsec->types, true)
-                    && !in_array(RecordType::SOA, $nsec->types, true)
-                    && str_ends_with(rtrim(strtolower($queryName), '.'), '.' . rtrim(strtolower($nsec->name), '.'))
-                ) {
-                    throw InvalidProofException::forDSNotProven($queryName);
-                }
-
-                return false;
+            if (!self::nsecCoversName($nsec, $queryName)) {
+                continue;
             }
+
+            if (
+                in_array(RecordType::NS, $nsec->types, true)
+                && !in_array(RecordType::SOA, $nsec->types, true)
+                && str_ends_with(rtrim(strtolower($queryName), '.'), '.' . rtrim(strtolower($nsec->name), '.'))
+            ) {
+                throw InvalidProofException::forDSNotProven($queryName);
+            }
+
+            return false;
         }
 
         throw $nsecRecords === []

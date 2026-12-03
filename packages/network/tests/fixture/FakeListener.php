@@ -73,8 +73,9 @@ final class FakeListener implements Network\ListenerInterface
     }
 
     #[Override]
-    public function accept(CancellationTokenInterface $cancellation = new NullCancellationToken()): Network\StreamInterface
-    {
+    public function accept(
+        CancellationTokenInterface $cancellation = new NullCancellationToken(),
+    ): Network\StreamInterface {
         if ($this->closed) {
             throw new Network\Exception\AlreadyStoppedException('Listener has been closed.');
         }

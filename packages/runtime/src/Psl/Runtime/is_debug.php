@@ -15,5 +15,5 @@ use const PHP_DEBUG;
  */
 function is_debug(): bool
 {
-    return 1 === PHP_DEBUG;
+    return true === PHP_DEBUG;
 }

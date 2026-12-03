@@ -1254,10 +1254,12 @@ final class TransportTest extends TestCase
             $h2->initialize();
             while (true) {
                 foreach ($h2->readEvent() as $event) {
-                    if ($event instanceof H2\Event\HeadersReceived) {
-                        $server->close();
-                        return;
+                    if (!$event instanceof H2\Event\HeadersReceived) {
+                        continue;
                     }
+
+                    $server->close();
+                    return;
                 }
             }
         });

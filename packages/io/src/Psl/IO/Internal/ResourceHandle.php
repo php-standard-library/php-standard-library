@@ -165,7 +165,6 @@ class ResourceHandle implements
             $this->buffered = $meta['unread_bytes'];
         }
 
-        /** @mago-expect analysis:redundant-null-coalesce */
         $this->blocks = ($meta['blocked'] ?? true) || ($meta['wrapper_type'] ?? '') === 'plainfile';
 
         if ($read) {
@@ -503,7 +502,7 @@ class ResourceHandle implements
             // `feof()`, ignore it while PHP still holds bytes in its buffer.
             $meta = stream_get_meta_data($stream);
 
-            return $meta['eof'] && 0 === $meta['unread_bytes'];
+            return ($meta['eof'] ?? true) && 0 === $meta['unread_bytes'];
         }
 
         return feof($stream);
@@ -524,7 +523,6 @@ class ResourceHandle implements
      */
     private function hasReachedUnreportedEof(mixed $stream): bool
     {
-        /** @mago-expect analysis:redundant-logical-operation - PHP reports `crypto` only once crypto is enabled. */
         if (PHP_OS_FAMILY !== 'Windows' || !$this->socket || !isset(stream_get_meta_data($stream)['crypto'])) {
             return false;
         }

@@ -156,7 +156,6 @@ final class Listener implements ListenerInterface
         null|Duration $handshakeTimeout = null,
         int $maxPendingHandshakes = self::DEFAULT_MAX_PENDING_HANDSHAKES,
     ) {
-        // @mago-expect analysis:redundant-comparison,impossible-condition,no-value - runtime guard for untyped callers
         if ($maxPendingHandshakes < 1) {
             throw new Network\Exception\InvalidArgumentException(sprintf(
                 'Expected $maxPendingHandshakes to be a positive integer, %d given.',

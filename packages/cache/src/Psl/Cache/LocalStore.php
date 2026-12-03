@@ -74,7 +74,6 @@ final class LocalStore implements StoreInterface
         private readonly int $maxSize = 1_000,
         null|Duration $cleanupInterval = null,
     ) {
-        // @mago-expect analysis:redundant-comparison,impossible-condition,no-value - runtime guard for untyped callers
         if ($maxSize < 1) {
             throw new Exception\InvalidArgumentException(sprintf(
                 'Expected $maxSize to be a positive integer, %d given.',

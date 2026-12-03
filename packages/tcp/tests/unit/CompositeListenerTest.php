@@ -455,7 +455,9 @@ final class CompositeListenerTest extends TestCase
 
         foreach ($calls as $call) {
             try {
-                $call->await(new Async\TimeoutCancellationToken(Duration::milliseconds(self::SETTLE_TIMEOUT_MILLISECONDS)));
+                $call->await(new Async\TimeoutCancellationToken(Duration::milliseconds(
+                    self::SETTLE_TIMEOUT_MILLISECONDS,
+                )));
 
                 static::fail('Expected AlreadyStoppedException to be thrown.');
             } catch (Network\Exception\AlreadyStoppedException) {

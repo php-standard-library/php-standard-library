@@ -44,7 +44,7 @@ final readonly class MessageId implements Stringable
      */
     public function __construct(string $id)
     {
-        if ($id === '') { // @mago-expect analysis:redundant-comparison,impossible-condition - runtime check
+        if ($id === '') {
             throw ParsingException::forInvalidMessageId($id);
         }
 

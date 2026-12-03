@@ -95,8 +95,8 @@ final readonly class MediaRange implements Stringable
             throw Exception\InvalidMediaTypeComponentException::forWeight($weight);
         }
 
-        $this->type = $type; // @mago-expect analysis:invalid-property-assignment-value
-        $this->subtype = $subtype; // @mago-expect analysis:invalid-property-assignment-value
+        $this->type = $type;
+        $this->subtype = $subtype;
         $this->parameters = $parameters ?? Parameters::default();
         $this->weight = $weight;
     }

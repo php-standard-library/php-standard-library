@@ -185,9 +185,11 @@ final class NSEC3ProofValidator
 
         $usable = [];
         foreach ($nsec3Records as $nsec3) {
-            if ($nsec3->flags === 0 || $nsec3->flags === 1) {
-                $usable[] = $nsec3;
+            if ($nsec3->flags !== 0 && $nsec3->flags !== 1) {
+                continue;
             }
+
+            $usable[] = $nsec3;
         }
 
         $covering = self::findCovering($usable, $hashEncoded);

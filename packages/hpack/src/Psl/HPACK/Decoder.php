@@ -55,12 +55,10 @@ final class Decoder
      */
     public function __construct(int $maxTableSize = 4_096, int $maxHeaderListSize = 16_384)
     {
-        // @mago-expect analysis:redundant-comparison,impossible-condition,no-value - runtime guard for untyped callers
         if ($maxTableSize < 0) {
             throw InvalidSizeException::forNegativeTableSize($maxTableSize);
         }
 
-        // @mago-expect analysis:redundant-comparison,impossible-condition,no-value - runtime guard for untyped callers
         if ($maxHeaderListSize < 0) {
             throw InvalidSizeException::forNegativeHeaderListSize($maxHeaderListSize);
         }
@@ -210,7 +208,6 @@ final class Decoder
      */
     public function resize(int $maxSize): void
     {
-        // @mago-expect analysis:redundant-comparison,impossible-condition,no-value - runtime guard for untyped callers
         if ($maxSize < 0) {
             throw InvalidSizeException::forNegativeTableSize($maxSize);
         }

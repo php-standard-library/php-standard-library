@@ -47,9 +47,12 @@ no-else-clause = { enabled = false }
 excludes = ["*/packages/**/tests/*", "docs/generate.php"]
 ignore = [
   { code = "possibly-static-access-on-interface", in = "packages/" },
-  { code = "unused-statement", in = ["docs"] },
+  { code = "unused-statement", in = "docs" },
   { code = "duplicate-definition", in = "docs" },
+  { code = "redundant-comparison", in = "docs" },
   { code = "redundant-type-comparison", in = "docs" },
+  { code = "docblock-type-contradiction", in = ["packages/", "docs/"] },
+  { code = "redundant-condition-given-docblock-type", in = ["packages/", "docs/"] },
 ]
 plugins = ["php-standard-library"]
 strict-list-index-checks = true

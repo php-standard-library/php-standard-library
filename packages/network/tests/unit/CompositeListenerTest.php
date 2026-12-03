@@ -610,7 +610,9 @@ final class CompositeListenerTest extends TestCase
         }
 
         try {
-            $accepting->await(new Async\TimeoutCancellationToken(Duration::milliseconds(self::SETTLE_TIMEOUT_MILLISECONDS)));
+            $accepting->await(new Async\TimeoutCancellationToken(Duration::milliseconds(
+                self::SETTLE_TIMEOUT_MILLISECONDS,
+            )));
 
             static::fail('Expected AlreadyStoppedException to be thrown.');
         } catch (Network\Exception\AlreadyStoppedException) {
@@ -703,7 +705,9 @@ final class CompositeListenerTest extends TestCase
         }
 
         try {
-            $accepting->await(new Async\TimeoutCancellationToken(Duration::milliseconds(self::SETTLE_TIMEOUT_MILLISECONDS)));
+            $accepting->await(new Async\TimeoutCancellationToken(Duration::milliseconds(
+                self::SETTLE_TIMEOUT_MILLISECONDS,
+            )));
 
             static::fail('Expected AlreadyStoppedException to be thrown.');
         } catch (Network\Exception\AlreadyStoppedException) {
@@ -742,7 +746,9 @@ final class CompositeListenerTest extends TestCase
         $listener->push($connection);
 
         try {
-            $accepting->await(new Async\TimeoutCancellationToken(Duration::milliseconds(self::SETTLE_TIMEOUT_MILLISECONDS)));
+            $accepting->await(new Async\TimeoutCancellationToken(Duration::milliseconds(
+                self::SETTLE_TIMEOUT_MILLISECONDS,
+            )));
 
             static::fail('Expected AlreadyStoppedException to be thrown.');
         } catch (Network\Exception\AlreadyStoppedException) {
@@ -766,7 +772,9 @@ final class CompositeListenerTest extends TestCase
         $this->cancelTheOnlyWaitingCall($composite, $listener);
 
         try {
-            $composite->accept(new Async\TimeoutCancellationToken(Duration::milliseconds(self::SETTLE_TIMEOUT_MILLISECONDS)));
+            $composite->accept(new Async\TimeoutCancellationToken(Duration::milliseconds(
+                self::SETTLE_TIMEOUT_MILLISECONDS,
+            )));
 
             static::fail('Expected the Error to be thrown.');
         } catch (Error $exception) {
@@ -803,7 +811,9 @@ final class CompositeListenerTest extends TestCase
         });
 
         try {
-            $accepting->await(new Async\TimeoutCancellationToken(Duration::milliseconds(self::SETTLE_TIMEOUT_MILLISECONDS)));
+            $accepting->await(new Async\TimeoutCancellationToken(Duration::milliseconds(
+                self::SETTLE_TIMEOUT_MILLISECONDS,
+            )));
 
             static::fail('Expected AlreadyStoppedException to be thrown.');
         } catch (Network\Exception\AlreadyStoppedException) {
@@ -862,7 +872,9 @@ final class CompositeListenerTest extends TestCase
         });
 
         try {
-            $accepting->await(new Async\TimeoutCancellationToken(Duration::milliseconds(self::SETTLE_TIMEOUT_MILLISECONDS)));
+            $accepting->await(new Async\TimeoutCancellationToken(Duration::milliseconds(
+                self::SETTLE_TIMEOUT_MILLISECONDS,
+            )));
 
             static::fail('Expected AlreadyStoppedException to be thrown.');
         } catch (Network\Exception\AlreadyStoppedException) {

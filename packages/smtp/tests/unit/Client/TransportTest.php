@@ -4276,6 +4276,7 @@ final class TransportTest extends TestCase
             $deadline = new Async\TimeoutCancellationToken(Duration::seconds(5));
             try {
                 while ('' !== $client->read(cancellation: $deadline)) {
+                    // @mago-expect lint:no-empty-loop
                     // Discard the rest of the ClientHello until the client closes the connection.
                 }
             } catch (Async\Exception\CancelledException) {

@@ -340,7 +340,7 @@ class Stream implements Network\StreamInterface
      */
     private static function discardUnreadBytes(mixed $stream): void
     {
-        if (stream_get_meta_data($stream)['blocked']) {
+        if (stream_get_meta_data($stream)['blocked'] ?? false) {
             return;
         }
 

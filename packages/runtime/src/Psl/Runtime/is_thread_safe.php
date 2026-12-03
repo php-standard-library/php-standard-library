@@ -15,5 +15,5 @@ use const PHP_ZTS;
  */
 function is_thread_safe(): bool
 {
-    return 1 === PHP_ZTS;
+    return true === PHP_ZTS;
 }

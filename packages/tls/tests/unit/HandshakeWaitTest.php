@@ -119,8 +119,9 @@ final class HandshakeWaitTest extends TestCase
         try {
             $client = TCP\connect('127.0.0.1', $listener->getLocalAddress()->port, cancellation: $deadline);
             $server = $listener->accept($deadline);
-            $token =
-                new CountingCancellationToken(new Async\TimeoutCancellationToken(Duration::milliseconds(self::SILENCE_MILLISECONDS)));
+            $token = new CountingCancellationToken(new Async\TimeoutCancellationToken(Duration::milliseconds(
+                self::SILENCE_MILLISECONDS,
+            )));
 
             $failure = null;
             try {

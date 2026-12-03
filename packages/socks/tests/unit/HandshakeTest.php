@@ -87,7 +87,7 @@ final class HandshakeTest extends TestCase
      */
     public function testAuthenticationReplyOfAnotherVersionIsRejected(): void
     {
-        $stream = new ScriptedStream("\x05\x02" . "\x99\x00" . "\x05\x00\x00\x01\x00\x00\x00\x00\x00\x00");
+        $stream = new ScriptedStream("\x05\x02\x99\x00\x05\x00\x00\x01\x00\x00\x00\x00\x00\x00");
 
         $failure = self::handshakeFailure($stream, new Socks\Configuration('localhost', 1080, 'user', 'pass'));
 
@@ -100,7 +100,7 @@ final class HandshakeTest extends TestCase
      */
     public function testConnectionReplyWithANonzeroReservedByteIsRejected(): void
     {
-        $stream = new ScriptedStream("\x05\x00" . "\x05\x00\x99\x01\x00\x00\x00\x00\x00\x00");
+        $stream = new ScriptedStream("\x05\x00\x05\x00\x99\x01\x00\x00\x00\x00\x00\x00");
 
         $failure = self::handshakeFailure($stream, new Socks\Configuration('localhost', 1080));
 

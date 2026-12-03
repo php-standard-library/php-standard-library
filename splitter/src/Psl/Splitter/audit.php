@@ -70,7 +70,9 @@ function audit(MonolithicRepository $monorepo, #[SensitiveParameter] string $tok
         headers: $headers,
     ));
 
-    $awaitables = Dict\from_keys($repos, static fn(string $repo): Async\Awaitable => Async\run(static fn(): array => Async\concurrently([
+    $awaitables = Dict\from_keys($repos, static fn(
+        string $repo,
+    ): Async\Awaitable => Async\run(static fn(): array => Async\concurrently([
         static fn() => $httpClient->send(new Message\Request(
             method: Message\METHOD_GET,
             url: URL\parse(Str\format('https://api.github.com/repos/%s/%s', $org, $repo)),

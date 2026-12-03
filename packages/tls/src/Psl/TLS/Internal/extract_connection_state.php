@@ -44,7 +44,7 @@ function extract_connection_state(mixed $stream, bool $server): TLS\ConnectionSt
      *  ...
      * } $crypto
      */
-    $crypto = $meta['crypto'];
+    $crypto = $meta['crypto'] ?? [];
 
     $version = match ($crypto['protocol'] ?? '') {
         'TLSv1' => TLS\Version::Tls10,

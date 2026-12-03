@@ -24,7 +24,5 @@ use function locale_get_default;
  */
 function create_intl_calendar(Timezone $timezone): IntlCalendar
 {
-    // The analyzer only knows the deprecated (year, month, day, hour, minute, second) signature of this constructor.
-    // @mago-expect analysis:invalid-argument,invalid-argument,too-few-arguments
     return new IntlGregorianCalendar(namespace\to_intl_timezone($timezone), locale_get_default());
 }

@@ -76,7 +76,9 @@ function fix(MonolithicRepository $monorepo, #[SensitiveParameter] string $token
         headers: $readHeaders,
     ));
 
-    $fetchAwaitables = Dict\from_keys($repos, static fn(string $repo): Async\Awaitable => Async\run(static fn(): array => Async\concurrently([
+    $fetchAwaitables = Dict\from_keys($repos, static fn(
+        string $repo,
+    ): Async\Awaitable => Async\run(static fn(): array => Async\concurrently([
         'settings' => static fn() => $httpClient->send(new Message\Request(
             method: Message\METHOD_GET,
             url: URL\parse(Str\format('https://api.github.com/repos/%s/%s', $org, $repo)),
@@ -161,7 +163,6 @@ function fix(MonolithicRepository $monorepo, #[SensitiveParameter] string $token
         $expectedTopicsSorted = Vec\sort(Vec\map($expectedKeywords, static fn(string $k): string => Str\Byte\lowercase(
             $k,
         )));
-        // @mago-expect analysis:impossible-type-comparison,impossible-type-comparison - FP!
         $needsTopics = $expectedTopicsSorted !== [] && $currentTopics !== $expectedTopicsSorted;
 
         $hasTagProtection = false;

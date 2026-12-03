@@ -29,7 +29,6 @@ function truncate(
     null|string $trimMarker = null,
     Encoding $encoding = Encoding::Utf8,
 ): string {
-    // @mago-expect analysis:redundant-comparison,impossible-condition - runtime guard for untyped callers
     if ($width < 0) {
         throw new Exception\InvalidArgumentException('$width must be a non-negative integer.');
     }

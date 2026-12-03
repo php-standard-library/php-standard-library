@@ -139,13 +139,14 @@ final class TransportConnectionFailureTest extends TestCase
         static::fail('send() succeeded although the connection was reset.');
     }
 
-    private static function readCommand(Network\StreamInterface $stream): string
+    private static function readCommand(Network\StreamInterface $stream): void
     {
         $command = '';
         while (!Byte\contains($command, "\r\n")) {
             $command .= $stream->read();
         }
 
-        return $command;
+        // Discard the command, we only care that it was read and the server is ready for the next one.
+        unset($command);
     }
 }

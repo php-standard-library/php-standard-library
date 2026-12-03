@@ -357,9 +357,11 @@ final class CancellationTest extends TestCase
             Async\sleep(Duration::milliseconds(400));
             while (true) {
                 foreach ($h2->readEvent($overall) as $event) {
-                    if ($event instanceof H2\Event\HeadersReceived && $event->streamId === 3) {
-                        $h2->sendHeadersWithStatus(3, '200', [], endStream: true);
+                    if (!$event instanceof H2\Event\HeadersReceived || $event->streamId !== 3) {
+                        continue;
                     }
+
+                    $h2->sendHeadersWithStatus(3, '200', [], endStream: true);
                 }
             }
         });
@@ -410,9 +412,11 @@ final class CancellationTest extends TestCase
             $h2->initialize();
             while (true) {
                 foreach ($h2->readEvent($overall) as $event) {
-                    if ($event instanceof H2\Event\HeadersReceived && $event->streamId !== 1) {
-                        $h2->sendHeadersWithStatus($event->streamId, '200', [], endStream: true);
+                    if (!$event instanceof H2\Event\HeadersReceived || $event->streamId === 1) {
+                        continue;
                     }
+
+                    $h2->sendHeadersWithStatus($event->streamId, '200', [], endStream: true);
                 }
             }
         });
@@ -459,10 +463,12 @@ final class CancellationTest extends TestCase
             $h2->initialize();
             while (!$gotHeaders->isComplete()) {
                 foreach ($h2->readEvent($overall) as $event) {
-                    if ($event instanceof H2\Event\HeadersReceived) {
-                        $gotHeaders->complete(null);
-                        break;
+                    if (!$event instanceof H2\Event\HeadersReceived) {
+                        continue;
                     }
+
+                    $gotHeaders->complete(null);
+                    break;
                 }
             }
             // Stop reading so a later RST_STREAM write would have to block for room.

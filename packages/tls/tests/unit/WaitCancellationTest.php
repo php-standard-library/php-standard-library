@@ -279,8 +279,9 @@ final class WaitCancellationTest extends TestCase
     /**
      * Fail a lazy accept with the given token, then inspect and complete a handshake on the same stream.
      */
-    private function assertLazyAcceptFailsWithTheTokenAndKeepsTheStream(ExpiringCancellationToken|InlineCancellationToken $cancellation): void
-    {
+    private function assertLazyAcceptFailsWithTheTokenAndKeepsTheStream(
+        ExpiringCancellationToken|InlineCancellationToken $cancellation,
+    ): void {
         $listener = TCP\listen('127.0.0.1', 0);
         $deadline = self::deadline();
 
@@ -321,8 +322,9 @@ final class WaitCancellationTest extends TestCase
     /**
      * Fail a client handshake with the given token while the peer has not answered yet.
      */
-    private function assertHandshakeFailsWithTheToken(ExpiringCancellationToken|InlineCancellationToken $cancellation): void
-    {
+    private function assertHandshakeFailsWithTheToken(
+        ExpiringCancellationToken|InlineCancellationToken $cancellation,
+    ): void {
         $listener = TCP\listen('127.0.0.1', 0);
         $deadline = self::deadline();
 
@@ -351,8 +353,9 @@ final class WaitCancellationTest extends TestCase
     /**
      * Fail a write waiting on a pending record with the given token, then check the record goes out first.
      */
-    private function assertWriteFailsWithTheTokenAndKeepsTheRecord(ExpiringCancellationToken|InlineCancellationToken $cancellation): void
-    {
+    private function assertWriteFailsWithTheTokenAndKeepsTheRecord(
+        ExpiringCancellationToken|InlineCancellationToken $cancellation,
+    ): void {
         $calls = [];
         $sendable = false;
         [$inner, , $peer] = $this->createInner(static function (string $bytes) use (&$calls, &$sendable): int {

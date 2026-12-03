@@ -167,8 +167,9 @@ final class SignerVerificationTest extends TestCase
     }
 
     #[DataProvider('provideCanonicalizations')]
-    public function testSignatureHeaderWithManySignedFieldsIsFoldedAndVerifies(Canonicalization $headerCanonicalization): void
-    {
+    public function testSignatureHeaderWithManySignedFieldsIsFoldedAndVerifies(
+        Canonicalization $headerCanonicalization,
+    ): void {
         $fields = array_map(
             static fn(int $i): string => 'X-Long-Header-Field-Name-' . $i . ": value\r\n",
             range(0, 99),

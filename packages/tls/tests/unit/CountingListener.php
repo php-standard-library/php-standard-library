@@ -32,8 +32,9 @@ final class CountingListener implements Network\ListenerInterface
      * @inheritDoc
      */
     #[Override]
-    public function accept(CancellationTokenInterface $cancellation = new NullCancellationToken()): Network\StreamInterface
-    {
+    public function accept(
+        CancellationTokenInterface $cancellation = new NullCancellationToken(),
+    ): Network\StreamInterface {
         $stream = $this->inner->accept($cancellation);
         $this->accepted++;
 

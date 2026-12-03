@@ -124,17 +124,17 @@ final class WriteHandleTryWriteTest extends TestCase
         ];
 
         yield 'QuotedPrintable\EncodingWriteHandle' => [
-            static fn(IO\WriteHandleInterface $inner): IO\WriteHandleInterface => new QuotedPrintable\EncodingWriteHandle(
-                $inner,
-            ),
+            static fn(
+                IO\WriteHandleInterface $inner,
+            ): IO\WriteHandleInterface => new QuotedPrintable\EncodingWriteHandle($inner),
             "caf\xC3\xA9\r\nHello",
             QuotedPrintable\encode("caf\xC3\xA9\r\nHello"),
         ];
 
         yield 'QuotedPrintable\DecodingWriteHandle' => [
-            static fn(IO\WriteHandleInterface $inner): IO\WriteHandleInterface => new QuotedPrintable\DecodingWriteHandle(
-                $inner,
-            ),
+            static fn(
+                IO\WriteHandleInterface $inner,
+            ): IO\WriteHandleInterface => new QuotedPrintable\DecodingWriteHandle($inner),
             "caf=C3=A9\r\nHello",
             "caf\xC3\xA9\r\nHello",
         ];

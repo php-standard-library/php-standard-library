@@ -40,7 +40,6 @@ final class Socket
      */
     public static function createV4(): self
     {
-        // @mago-expect analysis:deprecated-class
         return new self(false);
     }
 
@@ -49,7 +48,6 @@ final class Socket
      */
     public static function createV6(): self
     {
-        // @mago-expect analysis:deprecated-class
         return new self(true);
     }
 

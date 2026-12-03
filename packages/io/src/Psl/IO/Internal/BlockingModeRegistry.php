@@ -78,7 +78,6 @@ final class BlockingModeRegistry
     {
         $key = self::key($stream);
         if (!isset(self::$entries[$key])) {
-            /** @mago-expect analysis:redundant-null-coalesce - `php://temp` streams report no blocking mode. */
             self::$entries[$key] = ['blocking' => stream_get_meta_data($stream)['blocked'] ?? true, 'members' => []];
             self::hook();
         }

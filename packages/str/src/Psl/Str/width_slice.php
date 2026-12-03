@@ -25,7 +25,6 @@ use function mb_strimwidth;
  */
 function width_slice(string $string, int $offset, int $width, Encoding $encoding = Encoding::Utf8): string
 {
-    // @mago-expect analysis:redundant-comparison,impossible-condition - runtime guard for untyped callers
     if ($width < 0) {
         throw new Exception\InvalidArgumentException('$width must be a non-negative integer.');
     }

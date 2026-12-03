@@ -29,8 +29,9 @@ final class SlowClosingListener implements Network\ListenerInterface
     }
 
     #[Override]
-    public function accept(CancellationTokenInterface $cancellation = new NullCancellationToken()): Network\StreamInterface
-    {
+    public function accept(
+        CancellationTokenInterface $cancellation = new NullCancellationToken(),
+    ): Network\StreamInterface {
         $cancellation->throwIfCancelled();
 
         Async\sleep(Duration::seconds(30), $cancellation);

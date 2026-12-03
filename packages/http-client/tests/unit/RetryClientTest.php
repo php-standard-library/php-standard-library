@@ -6,6 +6,7 @@ namespace Psl\HTTP\Client\Tests\Unit;
 
 use Override;
 use PHPUnit\Framework\TestCase;
+use Psl\Async;
 use Psl\Async\CancellationTokenInterface;
 use Psl\Async\NullCancellationToken;
 use Psl\DateTime\Duration;
@@ -26,6 +27,8 @@ use ReflectionMethod;
 
 use function abs;
 
+use const INF;
+use const NAN;
 use const PHP_INT_MAX;
 use const PHP_OS_FAMILY;
 
@@ -797,10 +800,10 @@ final class RetryClientTest extends TestCase
             backoff: Duration::milliseconds(100),
             backoffMultiplier: PHP_INT_MAX,
         );
-        $token = new \Psl\Async\SignalCancellationToken();
+        $token = new Async\SignalCancellationToken();
         $token->cancel();
 
-        $this->expectException(\Psl\Async\Exception\CancelledException::class);
+        $this->expectException(Async\Exception\CancelledException::class);
         $client->send(self::request(), new SendConfiguration(), $token);
     }
 }

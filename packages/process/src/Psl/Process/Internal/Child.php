@@ -233,9 +233,9 @@ final class Child implements ChildInterface
         $cancelledException = null;
         $subscription = null;
         if ($cancellation->cancellable) {
-            $subscription = $cancellation->subscribe(static function (Async\Exception\CancelledException $exception) use (
-                &$cancelledException,
-            ): void {
+            $subscription = $cancellation->subscribe(static function (
+                Async\Exception\CancelledException $exception,
+            ) use (&$cancelledException): void {
                 $cancelledException = $exception;
             });
         }
