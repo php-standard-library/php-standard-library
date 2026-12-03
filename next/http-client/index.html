@@ -418,7 +418,9 @@ use Psl\URL;
 
 // Client-level callback fires for all requests
 $client = new Client\Client(
-    configuration: new Client\ClientConfiguration(onInformationalResponse: static function (Message\Response $response): void {
+    configuration: new Client\ClientConfiguration(onInformationalResponse: static function (
+        Message\Response $response,
+    ): void {
         if ($response-&gt;status === 103) {
             // Extract Link headers from 103 Early Hints for resource preloading
             foreach ($response-&gt;headers-&gt;getAll('link') as $link) {
@@ -433,7 +435,9 @@ $client = new Client\Client(
 $request = new Message\Request(method: Message\METHOD_GET, url: URL\parse('https://example.com'));
 
 // Per-request callback fires after the client-level callback
-$tx = $client-&gt;send($request, new Client\SendConfiguration(onInformationalResponse: static function (Message\Response $response): void {
+$tx = $client-&gt;send($request, new Client\SendConfiguration(onInformationalResponse: static function (
+    Message\Response $response,
+): void {
     // This fires after the client-level callback for each 1xx response
     if ($response-&gt;status === 100) {
         // HTTP/1 limits each exchange to 16 informational responses.
