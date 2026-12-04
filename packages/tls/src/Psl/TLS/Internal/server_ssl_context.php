@@ -21,6 +21,13 @@ use function implode;
  * `SSL_OP_NO_TICKET`), which stops TLS 1.2 tickets, and `num_tickets` to 0, which stops TLS
  * 1.3 tickets on PHP 8.6 and later.
  *
+ * PHP servers ask for a client certificate, and OpenSSL 4.1 and later issue no ticket from
+ * such a server unless it has a session ID context, since resuming the session would fail.
+ * `session_id_context` sets one on PHP 8.6 and later; PHP 8.4 and 8.5 have no such option,
+ * so their servers issue no tickets on OpenSSL 4.1 and later. A fixed value is enough: PHP
+ * gives every accepted connection an SSL_CTX of its own, so no session cache or ticket key
+ * is ever shared between connections, let alone between configurations.
+ *
  * SNI certificates are passed as `array{local_cert, local_pk}` per host name, the only
  * shape PHP reads besides a single combined PEM path (`ext/openssl/xp_ssl.c`,
  * `php_openssl_enable_server_sni`). PHP loads their keys without a passphrase callback
@@ -48,6 +55,7 @@ function server_ssl_context(TLS\ServerConfiguration $serverConfiguration): array
         'peer_certificate' => null,
         'peer_certificate_chain' => null,
         'no_ticket' => !$serverConfiguration->sessionTickets,
+        'session_id_context' => 'psl',
     ];
 
     if (!$serverConfiguration->sessionTickets) {

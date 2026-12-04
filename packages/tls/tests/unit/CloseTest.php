@@ -34,7 +34,9 @@ final class CloseTest extends TestCase
     {
         [$client, $server] = self::connectPair();
 
-        // A TLS 1.3 server sends session tickets right after the handshake; this client never reads them.
+        // The client never reads these bytes. A TLS 1.3 server also sends session tickets right after the handshake, but
+        // on PHP 8.4 and 8.5 with OpenSSL 4.1 and later it sends none.
+        $server->writeAll('unread');
         $read = [$client->getStream()];
         $write = [];
         $except = [];

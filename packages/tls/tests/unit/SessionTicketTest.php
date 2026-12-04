@@ -11,10 +11,15 @@ use Psl\Async;
 use Psl\DateTime\Duration;
 use Psl\TCP;
 use Psl\TLS;
+use ReflectionExtension;
 
 use function array_column;
 use function in_array;
+use function ob_get_clean;
+use function ob_start;
+use function preg_match;
 use function stream_context_set_option;
+use function version_compare;
 
 use const PHP_VERSION_ID;
 
@@ -45,6 +50,12 @@ final class SessionTicketTest extends TestCase
      * How many TLS 1.3 tickets OpenSSL sends after a handshake by default (SSL_CTX_set_num_tickets(3)).
      */
     private const int OPENSSL_DEFAULT_TICKETS = 2;
+
+    /**
+     * The first OpenSSL version that issues no tickets from a server that asks for a client certificate and has no
+     * session ID context.
+     */
+    private const string OPENSSL_41 = '4.1';
 
     /**
      * @return iterable<string, array{bool}>
@@ -106,6 +117,16 @@ final class SessionTicketTest extends TestCase
     #[DataProvider('ticketSettings')]
     public function testTls12ServerIssuesATicketOnlyWhenEnabled(bool $enabled): void
     {
+        if (
+            $enabled
+            && PHP_VERSION_ID < self::PHP_86
+            && version_compare(self::openSslVersion(), self::OPENSSL_41, '>=')
+        ) {
+            static::markTestSkipped(
+                'PHP 8.4 and 8.5 cannot set the session ID context OpenSSL 4.1 needs to issue tickets.',
+            );
+        }
+
         $listener = TCP\listen('127.0.0.1', 0);
         $relay = new Relay($listener->getLocalAddress()->port);
         $deadline = self::deadline();
@@ -205,6 +226,18 @@ final class SessionTicketTest extends TestCase
     private static function serverConfiguration(): TLS\ServerConfiguration
     {
         return TLS\ServerConfiguration::create(TLS\Certificate::create(self::CERT_FILE, self::KEY_FILE));
+    }
+
+    /**
+     * The version of the OpenSSL library PHP runs on, which may be newer than the one it was built against.
+     */
+    private static function openSslVersion(): string
+    {
+        ob_start();
+        new ReflectionExtension('openssl')->info();
+        preg_match('/OpenSSL Library Version => OpenSSL (\S+)/', (string) ob_get_clean(), $matches);
+
+        return $matches[1] ?? '0';
     }
 
     /**
