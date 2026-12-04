@@ -23,5 +23,5 @@ use function metaphone as php_metaphone;
  */
 function metaphone(string $string, int $phonemes = 0): string
 {
-    return php_metaphone($string, $phonemes);
+    return @php_metaphone($string, $phonemes);
 }
