@@ -21,7 +21,7 @@
     },
     "require-dev": {
         "ext-brotli": "*",
-        "carthage-software/mago": "^1.50.0",
+        "carthage-software/mago": "^1.63.0",
         "infection/infection": "^0.32.7",
         "php-coveralls/php-coveralls": "^2.9.1",
         "phpbench/phpbench": "^1.7.0",
