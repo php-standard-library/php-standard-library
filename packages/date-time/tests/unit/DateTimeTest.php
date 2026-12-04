@@ -226,13 +226,15 @@ final class DateTimeTest extends TestCase
 
         static::assertSame('4 Feb 2024, 14:00:00', $datetime->toString());
         static::assertSame('04/02/2024, 14:00:00', $datetime->toString(dateStyle: DateStyle::Short));
-        static::assertSame('4 Feb 2024, 14:00:00 Greenwich Mean Time', $datetime->toString(timeStyle: TimeStyle::Full));
         static::assertSame('4 Feb 2024, 15:00:00', $datetime->toString(timezone: TimeZone::EuropeBrussels));
 
-        // Formatting depends on version of intl - so compare with intl version instead of hardcoding a label:
+        $seconds = $datetime->getTimestamp()->getSeconds();
         static::assertSame(
-            Internal\create_intl_date_formatter(locale: Locale::DutchBelgium)
-                ->format($datetime->getTimestamp()->getSeconds()),
+            Internal\create_intl_date_formatter(timeStyle: TimeStyle::Full)->format($seconds),
+            $datetime->toString(timeStyle: TimeStyle::Full),
+        );
+        static::assertSame(
+            Internal\create_intl_date_formatter(locale: Locale::DutchBelgium)->format($seconds),
             $datetime->toString(locale: Locale::DutchBelgium),
         );
     }

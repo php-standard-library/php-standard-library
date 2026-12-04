@@ -28,6 +28,11 @@ final class TimezoneTest extends TestCase
 {
     use DateTimeTestTrait;
 
+    /**
+     * 2026-01-15T12:00:00Z, a winter instant at which every zone of provideCurrentIanaIdentifiers() has its offset.
+     */
+    private const int JANUARY_15_2026 = 1_768_478_400;
+
     public function testDefault(): void
     {
         /**
@@ -55,6 +60,7 @@ final class TimezoneTest extends TestCase
     public function testDefaultResolvesLegacyFixedOffsetZones(): void
     {
         // "EST" is a link to America/Panama since tzdata 2024b, and its own -05:00 zone before that.
+        self::skipUnlessPhpKnows('EST');
         date_default_timezone_set('EST');
 
         $timezone = Timezone::default();
@@ -66,6 +72,7 @@ final class TimezoneTest extends TestCase
     #[DataProvider('provideAliases')]
     public function testDefaultResolvesAliases(string $identifier, Timezone $expected): void
     {
+        self::skipUnlessPhpKnows($identifier);
         date_default_timezone_set($identifier);
 
         static::assertSame($expected, Timezone::default());
@@ -91,6 +98,7 @@ final class TimezoneTest extends TestCase
     public function testDefaultResolvesSystemVNamesWhateverTheIcuData(string $identifier, Timezone $expected): void
     {
         // Links since tzdata 2024b; ICU data that predates it (e.g. ICU 74) has them as zones of their own.
+        self::skipUnlessPhpKnows($identifier);
         date_default_timezone_set($identifier);
 
         static::assertSame($expected, Timezone::default());
@@ -188,6 +196,8 @@ final class TimezoneTest extends TestCase
     #[DataProvider('provideAliases')]
     public function testFromStdlibAndFromIntlResolveAliases(string $identifier, Timezone $expected): void
     {
+        self::skipUnlessPhpKnows($identifier);
+
         static::assertSame($expected, Timezone::fromStdlib(new DateTimeZone($identifier)));
         static::assertSame($expected, Timezone::fromIntl(IntlTimeZone::createTimeZone($identifier)));
 
@@ -270,7 +280,7 @@ final class TimezoneTest extends TestCase
     }
 
     #[DataProvider('provideCurrentIanaIdentifiers')]
-    public function testCurrentIanaIdentifiersAreSupported(string $identifier, Timezone $expected, int $rawOffset): void
+    public function testCurrentIanaIdentifiersAreSupported(string $identifier, Timezone $expected, int $offset): void
     {
         static::assertSame($expected, Timezone::from($identifier));
 
@@ -284,7 +294,12 @@ final class TimezoneTest extends TestCase
 
         static::assertSame($expected, Timezone::fromStdlib(new DateTimeZone($identifier)));
         static::assertSame($expected, Timezone::fromIntl(IntlTimeZone::createTimeZone($identifier)));
-        static::assertSame($rawOffset, (int) $expected->getRawOffset()->getTotalSeconds());
+        // The offset, not the raw one: ICU 79 (tzdata 2026e) has America/Coyhaique at -04:00 with daylight saving time
+        // all year, where ICU 78 has it at -03:00 without.
+        static::assertSame(
+            $offset,
+            (int) $expected->getOffset(Timestamp::fromParts(self::JANUARY_15_2026))->getTotalSeconds(),
+        );
     }
 
     public function testEveryCanonicalIdentifierIsACase(): void
@@ -424,5 +439,18 @@ final class TimezoneTest extends TestCase
         $roundTripped = Timezone::fromIntl($original->toIntl());
 
         static::assertSame($original, $roundTripped);
+    }
+
+    /**
+     * Skips the test when the timezone database of this PHP build does not know the identifier.
+     *
+     * PHP on Debian and Ubuntu reads the system database, which keeps the backward compatible names, such as
+     * "US/Eastern", "EST" and "CST6CDT", in the optional tzdata-legacy package.
+     */
+    private static function skipUnlessPhpKnows(string $identifier): void
+    {
+        if (!in_array($identifier, DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC), true)) {
+            static::markTestSkipped(sprintf('The timezone database of this build does not know "%s".', $identifier));
+        }
     }
 }
