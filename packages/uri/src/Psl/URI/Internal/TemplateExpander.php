@@ -155,7 +155,7 @@ final class TemplateExpander
             } else {
                 /** @var array<string, string> $value */
                 foreach ($value as $key => $item) {
-                    $encodedKey = self::encodeValue((string) $key, $allowReserved);
+                    $encodedKey = self::encodeValue($key, $allowReserved);
                     $encodedValue = self::encodeValue($item, $allowReserved);
                     $parts[] = $encodedKey . '=' . $encodedValue;
                 }
@@ -172,7 +172,7 @@ final class TemplateExpander
         } else {
             /** @var array<string, string> $value */
             foreach ($value as $key => $item) {
-                $parts[] = self::encodeValue((string) $key, $allowReserved);
+                $parts[] = self::encodeValue($key, $allowReserved);
                 $parts[] = self::encodeValue($item, $allowReserved);
             }
         }

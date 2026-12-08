@@ -22,7 +22,7 @@ use function is_iterable;
 final readonly class MixedVecType extends Type\Type
 {
     /**
-     * @psalm-assert-if-true list<Tv> $value
+     * @psalm-assert-if-true list<mixed> $value
      */
     #[Override]
     public function matches(mixed $value): bool

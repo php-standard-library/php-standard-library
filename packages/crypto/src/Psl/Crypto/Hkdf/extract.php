@@ -33,6 +33,5 @@ function extract(
         $salt = str_repeat("\x00", $hashLength);
     }
 
-    /** @var non-empty-string */
     return hash_hmac($algorithm->value, $inputKeyingMaterial, $salt, true);
 }
