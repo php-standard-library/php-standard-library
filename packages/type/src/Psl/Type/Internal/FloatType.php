@@ -54,7 +54,7 @@ final readonly class FloatType extends Type\Type
                 }
 
                 if (1 === preg_match("/^[+-]?(\d+([.]\d*)?([eE][+-]?\d+)?|[.]\d+([eE][+-]?\d+)?)$/", $str)) {
-                    return (float) $str; // @mago-expect analysis:invalid-type-cast
+                    return (float) $str;
                 }
             }
         }

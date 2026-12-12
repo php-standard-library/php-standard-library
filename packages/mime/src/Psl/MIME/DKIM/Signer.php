@@ -441,7 +441,7 @@ final readonly class Signer implements SignerInterface
         }
 
         $details = openssl_pkey_get_details($key);
-        if ($details === false || !isset($details['bits']) || $details['bits'] < 1024) {
+        if ($details === false || $details['bits'] < 1024) {
             throw DKIMException::forInvalidKey('RSA key must be at least 1024 bits per RFC 8301');
         }
 

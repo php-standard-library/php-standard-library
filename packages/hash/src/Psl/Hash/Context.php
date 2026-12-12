@@ -73,13 +73,7 @@ final readonly class Context
     public function update(string $data): Context
     {
         $internalContext = hash_copy($this->internalContext);
-
-        // @codeCoverageIgnoreStart
-        if (!hash_update($internalContext, $data)) {
-            throw new Exception\RuntimeException('Unable to pump data into the active hashing context.');
-        }
-
-        // @codeCoverageIgnoreEnd
+        hash_update($internalContext, $data);
 
         return new self($internalContext);
     }
