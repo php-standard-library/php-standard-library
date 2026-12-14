@@ -221,7 +221,6 @@ final class IRIParser
         if (str_starts_with($hostPort, '[')) {
             $closeBracket = strpos($hostPort, ']');
             if ($closeBracket === false) {
-                /** @var non-empty-string $hostPort */
                 return [new RegisteredNameHost($hostPort), null];
             }
 
