@@ -456,7 +456,7 @@ final class Huffman
     }
 
     /**
-     * @return array<string, int>
+     * @return array<array-key, int>
      */
     private static function buildTrie(): array
     {
@@ -482,7 +482,7 @@ final class Huffman
     }
 
     /**
-     * @param array<string, int> $trie
+     * @param array<array-key, int> $trie
      *
      * @return array{list<list<array{int, int}>>, list<bool>}
      */
