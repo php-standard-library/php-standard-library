@@ -54,12 +54,21 @@ final class RrsigVerifierAdditionalTest extends TestCase
 
         $rdata = Encoder::encodeName(Byte\lowercase('ns1.example.com'));
 
-        $signedData = self::buildSignedData(RecordType::NS, $keyTag, 'example.com', 2, 300, $nsRecord->name, $rdata);
+        $now = Timestamp::now()->getSeconds();
+        $signedData = self::buildSignedData(
+            RecordType::NS,
+            $keyTag,
+            'example.com',
+            2,
+            300,
+            $nsRecord->name,
+            $rdata,
+            $now,
+        );
 
         $signature = null;
         openssl_sign($signedData, $signature, $key, OPENSSL_ALGO_SHA256);
 
-        $now = Timestamp::now()->getSeconds();
         $rrsig = new RRSIGRecord(
             'example.com',
             Duration::seconds(3600),
@@ -88,6 +97,7 @@ final class RrsigVerifierAdditionalTest extends TestCase
 
         $rdata = Encoder::encodeName(Byte\lowercase('example.com'));
 
+        $now = Timestamp::now()->getSeconds();
         $signedData = self::buildSignedData(
             RecordType::CNAME,
             $keyTag,
@@ -96,12 +106,12 @@ final class RrsigVerifierAdditionalTest extends TestCase
             300,
             'www.example.com',
             $rdata,
+            $now,
         );
 
         $signature = null;
         openssl_sign($signedData, $signature, $key, OPENSSL_ALGO_SHA256);
 
-        $now = Timestamp::now()->getSeconds();
         $rrsig = new RRSIGRecord(
             'www.example.com',
             Duration::seconds(3600),
@@ -133,12 +143,21 @@ final class RrsigVerifierAdditionalTest extends TestCase
             ->bytes(Encoder::encodeName(Byte\lowercase('mail.example.com')))
             ->toString();
 
-        $signedData = self::buildSignedData(RecordType::MX, $keyTag, 'example.com', 2, 300, 'example.com', $rdata);
+        $now = Timestamp::now()->getSeconds();
+        $signedData = self::buildSignedData(
+            RecordType::MX,
+            $keyTag,
+            'example.com',
+            2,
+            300,
+            'example.com',
+            $rdata,
+            $now,
+        );
 
         $signature = null;
         openssl_sign($signedData, $signature, $key, OPENSSL_ALGO_SHA256);
 
-        $now = Timestamp::now()->getSeconds();
         $rrsig = new RRSIGRecord(
             'example.com',
             Duration::seconds(3600),
@@ -186,12 +205,21 @@ final class RrsigVerifierAdditionalTest extends TestCase
                 ->u32(86_400)
                 ->toString();
 
-        $signedData = self::buildSignedData(RecordType::SOA, $keyTag, 'example.com', 2, 300, 'example.com', $rdata);
+        $now = Timestamp::now()->getSeconds();
+        $signedData = self::buildSignedData(
+            RecordType::SOA,
+            $keyTag,
+            'example.com',
+            2,
+            300,
+            'example.com',
+            $rdata,
+            $now,
+        );
 
         $signature = null;
         openssl_sign($signedData, $signature, $key, OPENSSL_ALGO_SHA256);
 
-        $now = Timestamp::now()->getSeconds();
         $rrsig = new RRSIGRecord(
             'example.com',
             Duration::seconds(3600),
@@ -233,12 +261,12 @@ final class RrsigVerifierAdditionalTest extends TestCase
             ->bytes($digestBytes)
             ->toString();
 
-        $signedData = self::buildSignedData(RecordType::DS, $keyTag, 'com', 2, 300, 'example.com', $rdata);
+        $now = Timestamp::now()->getSeconds();
+        $signedData = self::buildSignedData(RecordType::DS, $keyTag, 'com', 2, 300, 'example.com', $rdata, $now);
 
         $signature = null;
         openssl_sign($signedData, $signature, $key, OPENSSL_ALGO_SHA256);
 
-        $now = Timestamp::now()->getSeconds();
         $rrsig = new RRSIGRecord(
             'example.com',
             Duration::seconds(3600),
@@ -279,12 +307,21 @@ final class RrsigVerifierAdditionalTest extends TestCase
             ->bytes('some-key')
             ->toString();
 
-        $signedData = self::buildSignedData(RecordType::DNSKEY, $keyTag, 'example.com', 2, 300, 'example.com', $rdata);
+        $now = Timestamp::now()->getSeconds();
+        $signedData = self::buildSignedData(
+            RecordType::DNSKEY,
+            $keyTag,
+            'example.com',
+            2,
+            300,
+            'example.com',
+            $rdata,
+            $now,
+        );
 
         $signature = null;
         openssl_sign($signedData, $signature, $key, OPENSSL_ALGO_SHA256);
 
-        $now = Timestamp::now()->getSeconds();
         $rrsig = new RRSIGRecord(
             'example.com',
             Duration::seconds(3600),
@@ -320,12 +357,21 @@ final class RrsigVerifierAdditionalTest extends TestCase
             Encoder::encodeName(Byte\lowercase('mail.example.com'))
             . TypeBitmap::encode([RecordType::A, RecordType::AAAA]);
 
-        $signedData = self::buildSignedData(RecordType::NSEC, $keyTag, 'example.com', 2, 300, 'example.com', $rdata);
+        $now = Timestamp::now()->getSeconds();
+        $signedData = self::buildSignedData(
+            RecordType::NSEC,
+            $keyTag,
+            'example.com',
+            2,
+            300,
+            'example.com',
+            $rdata,
+            $now,
+        );
 
         $signature = null;
         openssl_sign($signedData, $signature, $key, OPENSSL_ALGO_SHA256);
 
-        $now = Timestamp::now()->getSeconds();
         $rrsig = new RRSIGRecord(
             'example.com',
             Duration::seconds(3600),
@@ -375,6 +421,7 @@ final class RrsigVerifierAdditionalTest extends TestCase
             ->bytes(TypeBitmap::encode([RecordType::A, RecordType::AAAA]))
             ->toString();
 
+        $now = Timestamp::now()->getSeconds();
         $signedData = self::buildSignedData(
             RecordType::NSEC3,
             $keyTag,
@@ -383,12 +430,12 @@ final class RrsigVerifierAdditionalTest extends TestCase
             300,
             'abcdef0123456789abcdef0123456789.example.com',
             $rdata,
+            $now,
         );
 
         $signature = null;
         openssl_sign($signedData, $signature, $key, OPENSSL_ALGO_SHA256);
 
-        $now = Timestamp::now()->getSeconds();
         $rrsig = new RRSIGRecord(
             'ABCDEF0123456789ABCDEF0123456789.example.com',
             Duration::seconds(3600),
@@ -424,6 +471,7 @@ final class RrsigVerifierAdditionalTest extends TestCase
             ->bytes($saltBytes)
             ->toString();
 
+        $now = Timestamp::now()->getSeconds();
         $signedData = self::buildSignedData(
             RecordType::NSEC3PARAM,
             $keyTag,
@@ -432,12 +480,12 @@ final class RrsigVerifierAdditionalTest extends TestCase
             300,
             'example.com',
             $rdata,
+            $now,
         );
 
         $signature = null;
         openssl_sign($signedData, $signature, $key, OPENSSL_ALGO_SHA256);
 
-        $now = Timestamp::now()->getSeconds();
         $rrsig = new RRSIGRecord(
             'example.com',
             Duration::seconds(3600),
@@ -466,12 +514,21 @@ final class RrsigVerifierAdditionalTest extends TestCase
 
         $rdata = $aaaaRecord->address->toBytes();
 
-        $signedData = self::buildSignedData(RecordType::AAAA, $keyTag, 'example.com', 2, 300, 'example.com', $rdata);
+        $now = Timestamp::now()->getSeconds();
+        $signedData = self::buildSignedData(
+            RecordType::AAAA,
+            $keyTag,
+            'example.com',
+            2,
+            300,
+            'example.com',
+            $rdata,
+            $now,
+        );
 
         $signature = null;
         openssl_sign($signedData, $signature, $key, OPENSSL_ALGO_SHA256);
 
-        $now = Timestamp::now()->getSeconds();
         $rrsig = new RRSIGRecord(
             'example.com',
             Duration::seconds(3600),
@@ -556,8 +613,8 @@ final class RrsigVerifierAdditionalTest extends TestCase
         int $originalTtl,
         string $ownerName,
         string $rdata,
+        int $now,
     ): string {
-        $now = Timestamp::now()->getSeconds();
         $expiration = $now + 86_400;
         $inception = $now - 86_400;
 
