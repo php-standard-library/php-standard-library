@@ -54,7 +54,7 @@ final class IRIParser
         }
 
         $matches = [];
-        $result = preg_match('/^(([^:\/?#]+):)?(\/\/([^\/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?$/su', $input, $matches);
+        $result = preg_match('/^(([^:\/?#]+):)?(\/\/([^\/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?$/suD', $input, $matches);
         if (!$result) {
             return new IRI(null, null, '', PathKind::None, null, null);
         }
@@ -69,7 +69,7 @@ final class IRIParser
         $fragment = $hasFragment ? $matches[9] ?? '' : null;
 
         if ($scheme !== null) {
-            if (!preg_match('/^[a-zA-Z][a-zA-Z0-9+\-.]*$/', $scheme)) {
+            if (!preg_match('/^[a-zA-Z][a-zA-Z0-9+\-.]*$/D', $scheme)) {
                 throw InvalidIRIException::forInvalidIDNALabel($scheme);
             }
 
@@ -231,7 +231,7 @@ final class IRIParser
             $port = null;
             if (str_starts_with($afterBrackets, ':')) {
                 $portString = substr($afterBrackets, 1);
-                if ($portString !== '' && preg_match('/^[0-9]+$/', $portString)) {
+                if ($portString !== '' && preg_match('/^[0-9]+$/D', $portString)) {
                     $port = (int) $portString;
                 }
             }
@@ -258,7 +258,7 @@ final class IRIParser
         $lastColon = strrpos($hostPort, ':');
         if ($lastColon !== false) {
             $potentialPort = substr($hostPort, $lastColon + 1);
-            if ($potentialPort === '' || preg_match('/^[0-9]+$/', $potentialPort)) {
+            if ($potentialPort === '' || preg_match('/^[0-9]+$/D', $potentialPort)) {
                 $hostString = substr($hostPort, 0, $lastColon);
                 if ($potentialPort !== '') {
                     $portValue = (int) $potentialPort;
@@ -269,7 +269,7 @@ final class IRIParser
             }
         }
 
-        if (preg_match('/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/', $hostString)) {
+        if (preg_match('/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/D', $hostString)) {
             try {
                 /** @var non-empty-string $hostString */
                 $address = Address::parse($hostString);

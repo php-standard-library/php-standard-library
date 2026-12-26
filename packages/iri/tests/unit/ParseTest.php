@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Psl\IRI\Tests\Unit;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psl\IRI;
 use Psl\IRI\Exception\InvalidIRIException;
@@ -388,6 +389,32 @@ final class ParseTest extends TestCase
         $this->expectException(InvalidIRIException::class);
 
         IRI\parse('1bad-scheme://example.com');
+    }
+
+    public function testSchemeWithTrailingNewlineThrows(): void
+    {
+        $this->expectException(InvalidIRIException::class);
+
+        IRI\parse("http\n://example.com");
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function providePortWithTrailingNewline(): iterable
+    {
+        yield 'named host' => ["http://example.com:80\n"];
+        yield 'IPv6 host' => ["http://[::1]:80\n"];
+    }
+
+    #[DataProvider('providePortWithTrailingNewline')]
+    public function testPortWithTrailingNewlineIsNotAPort(string $input): void
+    {
+        $iri = IRI\parse($input);
+
+        $authority = $iri->authority;
+        static::assertNotNull($authority);
+        static::assertNull($authority->port);
     }
 
     public function testRegexFailureReturnsEmptyIRI(): void
