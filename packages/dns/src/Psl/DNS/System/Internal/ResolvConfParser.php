@@ -54,7 +54,7 @@ final class ResolvConfParser
             }
 
             $matches = null;
-            if (preg_match('/^nameserver\s+(.+)$/i', $line, $matches)) {
+            if (preg_match('/^nameserver\s+(.+)$/iD', $line, $matches)) {
                 $entry = self::parseNameserver(trim($matches[1], self::WHITESPACE));
                 if ($entry !== null) {
                     $nameservers[] = $entry;
@@ -63,13 +63,13 @@ final class ResolvConfParser
                 continue;
             }
 
-            if (preg_match('/^search\s+(.+)$/i', $line, $matches)) {
+            if (preg_match('/^search\s+(.+)$/iD', $line, $matches)) {
                 $searchDomains = self::parseSearchDomains(trim($matches[1], self::WHITESPACE));
 
                 continue;
             }
 
-            if (preg_match('/^domain\s+(\S+)$/i', $line, $matches)) {
+            if (preg_match('/^domain\s+(\S+)$/iD', $line, $matches)) {
                 $domain = trim($matches[1], self::WHITESPACE);
                 if ($domain !== '') {
                     $searchDomains = [$domain];

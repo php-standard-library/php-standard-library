@@ -122,7 +122,7 @@ final class IpconfigParser
                 continue;
             }
 
-            if (preg_match('/^\S+$/', $trimmed) && str_contains($trimmed, '.') && !str_contains($trimmed, ':')) {
+            if (preg_match('/^\S+$/D', $trimmed) && str_contains($trimmed, '.') && !str_contains($trimmed, ':')) {
                 $domains[] = $trimmed;
                 $started = true;
             } else {
@@ -230,11 +230,11 @@ final class IpconfigParser
      */
     private static function isIpAddress(string $value): bool
     {
-        if (preg_match('/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/', $value)) {
+        if (preg_match('/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/D', $value)) {
             return true;
         }
 
-        if (str_contains($value, ':') && preg_match('/^[0-9a-fA-F:]+(%\S+)?$/', $value)) {
+        if (str_contains($value, ':') && preg_match('/^[0-9a-fA-F:]+(%\S+)?$/D', $value)) {
             return true;
         }
 
