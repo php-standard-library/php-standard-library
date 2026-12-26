@@ -5,6 +5,8 @@
 ### fixes
 
 - fix(io): end reading a TLS stream on Windows at the peer's close_notify, or at a read that fails, when PHP sets no EOF bit for it, as PHP before 8.4.27 and 8.5.12 does because it decides the bit from an `errno` that Winsock never resets; since 6.4.0, which reads that bit instead of calling `feof()`, reading such a stream to the end, as `readAll()` does, spun at full CPU until the cancellation token ended it (forever with the default token)
+- fix(tls): set a session ID context on server connections, so a server on PHP 8.6 or later that runs on OpenSSL 4.1 or later issues session tickets again; OpenSSL 4.1 issues none from a server that asks for a client certificate, as PHP servers do by default, and has no such context. PHP 8.4 and 8.5 have no option to set it, so their servers still issue none on OpenSSL 4.1.
+- fix(str): hide the deprecation that PHP 8.6 raises when `Str\metaphone()` calls PHP's `metaphone()`; the function is still marked `@deprecated`, so static analysis reports its use
 - fix(vec): accept string keys in the array given to `flatten()`, as in `Vec\flatten(['a' => [1], 'b' => [2]])`, which threw `ArgumentCountError`, and keep every value when inner arrays share a string key: `Vec\flatten([['a' => 1], ['a' => 2]])` returned `[2]` instead of `[1, 2]`
 - fix(vec): accept string keys in the arguments spread into `intersect()`, as in `Vec\intersect($first, $second, ...['a' => $third])`, which threw `ArgumentCountError`
 - fix(dict): accept string keys in the array given to `flatten()`, and in the arguments spread into `merge()`, `diff()`, `diff_by_key()`, `intersect()` and `intersect_by_key()`, which threw `ArgumentCountError`
