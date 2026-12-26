@@ -392,7 +392,7 @@ final class MediaTypeParser
                     $sectionStr = substr($baseName, $starPos + 1);
                     /** @var non-empty-lowercase-string $baseName */
                     $baseName = substr($baseName, 0, $starPos);
-                    if ($sectionStr !== '' && preg_match('/^(?:0|[1-9]\d*)$/', $sectionStr)) {
+                    if ($sectionStr !== '' && preg_match('/^(?:0|[1-9]\d*)$/D', $sectionStr)) {
                         $sectionIndex = (int) $sectionStr;
                     }
                 }
