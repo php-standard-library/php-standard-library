@@ -14,7 +14,7 @@ use Psl\IRI\Internal\IRIParser;
  *
  * @link https://datatracker.ietf.org/doc/html/rfc3987#section-2.2
  *
- * @throws Exception\InvalidIRIException If the input contains invalid Unicode characters for an IRI.
+ * @throws Exception\InvalidIRIException If the input contains characters an IRI cannot hold, such as control characters and spaces.
  *
  * @api
  */

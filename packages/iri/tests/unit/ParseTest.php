@@ -399,22 +399,35 @@ final class ParseTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{string}>
+     * @return iterable<string, array{string, string}>
      */
-    public static function providePortWithTrailingNewline(): iterable
+    public static function provideControlCharactersAndSpaces(): iterable
     {
-        yield 'named host' => ["http://example.com:80\n"];
-        yield 'IPv6 host' => ["http://[::1]:80\n"];
+        yield 'line break in host' => ["http://例え\r\nX: y/", '000d'];
+        yield 'line break after port' => ["http://example.com:80\n", '000a'];
+        yield 'line break after port of IPv6 host' => ["http://[::1]:80\n", '000a'];
+        yield 'NUL in host' => ["http://例え\0.jp/", '0000'];
+        yield 'space in host' => ['http://例 え.jp/', '0020'];
+        yield 'tab in user info' => ["http://us\ter@例え.jp/", '0009'];
+        yield 'line break in path' => ["http://例え.jp/パ\r\nX: y", '000d'];
+        yield 'unit separator in path' => ["/パ\x1Fス", '001f'];
+        yield 'space in query' => ['http://例え.jp/?q=a b', '0020'];
+        yield 'delete in fragment' => ["http://例え.jp/#a\x7F", '007f'];
+        yield 'next line (U+0085) in host' => ["http://例え\u{85}.jp/", '0085'];
     }
 
-    #[DataProvider('providePortWithTrailingNewline')]
-    public function testPortWithTrailingNewlineIsNotAPort(string $input): void
+    #[DataProvider('provideControlCharactersAndSpaces')]
+    public function testControlCharacterOrSpaceThrows(string $input, string $codepoint): void
     {
-        $iri = IRI\parse($input);
+        $this->expectException(InvalidIRIException::class);
+        $this->expectExceptionMessage('Invalid Unicode character U+' . $codepoint . ' in IRI.');
 
-        $authority = $iri->authority;
-        static::assertNotNull($authority);
-        static::assertNull($authority->port);
+        IRI\parse($input);
+    }
+
+    public function testPercentEncodedControlCharactersAndSpacesAreKept(): void
+    {
+        static::assertSame('http://host/%00%20%0A?q=%20#%7F', IRI\parse('http://host/%00%20%0A?q=%20#%7F')->toString());
     }
 
     public function testRegexFailureReturnsEmptyIRI(): void

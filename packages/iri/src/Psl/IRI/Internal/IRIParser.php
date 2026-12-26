@@ -48,12 +48,16 @@ final class IRIParser
      */
     public static function parse(string $input): IRI
     {
+        $matches = [];
+        if (preg_match('/[\x00-\x20\x7F-\x{9F}]/u', $input, $matches)) {
+            throw InvalidIRIException::forInvalidUnicodeCharacter(mb_ord($matches[0]));
+        }
+
         $normalized = IntlNormalizer::normalize($input, IntlNormalizer::FORM_C);
         if ($normalized !== false) {
             $input = $normalized;
         }
 
-        $matches = [];
         $result = preg_match('/^(([^:\/?#]+):)?(\/\/([^\/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?$/suD', $input, $matches);
         if (!$result) {
             return new IRI(null, null, '', PathKind::None, null, null);
