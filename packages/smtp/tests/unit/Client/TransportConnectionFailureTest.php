@@ -13,6 +13,7 @@ use Psl\Message\Address\Mailbox;
 use Psl\Message\Envelope;
 use Psl\Message\Message;
 use Psl\MIME\Part;
+use Psl\MIME\TransferEncoding;
 use Psl\Network;
 use Psl\SMTP\Client\Transport;
 use Psl\SMTP\Client\TransportConfiguration;
@@ -120,7 +121,9 @@ final class TransportConnectionFailureTest extends TestCase
             ->withFrom($sender)
             ->withTo($recipient)
             ->withSubject('Test')
-            ->withContent(new Part\Text(new IO\MemoryHandle($body)));
+            // The server runs only once the client's write blocks. Encoding a large body as quoted-printable, the
+            // default, takes so long under Xdebug's code coverage that the client may meet its deadline before that.
+            ->withContent(new Part\Text(new IO\MemoryHandle($body), encoding: TransferEncoding::SevenBit));
 
         try {
             $transport->send(
