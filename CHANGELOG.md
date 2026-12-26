@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.4.4
+
+### fixes
+
+- fix(type): reject a string that ends in a line break in `uuid()`, and when `float()`, `f32()`, `f64()` and `num()` coerce a string, as in `Type\uuid()->matches("88b82321-6993-4e94-961f-52e093153fae\n")`, which returned `true`
+
 ## 6.4.3
 
 ### fixes

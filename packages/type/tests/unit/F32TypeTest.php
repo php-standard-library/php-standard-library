@@ -61,6 +61,8 @@ final class F32TypeTest extends TypeTestCase
         yield ['1e2e1'];
         yield ['1ee1'];
         yield ['1,2'];
+        yield ["1.5\n"];
+        yield [static::stringable("1.5\n")];
         yield [''];
         yield [Math\FLOAT64_MIN];
         yield [Math\FLOAT64_MAX];

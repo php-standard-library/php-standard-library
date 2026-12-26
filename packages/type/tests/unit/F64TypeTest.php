@@ -69,6 +69,8 @@ final class F64TypeTest extends TypeTestCase
         yield ['1e2e1'];
         yield ['1ee1'];
         yield ['1,2'];
+        yield ["1.5\n"];
+        yield [static::stringable("1.5\n")];
         yield [''];
     }
 

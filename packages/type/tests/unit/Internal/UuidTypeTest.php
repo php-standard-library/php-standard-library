@@ -49,6 +49,7 @@ final class UuidTypeTest extends TypeTestCase
         yield ['kermit'];
         yield ['88b82321-6993-4e94-961f-52e093153fa'];
         yield ['E58B54C-ADE0-41CD-A806-90420571991B'];
+        yield ["88b82321-6993-4e94-961f-52e093153fae\n"];
     }
 
     #[Override]

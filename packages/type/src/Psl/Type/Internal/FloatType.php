@@ -53,7 +53,7 @@ final readonly class FloatType extends Type\Type
                     return (float) $str;
                 }
 
-                if (1 === preg_match("/^[+-]?(\d+([.]\d*)?([eE][+-]?\d+)?|[.]\d+([eE][+-]?\d+)?)$/", $str)) {
+                if (1 === preg_match("/^[+-]?(\d+([.]\d*)?([eE][+-]?\d+)?|[.]\d+([eE][+-]?\d+)?)$/D", $str)) {
                     return (float) $str;
                 }
             }
