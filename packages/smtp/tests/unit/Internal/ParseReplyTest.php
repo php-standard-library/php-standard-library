@@ -275,6 +275,17 @@ final class ParseReplyTest extends TestCase
         static::assertSame('', $response->message);
     }
 
+    public function testEnhancedStatusCodeFollowedByEmptyLastLine(): void
+    {
+        $reader = new IO\Reader(new IO\MemoryHandle("250-2.0.0\r\n250 \r\n"));
+
+        $response = Internal\parse_reply($reader);
+
+        static::assertNotNull($response->enhancedStatus);
+        static::assertSame(2, $response->enhancedStatus->class);
+        static::assertSame('', $response->message);
+    }
+
     public function testNoEnhancedStatusCodeForPlainMessage(): void
     {
         $reader = new IO\Reader(new IO\MemoryHandle("250 OK\r\n"));
