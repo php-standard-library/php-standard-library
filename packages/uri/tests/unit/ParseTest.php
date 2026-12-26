@@ -409,13 +409,34 @@ final class ParseTest extends TestCase
         URI\parse("http://[::1]:80\n");
     }
 
-    public function testPortWithTrailingNewlineIsNotAPort(): void
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideControlCharactersAndSpaces(): iterable
     {
-        $uri = URI\parse("http://host:80\n");
+        yield 'line break in host' => ["http://host\r\nX: y/"];
+        yield 'line break after port' => ["http://host:80\n"];
+        yield 'NUL in host' => ["http://host\0.example/"];
+        yield 'space in host' => ['http://ho st/'];
+        yield 'tab in user info' => ["http://us\ter@host/"];
+        yield 'line break in path' => ["http://host/a\r\nX: y"];
+        yield 'unit separator in path' => ["/a\x1Fb"];
+        yield 'space in query' => ['http://host/?q=a b'];
+        yield 'delete in fragment' => ["http://host/#a\x7F"];
+    }
 
-        $authority = $uri->authority;
-        static::assertNotNull($authority);
-        static::assertNull($authority->port);
+    #[DataProvider('provideControlCharactersAndSpaces')]
+    public function testControlCharacterOrSpaceThrows(string $input): void
+    {
+        $this->expectException(InvalidURIException::class);
+        $this->expectExceptionMessage('URI contains a control character or a space; percent-encode it.');
+
+        URI\parse($input);
+    }
+
+    public function testPercentEncodedControlCharactersAndSpacesAreKept(): void
+    {
+        static::assertSame('http://host/%00%20%0A?q=%20#%7F', URI\parse('http://host/%00%20%0A?q=%20#%7F')->toString());
     }
 
     public function testPathWithColonAfterFirstSegment(): void

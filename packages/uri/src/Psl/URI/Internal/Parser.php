@@ -46,6 +46,7 @@ final class Parser
     public static function parse(string $input): URI
     {
         self::rejectNonASCII($input);
+        self::rejectControlCharactersAndSpaces($input);
         self::validatePercentEncoding($input);
 
         $matches = [];
@@ -104,6 +105,20 @@ final class Parser
     {
         if (preg_match('/[\x80-\xFF]/', $input)) {
             throw InvalidURIException::forNonASCII();
+        }
+    }
+
+    /**
+     * Reject ASCII control characters and spaces, which a URI can only hold percent-encoded.
+     *
+     * @throws InvalidURIException If the input contains a control character or a space.
+     *
+     * @link https://datatracker.ietf.org/doc/html/rfc3986#section-2
+     */
+    private static function rejectControlCharactersAndSpaces(string $input): void
+    {
+        if (preg_match('/[\x00-\x20\x7F]/', $input)) {
+            throw InvalidURIException::forControlCharacterOrSpace();
         }
     }
 

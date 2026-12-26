@@ -15,6 +15,7 @@ use Psl\URI\Internal\Parser;
  * - Dot-segment removal (path traversal prevention)
  *
  * Rejects non-ASCII input; use the IRI component for Unicode.
+ * Rejects control characters and spaces; percent-encode them.
  *
  * @throws Exception\InvalidURIException If the input is not a valid RFC 3986 URI.
  *

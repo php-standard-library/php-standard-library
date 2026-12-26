@@ -47,4 +47,9 @@ final class InvalidURIException extends InvalidArgumentException
     {
         return new self('URI contains non-ASCII characters; use the IRI component for internationalized identifiers.');
     }
+
+    public static function forControlCharacterOrSpace(): self
+    {
+        return new self('URI contains a control character or a space; percent-encode it.');
+    }
 }
