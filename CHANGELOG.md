@@ -11,6 +11,7 @@
 - fix(vec): accept string keys in the arguments spread into `intersect()`, as in `Vec\intersect($first, $second, ...['a' => $third])`, which threw `ArgumentCountError`
 - fix(dict): accept string keys in the array given to `flatten()`, and in the arguments spread into `merge()`, `diff()`, `diff_by_key()`, `intersect()` and `intersect_by_key()`, which threw `ArgumentCountError`
 - fix(foundation): accept named arguments in `invariant()` and `invariant_violation()`, as in `invariant(false, 'Expected %s', name: $name)`, which threw `ArgumentCountError`
+- fix(io): accept named arguments in `write()`, `write_line()`, `write_error()` and `write_error_line()`, as in `IO\write_line('Hello, %s!', name: $name)`, which threw `ArgumentCountError`
 
 ## 6.4.2
 

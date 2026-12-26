@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Psl\IO;
 
-use function sprintf;
+use function vsprintf;
 
 /**
  * Write all of the requested data to the error output handle.
@@ -24,5 +24,5 @@ use function sprintf;
  */
 function write_error(string $message, mixed ...$args): void
 {
-    namespace\error_handle()?->writeAll($args === [] ? $message : sprintf($message, ...$args));
+    namespace\error_handle()?->writeAll($args === [] ? $message : vsprintf($message, $args));
 }

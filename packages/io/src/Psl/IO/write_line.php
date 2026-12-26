@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Psl\IO;
 
-use function sprintf;
+use function vsprintf;
 
 /**
  * Write all of the requested data to the output handle, followed by a new line.
@@ -22,5 +22,5 @@ use function sprintf;
  */
 function write_line(string $message, mixed ...$args): void
 {
-    namespace\output_handle()->writeAll(($args === [] ? $message : sprintf($message, ...$args)) . "\n");
+    namespace\output_handle()->writeAll(($args === [] ? $message : vsprintf($message, $args)) . "\n");
 }
