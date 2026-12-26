@@ -707,6 +707,14 @@ final class DurationTest extends TestCase
         DateTime\Duration::fromIso8601('PTABC');
     }
 
+    public function testFromIso8601WithTrailingNewline(): void
+    {
+        $this->expectException(DateTime\Exception\ParserException::class);
+        $this->expectExceptionMessage("Invalid ISO 8601 duration \"PT5H\n\".");
+
+        DateTime\Duration::fromIso8601("PT5H\n");
+    }
+
     public function testAddToTimestamp(): void
     {
         $ts = DateTime\Timestamp::fromParts(1000, 0);

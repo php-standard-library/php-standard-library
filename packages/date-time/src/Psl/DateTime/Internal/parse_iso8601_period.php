@@ -33,7 +33,7 @@ function parse_iso8601_period(string $value): array
     // Weeks format: P(\d+)W
     /** @var array<int, string> $matches */
     $matches = [];
-    if (1 === preg_match('/^P(\d+)W$/', $input, $matches)) {
+    if (1 === preg_match('/^P(\d+)W$/D', $input, $matches)) {
         $days = (int) $matches[1] * DateTime\DAYS_PER_WEEK;
 
         return [0, 0, $negative ? -$days : $days];
@@ -42,7 +42,7 @@ function parse_iso8601_period(string $value): array
     // Date-only format: P[(\d+)Y][(\d+)M][(\d+)D]
     /** @var array<int, string> $matches */
     $matches = [];
-    if (1 !== preg_match('/^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)D)?$/', $input, $matches)) {
+    if (1 !== preg_match('/^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)D)?$/D', $input, $matches)) {
         // Check for time component to give a better error message
         if (str_contains($input, 'T')) {
             throw new Exception\ParserException(sprintf(

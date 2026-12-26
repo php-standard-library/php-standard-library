@@ -359,6 +359,24 @@ final class PeriodTest extends TestCase
         DateTime\Period::fromIso8601('PABC');
     }
 
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideIso8601WithTrailingNewline(): iterable
+    {
+        yield 'weeks' => ["P2W\n"];
+        yield 'date' => ["P1Y2M3D\n"];
+    }
+
+    #[DataProvider('provideIso8601WithTrailingNewline')]
+    public function testFromIso8601WithTrailingNewline(string $iso): void
+    {
+        $this->expectException(DateTime\Exception\ParserException::class);
+        $this->expectExceptionMessage('Invalid ISO 8601 period "' . $iso . '".');
+
+        DateTime\Period::fromIso8601($iso);
+    }
+
     public function testAddToDateTime(): void
     {
         $dt = DateTime\DateTime::fromParts(DateTime\Timezone::UTC, 2025, 1, 15, 10, 30, 0);

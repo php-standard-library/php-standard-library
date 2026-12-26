@@ -36,7 +36,7 @@ function parse_iso8601_duration(string $value): array
     // Time-only format: PT[(\d+)H][(\d+)M][(\d+[.\d+]?)S]
     /** @var array<int, string> $matches */
     $matches = [];
-    if (1 !== preg_match('/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$/', $input, $matches)) {
+    if (1 !== preg_match('/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$/D', $input, $matches)) {
         // Check for date component to give a better error message
         if (str_starts_with($input, 'P') && !str_starts_with($input, 'PT')) {
             throw new Exception\ParserException(sprintf(
