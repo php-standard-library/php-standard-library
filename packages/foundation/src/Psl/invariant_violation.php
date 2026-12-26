@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Psl;
 
-use function sprintf;
+use function vsprintf;
 
 /**
  * @param int|float|string ...$args
@@ -17,5 +17,5 @@ use function sprintf;
  */
 function invariant_violation(string $message, mixed ...$args): never
 {
-    throw new Exception\InvariantViolationException(sprintf($message, ...$args));
+    throw new Exception\InvariantViolationException(vsprintf($message, $args));
 }

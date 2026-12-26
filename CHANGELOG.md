@@ -10,6 +10,7 @@
 - fix(vec): accept string keys in the array given to `flatten()`, as in `Vec\flatten(['a' => [1], 'b' => [2]])`, which threw `ArgumentCountError`, and keep every value when inner arrays share a string key: `Vec\flatten([['a' => 1], ['a' => 2]])` returned `[2]` instead of `[1, 2]`
 - fix(vec): accept string keys in the arguments spread into `intersect()`, as in `Vec\intersect($first, $second, ...['a' => $third])`, which threw `ArgumentCountError`
 - fix(dict): accept string keys in the array given to `flatten()`, and in the arguments spread into `merge()`, `diff()`, `diff_by_key()`, `intersect()` and `intersect_by_key()`, which threw `ArgumentCountError`
+- fix(foundation): accept named arguments in `invariant()` and `invariant_violation()`, as in `invariant(false, 'Expected %s', name: $name)`, which threw `ArgumentCountError`
 
 ## 6.4.2
 
