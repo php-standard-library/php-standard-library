@@ -439,6 +439,31 @@ final class ParseTest extends TestCase
         static::assertSame('http://host/%00%20%0A?q=%20#%7F', URI\parse('http://host/%00%20%0A?q=%20#%7F')->toString());
     }
 
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function provideInvalidPorts(): iterable
+    {
+        yield 'letter in port' => ['http://host:8x/', '8x'];
+        yield 'negative port' => ['http://host:-1/', '-1'];
+        yield 'port above the maximum' => ['http://host:65536/', '65536'];
+        yield 'two ports' => ['http://host:80:81/', '80:81'];
+        yield 'colon in host' => ['http://host:b:80/', 'b:80'];
+        yield 'user info without a host' => ['http://user:pass/', 'pass'];
+        yield 'IPv4 host' => ['http://127.0.0.1:x/', 'x'];
+        yield 'IPv6 host' => ['http://[::1]:x/', 'x'];
+        yield 'IPv6 host, port above the maximum' => ['http://[::1]:65536/', '65536'];
+    }
+
+    #[DataProvider('provideInvalidPorts')]
+    public function testInvalidPortThrows(string $input, string $port): void
+    {
+        $this->expectException(InvalidURIException::class);
+        $this->expectExceptionMessage('Invalid URI port "' . $port . '": must be an integer between 0 and 65535.');
+
+        URI\parse($input);
+    }
+
     public function testPathWithColonAfterFirstSegment(): void
     {
         $uri = URI\parse('foo/bar:baz');

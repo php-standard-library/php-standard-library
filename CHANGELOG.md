@@ -8,6 +8,7 @@
 - fix(ansi): reject a hex color that ends in a line break in `Color\hex()`
 - fix(date-time): reject an ISO 8601 string that ends in a line break in `Period::fromIso8601()` and `Duration::fromIso8601()`
 - fix(uri): reject control characters and spaces, which a URI can only hold percent-encoded; `URI\parse()`, and with it `URL\parse()` and `Template::expand()`, accepted them anywhere, so `"http://example.com\r\nX: y/"` gave a host with a line break in it, and dropped a line break after a port or kept one after a scheme
+- fix(uri): reject a port that is not a number after a named or IPv4 host, and a colon in a host name; `URI\parse('http://example.com:8x/')` returned the host `example.com:8x` with no port
 - fix(iri): reject control characters and spaces, which an IRI can only hold percent-encoded; `IRI\parse()` accepted them anywhere, except U+0080 to U+009F outside the authority, and dropped a line break after a port or kept one after a scheme
 
 ## 6.4.3
