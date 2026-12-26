@@ -395,6 +395,29 @@ final class ParseTest extends TestCase
         URI\parse('http://host:65536/');
     }
 
+    public function testSchemeWithTrailingNewlineThrows(): void
+    {
+        $this->expectException(InvalidURIException::class);
+
+        URI\parse("http\n://host/");
+    }
+
+    public function testIPLiteralPortWithTrailingNewlineThrows(): void
+    {
+        $this->expectException(InvalidURIException::class);
+
+        URI\parse("http://[::1]:80\n");
+    }
+
+    public function testPortWithTrailingNewlineIsNotAPort(): void
+    {
+        $uri = URI\parse("http://host:80\n");
+
+        $authority = $uri->authority;
+        static::assertNotNull($authority);
+        static::assertNull($authority->port);
+    }
+
     public function testPathWithColonAfterFirstSegment(): void
     {
         $uri = URI\parse('foo/bar:baz');

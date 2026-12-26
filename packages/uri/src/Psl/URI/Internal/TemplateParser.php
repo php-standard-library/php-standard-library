@@ -119,7 +119,7 @@ final class TemplateParser
                 $prefixStr = substr($varSpec, $colonPos + 1);
                 $varSpec = substr($varSpec, 0, $colonPos);
 
-                if (!preg_match('/^[0-9]+$/', $prefixStr) || (int) $prefixStr > 10_000) {
+                if (!preg_match('/^[0-9]+$/D', $prefixStr) || (int) $prefixStr > 10_000) {
                     throw InvalidTemplateException::forInvalidModifier(':' . $prefixStr);
                 }
 

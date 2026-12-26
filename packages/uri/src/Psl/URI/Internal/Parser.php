@@ -49,7 +49,7 @@ final class Parser
         self::validatePercentEncoding($input);
 
         $matches = [];
-        if (!preg_match('/^(([^:\/?#]+):)?(\/\/([^\/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?$/s', $input, $matches)) {
+        if (!preg_match('/^(([^:\/?#]+):)?(\/\/([^\/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?$/sD', $input, $matches)) {
             return new URI(null, null, '', PathKind::None, null, null);
         }
 
@@ -140,7 +140,7 @@ final class Parser
      */
     private static function validateScheme(string $scheme): void
     {
-        if (!preg_match('/^[a-zA-Z][a-zA-Z0-9+\-.]*$/', $scheme)) {
+        if (!preg_match('/^[a-zA-Z][a-zA-Z0-9+\-.]*$/D', $scheme)) {
             throw InvalidURIException::forInvalidScheme($scheme);
         }
     }
@@ -205,7 +205,7 @@ final class Parser
         $lastColon = strrpos($hostPort, ':');
         if ($lastColon !== false) {
             $potentialPort = substr($hostPort, $lastColon + 1);
-            if ($potentialPort === '' || preg_match('/^[0-9]+$/', $potentialPort)) {
+            if ($potentialPort === '' || preg_match('/^[0-9]+$/D', $potentialPort)) {
                 $hostString = substr($hostPort, 0, $lastColon);
                 if ($potentialPort !== '') {
                     $portValue = (int) $potentialPort;
@@ -221,7 +221,7 @@ final class Parser
         /** @var non-empty-string $hostString */
         $hostString = Normalizer::normalizeHost($hostString);
 
-        if (preg_match('/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/', $hostString)) {
+        if (preg_match('/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/D', $hostString)) {
             try {
                 return [
                     new IPHost(Address::parse($hostString)),
@@ -260,7 +260,7 @@ final class Parser
         if (str_starts_with($afterBrackets, ':')) {
             $portString = substr($afterBrackets, 1);
             if ($portString !== '') {
-                if (!preg_match('/^[0-9]+$/', $portString)) {
+                if (!preg_match('/^[0-9]+$/D', $portString)) {
                     throw InvalidURIException::forInvalidPort($portString);
                 }
 
