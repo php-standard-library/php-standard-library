@@ -111,7 +111,6 @@ final class TemplateParser
 
             if (str_ends_with($varSpec, '*')) {
                 $modifier = '*';
-                /** @var non-negative-int $starLen */
                 $starLen = strlen($varSpec) - 1;
                 $varSpec = substr($varSpec, 0, $starLen);
             } elseif (str_contains($varSpec, ':')) {

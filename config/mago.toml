@@ -39,6 +39,7 @@ no-isset = { enabled = false }
 single-class-per-file = { exclude = ["packages/comparison/tests/", "examples", "docs"] }
 file-name = { exclude = ["examples", "docs"] }
 no-else-clause = { enabled = false }
+excessive-method-length = { threshold = 211 }
 
 [analyzer]
 # docs/generate.php is a build script that depends on league/commonmark, which lives in

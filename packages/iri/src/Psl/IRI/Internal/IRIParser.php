@@ -59,7 +59,6 @@ final class IRIParser
             return new IRI(null, null, '', PathKind::None, null, null);
         }
 
-        /** @var null|non-empty-string $scheme */
         $scheme = ($matches[2] ?? '') !== '' ? $matches[2] : null;
         $hasAuthority = ($matches[3] ?? '') !== '';
         $authorityString = $matches[4] ?? '';

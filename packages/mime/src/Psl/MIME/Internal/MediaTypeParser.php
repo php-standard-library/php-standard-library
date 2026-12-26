@@ -380,7 +380,6 @@ final class MediaTypeParser
                 $encoded = false;
 
                 if (str_ends_with($name, '*')) {
-                    /** @var non-negative-int $nameLen */
                     $nameLen = strlen($name) - 1;
                     /** @var non-empty-lowercase-string $baseName */
                     $baseName = substr($name, 0, $nameLen);

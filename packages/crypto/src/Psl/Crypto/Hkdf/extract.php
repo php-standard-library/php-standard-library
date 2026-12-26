@@ -29,7 +29,6 @@ function extract(
     if ($salt === '') {
         $hashLength = strlen(hash_hmac($algorithm->value, '', '', true));
 
-        /** @var non-empty-string $salt */
         $salt = str_repeat("\x00", $hashLength);
     }
 
