@@ -37,4 +37,9 @@ final class IntersectTest extends TestCase
         yield [[2, 2], [1, 2, 2], [2]];
         yield [[3], new ArrayIterator(['x' => 1, 'y' => 3]), new ArrayIterator([3]), (static fn() => yield 3)()];
     }
+
+    public function testIntersectWithStringKeysInRest(): void
+    {
+        static::assertSame([3], Vec\intersect([1, 2, 3], [1, 2, 3], ...['x' => [2, 3], 'y' => [3]]));
+    }
 }

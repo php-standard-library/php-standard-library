@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Psl\Vec;
 
+use function array_map;
 use function array_merge;
 use function array_values;
 use function is_array;
@@ -45,7 +46,7 @@ function flatten(iterable $iterables): array
 
         if ($allArrays) {
             /** @var array<array<T>> $iterables */
-            return [] === $iterables ? [] : array_values(array_merge(...$iterables));
+            return array_merge(...array_map(array_values(...), array_values($iterables)));
         }
     }
 

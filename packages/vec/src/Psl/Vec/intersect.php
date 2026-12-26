@@ -35,6 +35,6 @@ function intersect(iterable $first, iterable $second, iterable ...$rest): array
     return array_values(array_intersect(
         namespace\values($first),
         namespace\values($second),
-        ...array_map(namespace\values(...), $rest),
+        ...array_map(namespace\values(...), array_values($rest)),
     ));
 }

@@ -27,6 +27,9 @@ final class FlattenTest extends TestCase
         yield 'strings' => [['a', 'b', 'c', 'd'], [['a', 'b'], ['c', 'd']]];
         yield 'mixed types' => [[1, 'a', 2, 'b'], [[1, 'a'], [2, 'b']]];
         yield 'preserves order' => [[3, 1, 4, 1, 5], [[3, 1], [4], [1, 5]]];
+        yield 'string outer keys' => [[1, 2], ['a' => [1], 'b' => [2]]];
+        yield 'mixed outer keys' => [[1, 2, 3], ['a' => [1], 5 => [2], 'b' => [3]]];
+        yield 'shared inner string keys' => [[1, 2], [['a' => 1], ['a' => 2]]];
     }
 
     public function testFlattenWithIterables(): void
