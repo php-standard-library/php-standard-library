@@ -263,6 +263,14 @@ final class ColorTest extends TestCase
         Color\hex('xyz');
     }
 
+    public function testHexWithTrailingNewlineThrows(): void
+    {
+        $this->expectException(Exception\InvalidArgumentException::class);
+        $this->expectExceptionMessage("Expected a valid hex color string, got \"ff0000\n\".");
+
+        Color\hex("#ff0000\n");
+    }
+
     public function testGetValueThrowsForRgb(): void
     {
         $color = Color\rgb(255, 0, 0);

@@ -29,7 +29,7 @@ function hex(string $hex): Color
         $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
     }
 
-    if (!preg_match('/^[0-9a-fA-F]{6}$/', $hex)) {
+    if (!preg_match('/^[0-9a-fA-F]{6}$/D', $hex)) {
         throw new Exception\InvalidArgumentException('Expected a valid hex color string, got "' . $hex . '".');
     }
 
