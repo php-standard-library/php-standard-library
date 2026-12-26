@@ -88,15 +88,17 @@ final class ListenerConcurrentHandshakeTest extends TestCase
         $port = $listener->getLocalAddress()->port;
         $deadline = self::deadline();
         $silent = TCP\connect('127.0.0.1', $port, cancellation: $deadline);
+        $slotFreed = false;
 
         try {
             Async\concurrently([
-                'server' => static function () use ($listener, $inner, $deadline): void {
+                'server' => static function () use ($listener, $inner, $deadline, &$slotFreed): void {
                     try {
                         $listener->accept($deadline);
                         static::fail('Expected the silent peer to time out.');
                     } catch (TLS\Exception\HandshakeFailedException $exception) {
                         static::assertSame('TLS handshake timed out.', $exception->getMessage());
+                        $slotFreed = true;
                     }
 
                     $stream = $listener->accept($deadline);
@@ -104,18 +106,13 @@ final class ListenerConcurrentHandshakeTest extends TestCase
                     $stream->writeAll('accepted', $deadline);
                     $stream->close();
                 },
-                'client' => static function () use ($port, $inner, $deadline): void {
+                'client' => static function () use ($port, $inner, $deadline, &$slotFreed): void {
                     // The silent peer holds the only slot: the client's connection sits in the inner listener.
                     Async\sleep(Duration::milliseconds(150), $deadline);
                     static::assertSame(1, $inner->accepted);
 
-                    $start = hrtime(true);
                     $stream = self::connect($port, $deadline);
-                    static::assertGreaterThan(
-                        0.1,
-                        (hrtime(true) - $start) / 1e9,
-                        'The handshake ran before a slot was free.',
-                    );
+                    static::assertTrue($slotFreed, 'The handshake ran before a slot was free.');
                     static::assertSame(2, $inner->accepted);
 
                     try {
