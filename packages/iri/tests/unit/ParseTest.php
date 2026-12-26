@@ -430,6 +430,32 @@ final class ParseTest extends TestCase
         static::assertSame('http://host/%00%20%0A?q=%20#%7F', IRI\parse('http://host/%00%20%0A?q=%20#%7F')->toString());
     }
 
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function provideInvalidPorts(): iterable
+    {
+        yield 'letter in port' => ['http://例え.jp:8x/', '8x'];
+        yield 'negative port' => ['http://例え.jp:-1/', '-1'];
+        yield 'port above the maximum' => ['http://例え.jp:65536/', '65536'];
+        yield 'two ports' => ['http://例え.jp:80:81/', '80:81'];
+        yield 'colon in host' => ['http://例え.jp:b:80/', 'b:80'];
+        yield 'user info without a host' => ['http://user:pass/', 'pass'];
+        yield 'IPv4 host' => ['http://127.0.0.1:x/', 'x'];
+        yield 'IPv6 host' => ['http://[::1]:x/', 'x'];
+        yield 'IPv6 host, port above the maximum' => ['http://[::1]:65536/', '65536'];
+        yield 'IPv6 host without brackets' => ['http://::1/', ':1'];
+    }
+
+    #[DataProvider('provideInvalidPorts')]
+    public function testInvalidPortThrows(string $input, string $port): void
+    {
+        $this->expectException(InvalidIRIException::class);
+        $this->expectExceptionMessage('Invalid IRI port "' . $port . '": must be an integer between 0 and 65535.');
+
+        IRI\parse($input);
+    }
+
     public function testRegexFailureReturnsEmptyIRI(): void
     {
         $iri = IRI\parse('');

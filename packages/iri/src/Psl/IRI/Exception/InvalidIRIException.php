@@ -55,4 +55,14 @@ final class InvalidIRIException extends InvalidArgumentException
     {
         return new self('Invalid IDNA label "' . $label . '".');
     }
+
+    /**
+     * Create an exception for a port that is not an integer between 0 and 65535.
+     *
+     * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.2.3
+     */
+    public static function forInvalidPort(string $port): self
+    {
+        return new self('Invalid IRI port "' . $port . '": must be an integer between 0 and 65535.');
+    }
 }

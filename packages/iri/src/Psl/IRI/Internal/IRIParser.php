@@ -218,6 +218,8 @@ final class IRIParser
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-2.2
      *
      * @return array{HostInterface, null|int}
+     *
+     * @throws InvalidIRIException If the port is invalid.
      */
     private static function parseHost(string $hostPort): array
     {
@@ -234,10 +236,7 @@ final class IRIParser
 
             $port = null;
             if (str_starts_with($afterBrackets, ':')) {
-                $portString = substr($afterBrackets, 1);
-                if ($portString !== '' && preg_match('/^[0-9]+$/D', $portString)) {
-                    $port = (int) $portString;
-                }
+                $port = self::parsePort(substr($afterBrackets, 1));
             }
 
             $zone = null;
@@ -259,18 +258,10 @@ final class IRIParser
 
         $port = null;
         $hostString = $hostPort;
-        $lastColon = strrpos($hostPort, ':');
-        if ($lastColon !== false) {
-            $potentialPort = substr($hostPort, $lastColon + 1);
-            if ($potentialPort === '' || preg_match('/^[0-9]+$/D', $potentialPort)) {
-                $hostString = substr($hostPort, 0, $lastColon);
-                if ($potentialPort !== '') {
-                    $portValue = (int) $potentialPort;
-                    if ($portValue <= 65_535) {
-                        $port = $portValue;
-                    }
-                }
-            }
+        $firstColon = strpos($hostPort, ':');
+        if ($firstColon !== false) {
+            $hostString = substr($hostPort, 0, $firstColon);
+            $port = self::parsePort(substr($hostPort, $firstColon + 1));
         }
 
         if (preg_match('/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/D', $hostString)) {
@@ -287,5 +278,29 @@ final class IRIParser
 
         /** @var non-empty-string $hostString */
         return [new RegisteredNameHost($hostString), $port];
+    }
+
+    /**
+     * Parse a port, which may be empty.
+     *
+     * @return null|int<0, 65535>
+     *
+     * @throws InvalidIRIException If the port is not an integer between 0 and 65535.
+     *
+     * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.2.3
+     */
+    private static function parsePort(string $port): null|int
+    {
+        if ($port === '') {
+            return null;
+        }
+
+        $value = (int) $port;
+        if (!preg_match('/^[0-9]+$/D', $port) || $value > 65_535) {
+            throw InvalidIRIException::forInvalidPort($port);
+        }
+
+        /** @var int<0, 65535> */
+        return $value;
     }
 }
