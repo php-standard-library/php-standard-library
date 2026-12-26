@@ -6,6 +6,7 @@ namespace Psl\Dict;
 
 use function array_diff_key;
 use function array_map;
+use function array_values;
 
 /**
  * Computes the difference of iterables using keys for comparison.
@@ -26,6 +27,6 @@ function diff_by_key(iterable $first, iterable $second, iterable ...$rest): arra
     return array_diff_key(
         namespace\from_iterable($first),
         namespace\from_iterable($second),
-        ...array_map(namespace\from_iterable(...), $rest),
+        ...array_map(namespace\from_iterable(...), array_values($rest)),
     );
 }

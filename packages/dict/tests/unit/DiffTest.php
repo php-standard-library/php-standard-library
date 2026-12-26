@@ -32,4 +32,9 @@ final class DiffTest extends TestCase
         yield [[6 => 7, 7 => 8], Vec\range(1, 8), Vec\range(1, 6), []];
         yield [[7 => 8], Vec\range(1, 8), Vec\range(1, 6), [6 => 7]];
     }
+
+    public function testDiffWithStringKeysInRest(): void
+    {
+        static::assertSame([3 => 4], Dict\diff([1, 2, 3, 4], [1], ...['x' => [2], 'y' => [3]]));
+    }
 }

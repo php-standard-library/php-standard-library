@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Psl\Dict;
 
 use function array_replace;
+use function array_values;
 use function is_array;
 
 /**
@@ -45,7 +46,7 @@ function flatten(iterable $iterables): array
 
         if ($allArrays) {
             /** @var array<array<Tk, Tv>> $iterables */
-            return [] === $iterables ? [] : array_replace(...$iterables);
+            return [] === $iterables ? [] : array_replace(...array_values($iterables));
         }
     }
 

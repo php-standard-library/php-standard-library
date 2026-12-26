@@ -18,4 +18,9 @@ final class FlattenTest extends TestCase
     {
         static::assertSame(['a' => 1, 'b' => 2, 'c' => 3], Dict\flatten([['a' => 1], ['b' => 2, 'c' => 3]]));
     }
+
+    public function testFlattenWithStringOuterKeys(): void
+    {
+        static::assertSame(['a' => 3, 'b' => 2], Dict\flatten(['x' => ['a' => 1, 'b' => 2], 'y' => ['a' => 3]]));
+    }
 }

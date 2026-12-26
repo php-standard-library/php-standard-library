@@ -34,4 +34,9 @@ final class IntersectTest extends TestCase
         yield [[], Vec\range(1, 8), Vec\range(1, 6), []];
         yield [[5 => 6], Vec\range(1, 8), Vec\range(1, 6), [5 => 6, 6 => 7]];
     }
+
+    public function testIntersectWithStringKeysInRest(): void
+    {
+        static::assertSame([2 => 3], Dict\intersect([1, 2, 3], [1, 2, 3], ...['x' => [2, 3], 'y' => [3]]));
+    }
 }

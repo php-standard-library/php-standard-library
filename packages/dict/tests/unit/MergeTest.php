@@ -59,4 +59,9 @@ final class MergeTest extends TestCase
 
         static::assertSame(['a' => 'b', 'c' => 'd'], $result);
     }
+
+    public function testMergeWithStringKeysInRest(): void
+    {
+        static::assertSame(['a' => 3, 'b' => 2], Dict\merge(['a' => 1], ...['x' => ['b' => 2], 'y' => ['a' => 3]]));
+    }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Psl\Dict;
 
 use function array_replace;
+use function array_values;
 use function is_array;
 
 /**
@@ -38,7 +39,7 @@ function merge(iterable $first, iterable ...$rest): array
         }
 
         /** @var array<array<Tk, Tv>> $rest */
-        return array_replace($first, ...$rest);
+        return array_replace($first, ...array_values($rest));
     }
 
     /** @var list<iterable<Tk, Tv>> $iterables */

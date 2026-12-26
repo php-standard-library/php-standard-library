@@ -8,6 +8,7 @@ use Stringable;
 
 use function array_diff;
 use function array_map;
+use function array_values;
 
 /**
  * Computes the difference of iterables.
@@ -28,6 +29,6 @@ function diff(iterable $first, iterable $second, iterable ...$rest): array
     return array_diff(
         namespace\from_iterable($first),
         namespace\from_iterable($second),
-        ...array_map(namespace\from_iterable(...), $rest),
+        ...array_map(namespace\from_iterable(...), array_values($rest)),
     );
 }

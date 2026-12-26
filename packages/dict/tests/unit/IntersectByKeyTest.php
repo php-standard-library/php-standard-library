@@ -42,4 +42,16 @@ final class IntersectByKeyTest extends TestCase
         yield [[], Vec\range(1, 8), Vec\range(1, 6), []];
         yield [[5 => 6], Vec\range(1, 8), Vec\range(1, 6), [5 => 6, 6 => 7]];
     }
+
+    public function testIntersectByKeyWithStringKeysInRest(): void
+    {
+        static::assertSame(
+            ['b' => 2],
+            Dict\intersect_by_key(
+                ['a' => 1, 'b' => 2],
+                ['a' => 0, 'b' => 0],
+                ...['x' => ['b' => 0], 'y' => ['b' => 0]],
+            ),
+        );
+    }
 }
