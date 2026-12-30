@@ -12,6 +12,7 @@ use Psl\DNS\Record\RecordType;
 use Psl\DNSSEC\Exception\InvalidProofException;
 
 use function in_array;
+use function strcmp;
 use function strpos;
 use function strtoupper;
 use function substr;
@@ -343,11 +344,12 @@ final class NSEC3ProofValidator
             return false;
         }
 
-        if ($owner > $next) {
-            return $target > $owner || $target < $next;
+        // Not `<` and `>`, which compare hashes such as `1E5` and `100000` as numbers.
+        if (strcmp($owner, $next) > 0) {
+            return strcmp($target, $owner) > 0 || strcmp($target, $next) < 0;
         }
 
-        return $target > $owner && $target < $next;
+        return strcmp($target, $owner) > 0 && strcmp($target, $next) < 0;
     }
 
     /**

@@ -5,6 +5,7 @@
 ### security
 
 - fix(dnssec): reject an NSEC, NSEC3, SOA or DS record used as a proof when its signature is that of a wildcard; the signed NSEC record of `*.example` could be replayed under the name of an existing host, so `SecureResolver` accepted a forged "no such record" answer as authenticated
+- fix(dns, dnssec): compare the labels of names, and NSEC3 hashes, octet by octet in denial proofs; labels made of digits were compared as numbers, so in a zone such as a reverse zone a genuine NSEC record could be replayed to deny names that exist
 
 ### type system
 

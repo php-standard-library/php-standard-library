@@ -32,6 +32,17 @@ final class NsecProofValidatorAdditionalTest extends TestCase
         NSECProofValidator::validateNxdomain('beta.example.com', [$nsec]);
     }
 
+    public function testNsecNxdomainComparesDigitsAsOctets(): void
+    {
+        // `50` is not between `10` and `100`, since `5` comes after `1`.
+        $nsec = new NSECRecord('10.example.com', Duration::seconds(3600), '100.example.com', [RecordType::A]);
+
+        $this->expectException(InvalidProofException::class);
+        $this->expectExceptionMessage('No NSEC record covers the query name');
+
+        NSECProofValidator::validateNxdomain('50.example.com', [$nsec]);
+    }
+
     public function testNsecNxdomainThrowsWhenWildcardExists(): void
     {
         $nsec1 = new NSECRecord(

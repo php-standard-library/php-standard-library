@@ -8,6 +8,7 @@ use function array_reverse;
 use function count;
 use function explode;
 use function min;
+use function strcmp;
 use function strpos;
 use function strtolower;
 use function substr;
@@ -32,7 +33,7 @@ final class DNSName
     /**
      * Canonical DNS name ordering per RFC 4034 Section 6.1.
      *
-     * Names are compared label-by-label from the rightmost label.
+     * Names are compared label-by-label from the rightmost label, and labels octet by octet.
      *
      * @pure
      */
@@ -49,7 +50,8 @@ final class DNSName
         $minCount = min($countA, $countB);
 
         for ($i = 0; $i < $minCount; $i++) {
-            $cmp = $labelsA[$i] <=> $labelsB[$i];
+            // Not `<=>`, which compares labels such as `10` and `9` as numbers.
+            $cmp = strcmp($labelsA[$i], $labelsB[$i]);
             if ($cmp !== 0) {
                 return $cmp;
             }

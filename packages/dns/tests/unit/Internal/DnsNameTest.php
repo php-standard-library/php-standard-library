@@ -56,6 +56,13 @@ final class DnsNameTest extends TestCase
         static::assertGreaterThan(0, DNSName::canonicalOrder('z.example.com', 'a.example.com'));
     }
 
+    public function testCanonicalOrderComparesDigitsAsOctets(): void
+    {
+        static::assertLessThan(0, DNSName::canonicalOrder('10.example.com', '9.example.com'));
+        static::assertGreaterThan(0, DNSName::canonicalOrder('50.example.com', '100.example.com'));
+        static::assertNotSame(0, DNSName::canonicalOrder('1.example.com', '01.example.com'));
+    }
+
     public function testGetAncestorsFromLeaf(): void
     {
         $ancestors = DNSName::getAncestors('sub.example.com');
