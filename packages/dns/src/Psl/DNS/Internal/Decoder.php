@@ -1291,7 +1291,8 @@ final class Decoder
 
                 $labels[] = $wire ? chr($lengthByte) . $label : $label;
                 $totalLength += $lengthByte + 1;
-                if ($totalLength > 253) {
+                // The most is 255 octets with the root label, which is not counted here.
+                if ($totalLength > 254) {
                     throw ProtocolException::forCompressionNameTooLong();
                 }
             }

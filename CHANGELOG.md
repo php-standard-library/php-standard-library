@@ -37,6 +37,7 @@
 - fix(dns, dnssec): check the signature of an NSEC record over its next name as it is, with its case and any null byte; `SecureResolver` rejected every answer that needs a denial from zones on Cloudflare, such as `www.example.com`
 - fix(dnssec): keep the keys of the parent zone in `TrustChainResolver` when a DS query finds a signed CNAME, or a DNAME above the name; an alias is not a delegation, and every signed answer that starts at one, such as `www.icann.org`, was rejected
 - fix(dnssec): check the signature of an HTTPS or SVCB record over its target with its case; `SecureResolver` rejected such records with an uppercase letter in their target
+- fix(dns): decode a name of 255 octets, the longest that DNS allows; a response with one threw `ProtocolException`
 
 ### other
 

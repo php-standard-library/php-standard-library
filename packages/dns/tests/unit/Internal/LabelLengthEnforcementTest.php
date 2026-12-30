@@ -8,6 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Psl\Binary\Writer;
 use Psl\DNS\Exception\ProtocolException;
 use Psl\DNS\Internal\Decoder;
+use Psl\DNS\Internal\Encoder;
 use Psl\Str;
 use Psl\Str\Byte;
 
@@ -53,6 +54,19 @@ final class LabelLengthEnforcementTest extends TestCase
         $response = Decoder::decode($writer->toString());
 
         static::assertCount(1, $response->answers);
+    }
+
+    public function testAcceptsNameOfExactly255Octets(): void
+    {
+        $name = Str\join([Str\repeat('a', 63), Str\repeat('b', 63), Str\repeat('c', 63), Str\repeat('d', 61)], '.');
+        $encoded = Encoder::encodeName($name);
+        static::assertSame(255, Byte\length($encoded));
+
+        $writer = new Writer();
+        $writer = $writer->u16(0x1234)->u16(0x8180)->u16(0)->u16(1)->u16(0)->u16(0);
+        $writer = $writer->bytes($encoded)->u16(1)->u16(1)->u32(300)->u16(4)->bytes("\x01\x02\x03\x04");
+
+        static::assertSame($name, Decoder::decode($writer->toString())->answers[0]->name);
     }
 
     public function testRejectsNameLongerThan253Characters(): void
