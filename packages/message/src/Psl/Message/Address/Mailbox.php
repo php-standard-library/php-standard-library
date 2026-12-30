@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Psl\Message\Address;
 
 use Psl\Encoding\EncodedWord;
+use Psl\Encoding\Exception\ParsingException as EncodingParsingException;
 use Psl\Message\Exception\InvalidMailboxException;
 use Psl\Message\Exception\ParsingException;
 use Psl\Message\Internal;
@@ -311,7 +312,8 @@ final readonly class Mailbox implements Stringable
     /**
      * Parse the display-name portion before an angle-bracket address.
      *
-     * Handles quoted strings and RFC 2047 encoded-words.
+     * Handles quoted strings and RFC 2047 encoded-words. An encoded-word that cannot be decoded is
+     * kept as it is (RFC 2047 section 6.3).
      *
      * @pure
      */
@@ -328,7 +330,11 @@ final readonly class Mailbox implements Stringable
             return preg_replace('/\\\\([\x09\x20-\x7e])/', '$1', substr($displayPart, 1, $innerLen));
         }
 
-        return EncodedWord\decode($displayPart);
+        try {
+            return EncodedWord\decode($displayPart);
+        } catch (EncodingParsingException) {
+            return $displayPart;
+        }
     }
 
     /**

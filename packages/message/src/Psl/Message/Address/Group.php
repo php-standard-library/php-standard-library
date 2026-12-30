@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Psl\Message\Address;
 
 use Psl\Encoding\EncodedWord;
+use Psl\Encoding\Exception\ParsingException as EncodingParsingException;
 use Psl\Message\Exception\InvalidArgumentException;
 use Psl\Message\Exception\ParsingException;
 use Stringable;
@@ -103,7 +104,11 @@ final readonly class Group implements Stringable
         if (str_starts_with($displayName, '"') && str_ends_with($displayName, '"') && strlen($displayName) >= 2) {
             $displayName = preg_replace('/\\\\([\x09\x20-\x7e])/', '$1', substr($displayName, 1, -1)) ?? '';
         } else {
-            $displayName = EncodedWord\decode($displayName);
+            try {
+                $displayName = EncodedWord\decode($displayName);
+            } catch (EncodingParsingException) {
+                // @mago-expect lint:no-empty-catch-clause - keep the name as it is (RFC 2047 section 6.3)
+            }
         }
 
         if (strpbrk($displayName, "\r\n\0") !== false) {

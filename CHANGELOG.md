@@ -14,6 +14,7 @@
 - fix(mime): parse media types, media ranges, parameters and `Content-Transfer-Encoding` headers, and look up file extensions, whatever `mb_internal_encoding()` is; with `UTF-16`, `MediaType::parse('image/png')` threw
 - fix(type): coerce `"true"` and `"false"` in `bool()`, whatever `mb_internal_encoding()` is
 - fix(terminal): place the cursor of `TextInput` by UTF-8 characters, whatever `mb_internal_encoding()` is
+- fix(message): keep a display name that cannot be decoded, such as one with an unknown charset, in `Mailbox::parse()` and `Group::parse()`; they threw `Psl\Encoding\Exception\ParsingException`, so one such `From` header made `new Message()` throw
 
 ## 6.4.4
 

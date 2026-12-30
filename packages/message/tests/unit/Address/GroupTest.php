@@ -534,4 +534,12 @@ final class GroupTest extends TestCase
 
         Group::parse('Outer: Inner: alice@example.com;;');
     }
+
+    public function testParseKeepsADisplayNameThatCannotBeDecoded(): void
+    {
+        $group = Group::parse('=?X-UNKNOWN?Q?Team?=: bob@example.com;');
+
+        static::assertSame('=?X-UNKNOWN?Q?Team?=', $group->displayName);
+        static::assertCount(1, $group->mailboxes);
+    }
 }

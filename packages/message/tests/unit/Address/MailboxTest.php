@@ -926,4 +926,13 @@ final class MailboxTest extends TestCase
         static::assertSame('u@e.com', $mailbox->address);
         static::assertNull($mailbox->comment);
     }
+
+    public function testParseKeepsADisplayNameThatCannotBeDecoded(): void
+    {
+        $mailbox = Mailbox::parse('=?X-UNKNOWN?Q?Bob?= <bob@example.com>');
+
+        static::assertSame('=?X-UNKNOWN?Q?Bob?=', $mailbox->displayName);
+        static::assertSame('bob@example.com', $mailbox->address);
+        static::assertSame($mailbox->displayName, Mailbox::parse($mailbox->toString())->displayName);
+    }
 }
