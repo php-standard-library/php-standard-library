@@ -13,6 +13,9 @@ use Psl\HTTP\Client\Exception\RuntimeException;
  */
 final class UnprocessedRequestException extends RuntimeException
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         public readonly RuntimeException $failure,
     ) {

@@ -16,6 +16,8 @@ final readonly class Key
 {
     /**
      * @throws Exception\InvalidArgumentException If the key is not exactly {@see KEY_BYTES} bytes.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         #[SensitiveParameter]

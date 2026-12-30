@@ -116,6 +116,8 @@ class Stream implements Network\StreamInterface
 
     /**
      * @return resource|object|null
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed
@@ -123,12 +125,18 @@ class Stream implements Network\StreamInterface
         return $this->handle->getStream();
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getLocalAddress(): Address
     {
         return $this->localAddress;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getPeerAddress(): Address
     {
@@ -212,6 +220,9 @@ class Stream implements Network\StreamInterface
         }
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function isClosed(): bool
     {

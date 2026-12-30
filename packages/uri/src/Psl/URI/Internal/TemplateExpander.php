@@ -44,6 +44,8 @@ final class TemplateExpander
      * @param array<string, null|string|int|float|list<string>|array<string, string>> $variables
      *
      * @link https://datatracker.ietf.org/doc/html/rfc6570#section-3
+     *
+     * @pure
      */
     public static function expand(array $parts, array $variables): string
     {
@@ -65,6 +67,8 @@ final class TemplateExpander
      *
      * @param list<array{name: string, modifier: string, prefix: null|int}> $varSpecs
      * @param array<string, null|string|int|float|list<string>|array<string, string>> $variables
+     *
+     * @pure
      */
     private static function expandExpression(string $operator, array $varSpecs, array $variables): string
     {
@@ -127,6 +131,8 @@ final class TemplateExpander
      * Expand an array value per RFC 6570.
      *
      * @param list<string>|array<string, string> $value
+     *
+     * @pure
      */
     private static function expandArray(
         string $name,
@@ -193,6 +199,8 @@ final class TemplateExpander
 
     /**
      * Encode a value for template expansion.
+     *
+     * @pure
      */
     private static function encodeValue(string $value, bool $allowReserved): string
     {
@@ -205,6 +213,8 @@ final class TemplateExpander
 
     /**
      * Encode a value allowing only unreserved characters.
+     *
+     * @pure
      */
     private static function encodeUnreservedOnly(string $value): string
     {
@@ -213,6 +223,8 @@ final class TemplateExpander
 
     /**
      * Encode a value allowing unreserved + reserved characters.
+     *
+     * @pure
      */
     private static function encodeReservedAllowed(string $value): string
     {
@@ -255,6 +267,8 @@ final class TemplateExpander
 
     /**
      * Format a named variable expansion (e.g. "name=value" or just "name" when empty).
+     *
+     * @pure
      */
     private static function formatNamed(string $name, string $encoded, string $ifEmpty, bool $allowReserved): string
     {
@@ -268,6 +282,8 @@ final class TemplateExpander
 
     /**
      * Get the first character prefix for an operator.
+     *
+     * @pure
      */
     private static function getFirst(string $operator): string
     {
@@ -284,6 +300,8 @@ final class TemplateExpander
 
     /**
      * Get the separator for an operator.
+     *
+     * @pure
      */
     private static function getSeparator(string $operator): string
     {
@@ -298,6 +316,8 @@ final class TemplateExpander
 
     /**
      * Whether the operator uses named expansion.
+     *
+     * @pure
      */
     private static function isNamed(string $operator): bool
     {
@@ -306,6 +326,8 @@ final class TemplateExpander
 
     /**
      * Get the if-empty string for an operator.
+     *
+     * @pure
      */
     private static function getIfEmpty(string $operator): string
     {
@@ -314,6 +336,8 @@ final class TemplateExpander
 
     /**
      * Whether the operator allows reserved characters.
+     *
+     * @pure
      */
     private static function allowReserved(string $operator): bool
     {

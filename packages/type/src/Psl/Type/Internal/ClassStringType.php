@@ -83,6 +83,9 @@ final readonly class ClassStringType extends Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

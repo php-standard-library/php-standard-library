@@ -10,6 +10,8 @@ use function strlen;
 /**
  * Determine whether B-encoding should be used based on the proportion of non-ASCII bytes.
  *
+ * @pure
+ *
  * @internal
  */
 function should_use_b_encoding(string $text): bool

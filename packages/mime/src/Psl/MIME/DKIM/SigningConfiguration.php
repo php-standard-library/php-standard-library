@@ -41,6 +41,8 @@ final readonly class SigningConfiguration
      * @param list<non-empty-lowercase-string> $headersToIgnore Lowercase header names to exclude from
      *                                                          signing. The "From" header is always signed
      *                                                          regardless of this list.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $domain,
@@ -56,6 +58,8 @@ final readonly class SigningConfiguration
 
     /**
      * Return a new configuration with the given signing algorithm.
+     *
+     * @psalm-mutation-free
      */
     public function withAlgorithm(Algorithm $algorithm): self
     {
@@ -74,6 +78,8 @@ final readonly class SigningConfiguration
 
     /**
      * Return a new configuration with the given header canonicalization mode.
+     *
+     * @psalm-mutation-free
      */
     public function withHeaderCanonicalization(Canonicalization $canonicalization): self
     {
@@ -92,6 +98,8 @@ final readonly class SigningConfiguration
 
     /**
      * Return a new configuration with the given body canonicalization mode.
+     *
+     * @psalm-mutation-free
      */
     public function withBodyCanonicalization(Canonicalization $canonicalization): self
     {
@@ -112,6 +120,8 @@ final readonly class SigningConfiguration
      * Return a new configuration with the given signature expiration delay.
      *
      * @param int<0, max> $seconds Number of seconds after signing until expiry. 0 disables expiration.
+     *
+     * @psalm-mutation-free
      */
     public function withSignatureExpirationDelay(int $seconds): self
     {
@@ -135,6 +145,8 @@ final readonly class SigningConfiguration
      * carries an "l=" tag, even without {@see withIncludeBodyLength()}.
      *
      * @param int<0, max> $maxLength Maximum body bytes to hash. 0 means no limit.
+     *
+     * @psalm-mutation-free
      */
     public function withBodyMaxLength(int $maxLength): self
     {
@@ -155,6 +167,8 @@ final readonly class SigningConfiguration
      * Return a new configuration that includes or excludes the "l=" (body length) tag.
      *
      * The tag is always included when the body is truncated to the maximum body length.
+     *
+     * @psalm-mutation-free
      */
     public function withIncludeBodyLength(bool $include = true): self
     {
@@ -176,6 +190,8 @@ final readonly class SigningConfiguration
      *
      * @param list<non-empty-lowercase-string> $headers Lowercase header names to skip. The "From"
      *                                                  header is always signed regardless.
+     *
+     * @psalm-mutation-free
      */
     public function withHeadersToIgnore(array $headers): self
     {

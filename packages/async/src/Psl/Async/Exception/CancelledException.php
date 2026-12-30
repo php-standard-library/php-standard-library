@@ -14,6 +14,9 @@ use Throwable;
  */
 final class CancelledException extends RuntimeException
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly CancellationTokenInterface $token,
         null|Throwable $previous = null,
@@ -23,6 +26,8 @@ final class CancelledException extends RuntimeException
 
     /**
      * Returns the cancellation token that triggered this exception.
+     *
+     * @psalm-mutation-free
      */
     public function getToken(): CancellationTokenInterface
     {

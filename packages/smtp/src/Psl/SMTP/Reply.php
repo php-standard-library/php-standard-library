@@ -18,6 +18,9 @@ use function intdiv;
  */
 final readonly class Reply implements Stringable
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         public int $code,
         public null|EnhancedStatusCode $enhancedStatus,
@@ -26,6 +29,8 @@ final readonly class Reply implements Stringable
 
     /**
      * 2yz: The requested action has been successfully completed.
+     *
+     * @psalm-mutation-free
      */
     public function isPositiveCompletion(): bool
     {
@@ -35,6 +40,8 @@ final readonly class Reply implements Stringable
     /**
      * 3yz: The command has been accepted, but the requested action is held
      * in abeyance, pending receipt of further information.
+     *
+     * @psalm-mutation-free
      */
     public function isPositiveIntermediate(): bool
     {
@@ -44,6 +51,8 @@ final readonly class Reply implements Stringable
     /**
      * 4yz: The command was not accepted, and the requested action did not occur.
      * The error condition is temporary.
+     *
+     * @psalm-mutation-free
      */
     public function isTransientNegativeCompletion(): bool
     {
@@ -53,6 +62,8 @@ final readonly class Reply implements Stringable
     /**
      * 5yz: The command was not accepted and the requested action did not occur.
      * The client SHOULD NOT repeat the exact request.
+     *
+     * @psalm-mutation-free
      */
     public function isPermanentNegativeCompletion(): bool
     {
@@ -61,6 +72,8 @@ final readonly class Reply implements Stringable
 
     /**
      * x0z: Syntax errors, syntactically correct but unfitting commands, or unimplemented commands.
+     *
+     * @psalm-mutation-free
      */
     public function isSyntaxCategory(): bool
     {
@@ -69,6 +82,8 @@ final readonly class Reply implements Stringable
 
     /**
      * x1z: Replies to requests for information.
+     *
+     * @psalm-mutation-free
      */
     public function isInformationCategory(): bool
     {
@@ -77,6 +92,8 @@ final readonly class Reply implements Stringable
 
     /**
      * x2z: Replies referring to the transmission channel.
+     *
+     * @psalm-mutation-free
      */
     public function isConnectionsCategory(): bool
     {
@@ -85,6 +102,8 @@ final readonly class Reply implements Stringable
 
     /**
      * x3z/x4z: Unspecified.
+     *
+     * @psalm-mutation-free
      */
     public function isUnspecifiedCategory(): bool
     {
@@ -95,12 +114,17 @@ final readonly class Reply implements Stringable
 
     /**
      * x5z: Replies indicating the status of the receiver mail system.
+     *
+     * @psalm-mutation-free
      */
     public function isMailSystemCategory(): bool
     {
         return intdiv($this->code % 100, 10) === 5;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function toString(): string
     {
         if ($this->enhancedStatus !== null) {
@@ -110,6 +134,9 @@ final readonly class Reply implements Stringable
         return $this->code . ' ' . $this->message;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __toString(): string
     {
         return $this->toString();

@@ -14,6 +14,9 @@ use Psl\Channel;
  */
 final class EmptyChannelException extends OutOfBoundsException implements ExceptionInterface
 {
+    /**
+     * @pure
+     */
     public static function create(): EmptyChannelException
     {
         return new self('Attempted to receiver from an empty channel.');

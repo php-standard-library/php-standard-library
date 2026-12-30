@@ -18,6 +18,8 @@ use const STREAM_CRYPTO_METHOD_TLSv1_3_SERVER;
 /**
  * Compute the crypto method bitmask from min/max TLS versions.
  *
+ * @pure
+ *
  * @internal
  *
  * @codeCoverageIgnore

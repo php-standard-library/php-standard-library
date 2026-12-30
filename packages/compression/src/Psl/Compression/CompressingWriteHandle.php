@@ -56,6 +56,9 @@ final class CompressingWriteHandle implements IO\BufferedWriteHandleInterface
      */
     private bool $finished = false;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly IO\WriteHandleInterface $inner,
         private readonly CompressorInterface $compressor,
@@ -198,6 +201,8 @@ final class CompressingWriteHandle implements IO\BufferedWriteHandleInterface
     /**
      * The pending output to pass to the inner handle: the buffer itself when nothing of it was written yet, which
      * copies nothing, and otherwise at most {@see MAXIMUM_WRITE_CHUNK_SIZE} bytes of it.
+     *
+     * @psalm-mutation-free
      */
     private function pending(): string
     {

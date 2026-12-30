@@ -26,12 +26,18 @@ final readonly class ArrayKeyType extends UnionType
         parent::__construct(new StringType(), new IntType());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function matches(mixed $value): bool
     {
         return is_string($value) || is_int($value);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function assert(mixed $value): mixed
     {
@@ -54,6 +60,9 @@ final readonly class ArrayKeyType extends UnionType
         return parent::coerce($value);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

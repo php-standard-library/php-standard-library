@@ -312,6 +312,8 @@ final class Huffman
 
     /**
      * @return array<int<0, 255>, int>
+     *
+     * @pure
      */
     private static function getBitLengths(): array
     {
@@ -331,6 +333,8 @@ final class Huffman
      * @param string $data The raw data to estimate.
      *
      * @return int The estimated number of bits.
+     *
+     * @pure
      */
     public static function estimateEncodedBits(string $data, int $length): int
     {
@@ -349,6 +353,8 @@ final class Huffman
      * @param string $data The raw data to encode.
      *
      * @return string The Huffman-encoded bytes.
+     *
+     * @pure
      */
     public static function encode(string $data): string
     {
@@ -387,6 +393,8 @@ final class Huffman
      * @throws DecodingException If the data contains invalid Huffman sequences or padding.
      *
      * @return string The decoded raw data.
+     *
+     * @pure
      */
     public static function decode(string $data): string
     {
@@ -442,6 +450,8 @@ final class Huffman
 
     /**
      * @return array{list<list<array{int, int}>>, list<bool>}
+     *
+     * @pure
      */
     private static function getDecodeMachine(): array
     {
@@ -457,6 +467,8 @@ final class Huffman
 
     /**
      * @return array<array-key, int>
+     *
+     * @pure
      */
     private static function buildTrie(): array
     {
@@ -485,6 +497,8 @@ final class Huffman
      * @param array<array-key, int> $trie
      *
      * @return array{list<list<array{int, int}>>, list<bool>}
+     *
+     * @pure
      */
     private static function buildNibbleTable(array $trie): array
     {

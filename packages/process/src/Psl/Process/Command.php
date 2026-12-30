@@ -35,6 +35,8 @@ final readonly class Command
      * @param array<string, null|string> $environment Variables set for the child process; a null value
      *                                                 removes the variable from the inherited environment.
      * @param bool $inheritEnvironment Whether the child process starts from a copy of the parent's environment.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(
         private string $program,
@@ -55,6 +57,8 @@ final readonly class Command
      * Arguments should be added via {@see withArgument()} or {@see withArguments()}.
      *
      * @param non-empty-string $program
+     *
+     * @pure
      */
     public static function create(string $program): self
     {
@@ -78,6 +82,8 @@ final readonly class Command
      * This allows shell features like pipes, globbing, and variable expansion.
      *
      * @param non-empty-string $command
+     *
+     * @pure
      */
     public static function shell(string $command): self
     {
@@ -96,6 +102,8 @@ final readonly class Command
 
     /**
      * Adds an argument to pass to the program.
+     *
+     * @psalm-mutation-free
      */
     public function withArgument(string $argument): self
     {
@@ -116,6 +124,8 @@ final readonly class Command
      * Adds multiple arguments to pass to the program.
      *
      * @param list<string> $arguments
+     *
+     * @psalm-mutation-free
      */
     public function withArguments(array $arguments): self
     {
@@ -137,6 +147,8 @@ final readonly class Command
      *
      * The name must be non-empty and contain neither "=" nor NULL bytes, and the value
      * must not contain NULL bytes; otherwise spawning the process fails.
+     *
+     * @psalm-mutation-free
      */
     public function withEnvironmentVariable(string $name, string $value): self
     {
@@ -159,6 +171,8 @@ final readonly class Command
      * The same restrictions as {@see withEnvironmentVariable()} apply to each variable.
      *
      * @param array<string, string> $variables
+     *
+     * @psalm-mutation-free
      */
     public function withEnvironmentVariables(array $variables): self
     {
@@ -180,6 +194,8 @@ final readonly class Command
      *
      * This removes the variable whether it was set on this command or would be
      * inherited from the parent process; setting it again afterwards restores it.
+     *
+     * @psalm-mutation-free
      */
     public function withoutEnvironmentVariable(string $name): self
     {
@@ -201,6 +217,8 @@ final readonly class Command
      *
      * The child process starts with an empty environment instead of a copy of the
      * parent's; only variables set on the command after this call are passed to it.
+     *
+     * @psalm-mutation-free
      */
     public function withClearedEnvironment(): self
     {
@@ -219,6 +237,8 @@ final readonly class Command
 
     /**
      * Sets the working directory for the child process.
+     *
+     * @psalm-mutation-free
      */
     public function withWorkingDirectory(string $directory): self
     {
@@ -237,6 +257,8 @@ final readonly class Command
 
     /**
      * Configures the stdin descriptor for the child process.
+     *
+     * @psalm-mutation-free
      */
     public function withStdin(Stdio $stdio): self
     {
@@ -255,6 +277,8 @@ final readonly class Command
 
     /**
      * Configures the stdout descriptor for the child process.
+     *
+     * @psalm-mutation-free
      */
     public function withStdout(Stdio $stdio): self
     {
@@ -273,6 +297,8 @@ final readonly class Command
 
     /**
      * Configures the stderr descriptor for the child process.
+     *
+     * @psalm-mutation-free
      */
     public function withStderr(Stdio $stdio): self
     {
@@ -291,6 +317,8 @@ final readonly class Command
 
     /**
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function getProgram(): string
     {
@@ -299,6 +327,8 @@ final readonly class Command
 
     /**
      * @return list<string>
+     *
+     * @psalm-mutation-free
      */
     public function getArguments(): array
     {
@@ -311,6 +341,8 @@ final readonly class Command
      * Variables inherited from the parent process are not included.
      *
      * @return array<string, string>
+     *
+     * @psalm-mutation-free
      */
     public function getEnvironmentVariables(): array
     {
@@ -326,6 +358,9 @@ final readonly class Command
         return $variables;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function getWorkingDirectory(): null|string
     {
         return $this->workingDirectory;
@@ -515,6 +550,8 @@ final readonly class Command
      * passes through the system shell (/bin/sh on Unix, cmd.exe on Windows).
      *
      * @return list<string>|string
+     *
+     * @psalm-mutation-free
      */
     private function buildCommand(): array|string
     {
@@ -530,6 +567,8 @@ final readonly class Command
      * @param 0|1|2 $fd
      *
      * @return array{0: 'pipe', 1: 'r'|'w'}|array{0: 'file', 1: non-empty-string, 2: 'r'|'w'}|object|resource
+     *
+     * @psalm-mutation-free
      */
     private function buildDescriptor(Stdio $stdio, string $mode, int $fd): mixed
     {

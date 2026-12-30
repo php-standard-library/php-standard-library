@@ -245,6 +245,8 @@ final class Listener implements Unix\ListenerInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getLocalAddress(): Network\Address
@@ -254,6 +256,8 @@ final class Listener implements Unix\ListenerInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool

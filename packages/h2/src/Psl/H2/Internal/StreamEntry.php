@@ -51,6 +51,9 @@ final class StreamEntry
      */
     public int $receivedDataLength = 0;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         int $initialSendWindow = DEFAULT_INITIAL_WINDOW_SIZE,
         int $initialReceiveWindow = DEFAULT_INITIAL_WINDOW_SIZE,

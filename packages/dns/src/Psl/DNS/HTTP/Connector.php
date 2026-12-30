@@ -54,6 +54,9 @@ use const FILTER_VALIDATE_IP;
  */
 final readonly class Connector implements ConnectorInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private ConnectorInterface $connector,
         private ResolverInterface $resolver,

@@ -16,6 +16,9 @@ use function sprintf;
  */
 final class FullChannelException extends OutOfBoundsException implements ExceptionInterface
 {
+    /**
+     * @pure
+     */
     public static function ofCapacity(int $capacity): FullChannelException
     {
         return new self(sprintf('Channel has reached its full capacity of %d.', $capacity));

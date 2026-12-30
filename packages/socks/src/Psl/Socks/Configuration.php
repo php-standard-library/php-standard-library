@@ -18,6 +18,8 @@ final readonly class Configuration
      * @param int<0, 65535> $proxyPort SOCKS5 proxy server port.
      * @param non-empty-string|null $username Optional authentication username.
      * @param non-empty-string|null $password Optional authentication password.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $proxyHost,

@@ -18,6 +18,9 @@ use Psl\DateTime\Duration;
  */
 final readonly class DeliverBy
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         public Duration $deadline,
         public DeliverByMode $mode = DeliverByMode::Return,

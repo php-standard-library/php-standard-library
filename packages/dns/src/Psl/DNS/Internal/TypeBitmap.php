@@ -89,6 +89,8 @@ final class TypeBitmap
      * Encode a list of record kinds into a type bitmap.
      *
      * @param list<RecordType> $types
+     *
+     * @pure
      */
     public static function encode(array $types): string
     {

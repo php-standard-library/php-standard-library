@@ -25,6 +25,8 @@ final readonly class DirectedGraph implements GraphInterface
      * @param array<non-empty-string, TNode> $nodes Map from node key to node
      * @param array<non-empty-string, list<Edge<TNode, TWeight>>> $edges Map from node key to edges
      *
+     * @psalm-mutation-free
+     *
      * @internal Use Graph\directed() to create instances
      */
     public function __construct(

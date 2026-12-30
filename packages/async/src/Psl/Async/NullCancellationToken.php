@@ -18,11 +18,17 @@ final readonly class NullCancellationToken implements CancellationTokenInterface
 {
     public bool $cancellable;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct()
     {
         $this->cancellable = false;
     }
 
+    /**
+     * @pure
+     */
     public static function default(): static
     {
         return new self();
@@ -43,6 +49,8 @@ final readonly class NullCancellationToken implements CancellationTokenInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     public function isCancelled(): bool
     {
@@ -51,6 +59,8 @@ final readonly class NullCancellationToken implements CancellationTokenInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     public function throwIfCancelled(): void {}
 }

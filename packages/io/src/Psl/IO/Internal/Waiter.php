@@ -28,6 +28,9 @@ final class Waiter
 
     private null|Throwable $failure = null;
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(
         private readonly Suspension $suspension,
     ) {}

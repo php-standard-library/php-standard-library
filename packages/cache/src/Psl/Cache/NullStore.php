@@ -25,6 +25,8 @@ final class NullStore implements StoreInterface
      * @param non-empty-string $key Ignored.
      *
      * @throws Exception\UnavailableItemException Always.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function get(string $key): never

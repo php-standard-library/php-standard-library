@@ -21,6 +21,8 @@ use function unpack;
  *
  * Returns `image/bmp`, or null if the content is too short or the header size is unknown.
  *
+ * @pure
+ *
  * @internal
  */
 function sniff_bmp(string $content): null|string

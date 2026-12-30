@@ -30,6 +30,8 @@ final class KeyTag
      * byte as the high byte of a 16-bit word.
      *
      * @return int The computed 16-bit key tag value.
+     *
+     * @pure
      */
     public static function compute(DNSKEYRecord $dnskey): int
     {

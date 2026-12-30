@@ -22,6 +22,8 @@ final readonly class StringType extends Type\Type
 {
     /**
      * @psalm-assert-if-true string $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -50,6 +52,8 @@ final readonly class StringType extends Type\Type
      * @psalm-assert string $value
      *
      * @throws AssertException
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): string
@@ -61,6 +65,9 @@ final readonly class StringType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

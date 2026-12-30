@@ -49,6 +49,8 @@ final class HandshakeWaiter
      * Prepare the waits of a handshake on the given stream.
      *
      * @param resource $stream The stream the handshake runs on.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         /**

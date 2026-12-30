@@ -86,6 +86,9 @@ final readonly class ConvertedType extends Type\Type
         return $this->into->assert($value);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

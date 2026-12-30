@@ -32,6 +32,8 @@ final readonly class HostsFileResolver implements ResolverInterface
     /**
      * @param ResolverInterface $inner The underlying resolver for non-matching queries.
      * @param HostsFile $hostsFile The parsed hosts file to consult for A and AAAA lookups.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private ResolverInterface $inner,

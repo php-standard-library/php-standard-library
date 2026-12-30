@@ -52,6 +52,8 @@ final class Iterator implements Countable, SeekableIterator
 
     /**
      * @param Generator<Tk, Tv, mixed, mixed> $generator
+     *
+     * @psalm-mutation-free
      */
     public function __construct(Generator $generator)
     {
@@ -82,6 +84,8 @@ final class Iterator implements Countable, SeekableIterator
      * @param iterable<Tsk, Tsv> $iterable
      *
      * @return Iterator<Tsk, Tsv>
+     *
+     * @pure
      */
     public static function create(iterable $iterable): Iterator
     {

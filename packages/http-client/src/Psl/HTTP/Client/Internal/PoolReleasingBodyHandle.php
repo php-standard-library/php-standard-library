@@ -34,6 +34,8 @@ final class PoolReleasingBodyHandle implements IO\ReadHandleInterface, IO\CloseH
     /**
      * @param IO\ReadHandleInterface $inner The inner body handle to read from.
      * @param Closure(bool): void $onComplete Called exactly once with true if the body was fully consumed (safe to reuse), or false if the body was discarded (connection tainted).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly IO\ReadHandleInterface $inner,
@@ -103,6 +105,9 @@ final class PoolReleasingBodyHandle implements IO\ReadHandleInterface, IO\CloseH
         return $eof;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function isClosed(): bool
     {
         return $this->closed;

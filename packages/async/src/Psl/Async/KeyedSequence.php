@@ -59,6 +59,8 @@ final class KeyedSequence
 
     /**
      * @param (Closure(Tk, Tin): Tout) $operation
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly Closure $operation,
@@ -190,6 +192,8 @@ final class KeyedSequence
      * @param Tk $key
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function getPendingOperations(string|int $key): int
     {
@@ -200,6 +204,8 @@ final class KeyedSequence
      * Get the number of total operations pending execution.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function getTotalPendingOperations(): int
     {
@@ -217,6 +223,8 @@ final class KeyedSequence
      * If this method returns `true`, it means the sequence is busy, future calls to `waitFor` will wait.
      *
      * @param Tk $key
+     *
+     * @psalm-mutation-free
      */
     public function hasPendingOperations(string|int $key): bool
     {
@@ -225,6 +233,8 @@ final class KeyedSequence
 
     /**
      * Check if there's any operations pending execution.
+     *
+     * @psalm-mutation-free
      */
     public function hasAnyPendingOperations(): bool
     {
@@ -238,6 +248,8 @@ final class KeyedSequence
      * If this method returns `false`, it means the sequence is not busy, future calls to `waitFor` will execute immediately.
      *
      * @param Tk $key
+     *
+     * @psalm-mutation-free
      */
     public function hasOngoingOperations(string|int $key): bool
     {
@@ -246,6 +258,8 @@ final class KeyedSequence
 
     /**
      * Check if the sequence has any ongoing operations.
+     *
+     * @psalm-mutation-free
      */
     public function hasAnyOngoingOperations(): bool
     {
@@ -256,6 +270,8 @@ final class KeyedSequence
      * Get the number of total ongoing operations.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function getTotalOngoingOperations(): int
     {

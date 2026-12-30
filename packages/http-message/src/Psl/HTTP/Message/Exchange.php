@@ -72,6 +72,8 @@ final readonly class Exchange
      *
      * @param Request $request The request that initiated or represents this exchange.
      * @param Response $response The response received for this exchange.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(Request $request, Response $response)
     {

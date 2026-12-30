@@ -21,6 +21,8 @@ final readonly class Template implements Stringable
     /**
      * @param string $template The original template string.
      * @param list<string|array{operator: string, variables: list<array{name: string, modifier: string, prefix: null|int}>}> $parts Parsed template parts.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private string $template,
@@ -35,6 +37,8 @@ final readonly class Template implements Stringable
      * @throws Exception\InvalidURIException If the expanded result is not a valid URI.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc6570#section-3
+     *
+     * @psalm-mutation-free
      */
     public function expand(array $variables): URI\URI
     {
@@ -45,6 +49,8 @@ final readonly class Template implements Stringable
 
     /**
      * Returns the original template string.
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -53,6 +59,8 @@ final readonly class Template implements Stringable
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

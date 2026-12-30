@@ -30,6 +30,8 @@ final class SOARecord implements RecordInterface
      * @param Duration $retry The interval before a failed refresh should be retried.
      * @param Duration $expire The upper limit on the interval before the zone is no longer authoritative.
      * @param Duration $minimumTtl The TTL limit for negative answers (RFC 2308).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

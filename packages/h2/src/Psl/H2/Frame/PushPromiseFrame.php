@@ -31,6 +31,8 @@ final readonly class PushPromiseFrame implements FrameInterface
      * @param int<1, max> $promisedStreamId The stream reserved for the pushed response.
      * @param string $headerBlockFragment The HPACK-encoded header block fragment.
      * @param bool $endHeaders Whether the END_HEADERS flag is set.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,
@@ -46,6 +48,8 @@ final readonly class PushPromiseFrame implements FrameInterface
      *
      * @throws ProtocolException If the payload is too short or has an invalid fixed size.
      * @throws FrameDecodingException If the stream IDs are missing or the payload is malformed.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -95,6 +99,8 @@ final readonly class PushPromiseFrame implements FrameInterface
      * Serialize this PUSH_PROMISE frame into a RawFrame with the promised stream ID and header block fragment.
      *
      * Padding is not added during serialization.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

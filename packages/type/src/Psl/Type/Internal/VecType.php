@@ -36,6 +36,8 @@ final readonly class VecType extends Type\Type
 
     /**
      * @psalm-assert-if-true list<Tv> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -133,6 +135,9 @@ final readonly class VecType extends Type\Type
         return $result;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

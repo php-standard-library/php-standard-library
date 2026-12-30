@@ -24,6 +24,8 @@ final class DNAMERecord implements RecordInterface
      * @param string $name The domain whose descendants this record redirects.
      * @param Duration $duration The time-to-live for this record.
      * @param string $target The replacement domain for names below this owner.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

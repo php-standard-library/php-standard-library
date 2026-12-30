@@ -28,6 +28,8 @@ interface ChildInterface
      * Returns the stdin handle for writing to the process.
      *
      * @throws Exception\StreamUnavailableException If stdin was not configured as piped.
+     *
+     * @psalm-mutation-free
      */
     public function getStdin(): IO\WriteHandleInterface&IO\CloseHandleInterface&IO\StreamHandleInterface;
 
@@ -35,6 +37,8 @@ interface ChildInterface
      * Returns the stdout handle for reading from the process.
      *
      * @throws Exception\StreamUnavailableException If stdout was not configured as piped.
+     *
+     * @psalm-mutation-free
      */
     public function getStdout(): IO\ReadHandleInterface&IO\CloseHandleInterface&IO\StreamHandleInterface;
 
@@ -42,6 +46,8 @@ interface ChildInterface
      * Returns the stderr handle for reading from the process.
      *
      * @throws Exception\StreamUnavailableException If stderr was not configured as piped.
+     *
+     * @psalm-mutation-free
      */
     public function getStderr(): IO\ReadHandleInterface&IO\CloseHandleInterface&IO\StreamHandleInterface;
 

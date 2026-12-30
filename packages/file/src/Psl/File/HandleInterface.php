@@ -13,6 +13,8 @@ interface HandleInterface extends IO\StreamHandleInterface, IO\SeekHandleInterfa
 {
     /**
      * Gets the path to the file.
+     *
+     * @psalm-mutation-free
      */
     public function getPath(): string;
 

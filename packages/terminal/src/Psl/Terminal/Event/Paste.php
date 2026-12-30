@@ -13,6 +13,9 @@ namespace Psl\Terminal\Event;
  */
 final readonly class Paste
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         public string $text,
     ) {}

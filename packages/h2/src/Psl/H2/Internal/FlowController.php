@@ -24,6 +24,9 @@ final class FlowController
     /** @var int Current connection-level receive window size in bytes. */
     private int $connectionReceiveWindow;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(int $initialWindow = DEFAULT_INITIAL_WINDOW_SIZE)
     {
         $this->connectionSendWindow = $initialWindow;
@@ -32,6 +35,8 @@ final class FlowController
 
     /**
      * Return the current connection-level send window size.
+     *
+     * @psalm-mutation-free
      */
     public function connectionSendWindow(): int
     {
@@ -40,6 +45,8 @@ final class FlowController
 
     /**
      * Return the current connection-level receive window size.
+     *
+     * @psalm-mutation-free
      */
     public function connectionReceiveWindow(): int
     {
@@ -135,6 +142,8 @@ final class FlowController
 
     /**
      * Return the available send window for a stream (minimum of connection and stream windows).
+     *
+     * @psalm-mutation-free
      */
     public function availableSendWindow(StreamEntry $stream): int
     {

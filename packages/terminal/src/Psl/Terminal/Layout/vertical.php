@@ -15,6 +15,8 @@ use Psl\Terminal\Rect;
  *
  * @return list<Rect> The resulting rects, one per constraint.
  *
+ * @pure
+ *
  * @api
  */
 function vertical(Frame|Rect $area, array $constraints): array

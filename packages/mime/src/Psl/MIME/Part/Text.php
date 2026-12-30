@@ -58,6 +58,8 @@ final readonly class Text implements PartInterface
      * @param null|TransferEncoding $encoding The transfer encoding to apply; defaults to quoted-printable.
      *
      * @throws InvalidMediaTypeComponentException If the subtype is not a valid MIME type component.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         IO\ReadHandleInterface $handle,
@@ -80,6 +82,8 @@ final readonly class Text implements PartInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function body(): IO\ReadHandleInterface
     {

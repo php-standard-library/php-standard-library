@@ -31,6 +31,8 @@ final readonly class SearchDomainResolver implements ResolverInterface
      * @param ResolverInterface $inner The underlying resolver to delegate expanded queries to.
      * @param list<string> $searchDomains Search domains to append.
      * @param int<1, max> $numberOfDots Minimum dots in a name to skip search domain expansion.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private ResolverInterface $inner,
@@ -65,6 +67,8 @@ final readonly class SearchDomainResolver implements ResolverInterface
 
     /**
      * Determine whether the name is fully qualified (trailing dot or enough dots).
+     *
+     * @psalm-mutation-free
      */
     private function isFullyQualified(string $name): bool
     {

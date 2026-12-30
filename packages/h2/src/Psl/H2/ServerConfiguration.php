@@ -30,6 +30,8 @@ final readonly class ServerConfiguration implements DefaultInterface
      *                                               Null disables BDP auto-tuning; a value enables it
      *                                               and caps the dynamically adjusted window at this size.
      * @param positive-int $writeBufferThreshold Buffered write data is flushed when it reaches this size in bytes.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public array $settings = [],
@@ -39,6 +41,9 @@ final readonly class ServerConfiguration implements DefaultInterface
         public int $writeBufferThreshold = 65_536,
     ) {}
 
+    /**
+     * @pure
+     */
     #[Override]
     public static function default(): static
     {
@@ -49,6 +54,8 @@ final readonly class ServerConfiguration implements DefaultInterface
      * Return a new configuration with the given settings overrides.
      *
      * @param array<positive-int, non-negative-int> $settings
+     *
+     * @psalm-mutation-free
      */
     public function withSettings(array $settings): self
     {
@@ -63,6 +70,8 @@ final readonly class ServerConfiguration implements DefaultInterface
 
     /**
      * Return a new configuration with the given rate limiter.
+     *
+     * @psalm-mutation-free
      */
     public function withRateLimiter(null|RateLimiter $rateLimiter): self
     {
@@ -80,6 +89,8 @@ final readonly class ServerConfiguration implements DefaultInterface
      *
      * @param int<0, max> $maxHeaderBlockSize The most bytes the fragments of one received field block may add up to,
      *                                      {@see DEFAULT_MAX_HEADER_BLOCK_SIZE} by default; 0 for unlimited.
+     *
+     * @psalm-mutation-free
      */
     public function withMaxHeaderBlockSize(int $maxHeaderBlockSize): self
     {
@@ -96,6 +107,8 @@ final readonly class ServerConfiguration implements DefaultInterface
      * Return a new configuration with BDP auto-tuning enabled at the given window cap.
      *
      * @param null|int<1, max> $maxReceiveWindowSize Null to disable, or the maximum window size in bytes.
+     *
+     * @psalm-mutation-free
      */
     public function withMaxReceiveWindowSize(null|int $maxReceiveWindowSize): self
     {
@@ -112,6 +125,8 @@ final readonly class ServerConfiguration implements DefaultInterface
      * Return a new configuration with the given write buffer flush threshold.
      *
      * @param positive-int $writeBufferThreshold
+     *
+     * @psalm-mutation-free
      */
     public function withWriteBufferThreshold(int $writeBufferThreshold): self
     {

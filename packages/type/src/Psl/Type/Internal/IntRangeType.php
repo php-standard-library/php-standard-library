@@ -30,6 +30,8 @@ final readonly class IntRangeType extends Type\Type
 {
     /**
      * @throws InvariantViolationException If $min is greater than $max.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private int $min,
@@ -40,6 +42,8 @@ final readonly class IntRangeType extends Type\Type
 
     /**
      * @psalm-assert-if-true int $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -105,6 +109,8 @@ final readonly class IntRangeType extends Type\Type
      * @psalm-assert int $value
      *
      * @throws AssertException
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): int
@@ -116,6 +122,9 @@ final readonly class IntRangeType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

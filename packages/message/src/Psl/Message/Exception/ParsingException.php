@@ -16,6 +16,9 @@ namespace Psl\Message\Exception;
  */
 final class ParsingException extends RuntimeException
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(string $message)
     {
         parent::__construct($message);
@@ -23,6 +26,8 @@ final class ParsingException extends RuntimeException
 
     /**
      * The input is not a valid mailbox (RFC 5322 §3.4).
+     *
+     * @pure
      */
     public static function forInvalidMailbox(string $input): self
     {
@@ -31,6 +36,8 @@ final class ParsingException extends RuntimeException
 
     /**
      * The input is not a valid group (RFC 5322 §3.4).
+     *
+     * @pure
      */
     public static function forInvalidGroup(string $input): self
     {
@@ -39,6 +46,8 @@ final class ParsingException extends RuntimeException
 
     /**
      * The input is not a valid Message-ID (RFC 5322 §3.6.4).
+     *
+     * @pure
      */
     public static function forInvalidMessageId(string $input): self
     {
@@ -47,6 +56,8 @@ final class ParsingException extends RuntimeException
 
     /**
      * The input is not a valid address list (RFC 5322 §3.4).
+     *
+     * @pure
      */
     public static function forInvalidAddressList(string $input): self
     {
@@ -55,6 +66,8 @@ final class ParsingException extends RuntimeException
 
     /**
      * The raw message bytes do not conform to RFC 5322 structure.
+     *
+     * @pure
      */
     public static function forMalformedMessage(string $reason): self
     {

@@ -18,6 +18,8 @@ use Psl\URL\Exception\InvalidURLException;
  *
  * @throws InvalidURLException If the IRI cannot be converted or the resulting URI does not meet URL constraints.
  *
+ * @pure
+ *
  * @api
  */
 function from_iri(IRI $iri): URL

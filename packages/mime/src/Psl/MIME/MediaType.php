@@ -76,6 +76,8 @@ final readonly class MediaType implements Stringable
      * @param string $subtype The subtype (e.g. "json", "vnd.api+xml").
      *
      * @throws InvalidMediaTypeComponentException If the type or subtype is empty, exceeds 127 characters, or contains invalid characters.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(string $type, string $subtype, null|Parameters $parameters = null)
     {
@@ -109,6 +111,8 @@ final readonly class MediaType implements Stringable
      *
      * @throws Exception\MediaTypeParsingException If the registered type string is malformed.
      * @throws InvalidMediaTypeComponentException If the registered type has invalid components.
+     *
+     * @pure
      */
     public static function fromExtension(string $extension): null|self
     {
@@ -129,6 +133,8 @@ final readonly class MediaType implements Stringable
      *
      * @throws Exception\ParsingException If the input is malformed.
      * @throws InvalidMediaTypeComponentException If the type or subtype is invalid.
+     *
+     * @pure
      */
     public static function parse(string $input): self
     {
@@ -143,6 +149,8 @@ final readonly class MediaType implements Stringable
      * Get the essence (type/subtype without parameters).
      *
      * @return non-empty-lowercase-string
+     *
+     * @psalm-mutation-free
      */
     public function essence(): string
     {
@@ -158,6 +166,8 @@ final readonly class MediaType implements Stringable
      * parameters are ignored. Extensions are returned without the leading dot.
      *
      * @return list<non-empty-string>
+     *
+     * @psalm-mutation-free
      */
     public function extensions(): array
     {
@@ -170,6 +180,8 @@ final readonly class MediaType implements Stringable
      * Only the type/subtype essence is checked; parameters are ignored.
      *
      * @link https://www.iana.org/assignments/media-types/media-types.xhtml
+     *
+     * @psalm-mutation-free
      */
     public function isRegistered(): bool
     {
@@ -180,6 +192,8 @@ final readonly class MediaType implements Stringable
      * Extract the structured syntax suffix from a subtype.
      *
      * Example: "vnd.api+json" → "json"
+     *
+     * @pure
      */
     private static function extractSuffix(string $subtype): string
     {
@@ -195,6 +209,8 @@ final readonly class MediaType implements Stringable
      * Extract the registration tree prefix from a subtype.
      *
      * Example: "vnd.company.app" → "vnd"
+     *
+     * @pure
      */
     private static function extractTree(string $subtype): string
     {
@@ -220,6 +236,8 @@ final readonly class MediaType implements Stringable
      * @param Closure(): never $throw
      *
      * @psalm-assert non-empty-lowercase-string $component
+     *
+     * @pure
      */
     private static function validateComponent(string $component, Closure $throw): void
     {
@@ -247,6 +265,8 @@ final readonly class MediaType implements Stringable
      * Example: "text/html; charset=utf-8"
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -259,6 +279,8 @@ final readonly class MediaType implements Stringable
      * @see self::toString()
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

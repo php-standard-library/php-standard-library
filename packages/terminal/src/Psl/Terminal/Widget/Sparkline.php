@@ -45,6 +45,8 @@ final class Sparkline implements WidgetInterface
 
     /**
      * @param list<float> $data Data points, each 0.0–1.0.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(array $data)
     {
@@ -53,6 +55,8 @@ final class Sparkline implements WidgetInterface
 
     /**
      * @param list<float> $data Data points, each 0.0–1.0.
+     *
+     * @pure
      */
     public static function new(array $data): self
     {

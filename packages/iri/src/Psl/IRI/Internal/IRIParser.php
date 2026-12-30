@@ -45,6 +45,8 @@ final class IRIParser
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-2.2
      *
      * @throws InvalidIRIException If the input is not a valid IRI.
+     *
+     * @pure
      */
     public static function parse(string $input): IRI
     {
@@ -110,6 +112,8 @@ final class IRIParser
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-2.2
      *
      * @throws InvalidIRIException If characters are invalid.
+     *
+     * @pure
      */
     private static function validateIRICharacters(string $component, bool $allowPrivateUse): void
     {
@@ -147,6 +151,8 @@ final class IRIParser
      * Check if a code point is a valid ucschar per RFC 3987.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-2.2
+     *
+     * @pure
      */
     private static function isUcsChar(int $cp): bool
     {
@@ -194,6 +200,8 @@ final class IRIParser
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-2.2
      *
      * @throws InvalidIRIException If the authority is malformed.
+     *
+     * @pure
      */
     private static function parseAuthority(string $authority): Authority
     {
@@ -220,6 +228,8 @@ final class IRIParser
      * @return array{HostInterface, null|int}
      *
      * @throws InvalidIRIException If the port is invalid.
+     *
+     * @pure
      */
     private static function parseHost(string $hostPort): array
     {
@@ -288,6 +298,8 @@ final class IRIParser
      * @throws InvalidIRIException If the port is not an integer between 0 and 65535.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.2.3
+     *
+     * @pure
      */
     private static function parsePort(string $port): null|int
     {

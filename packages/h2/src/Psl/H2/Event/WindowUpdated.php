@@ -24,6 +24,8 @@ final readonly class WindowUpdated implements EventInterface
     /**
      * @param int<0, max> $streamId The stream whose window was updated (0 for connection-level).
      * @param int<1, 2147483647> $increment The number of bytes added to the flow control window.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,

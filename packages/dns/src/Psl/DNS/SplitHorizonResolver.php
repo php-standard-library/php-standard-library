@@ -32,6 +32,8 @@ final readonly class SplitHorizonResolver implements ResolverInterface
     /**
      * @param list<Route> $routes Domain patterns mapped to resolvers.
      * @param ResolverInterface $default Resolver for unmatched domains and reverse lookups.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private array $routes,
@@ -54,6 +56,8 @@ final readonly class SplitHorizonResolver implements ResolverInterface
 
     /**
      * Find the resolver for the given query name by matching against configured routes.
+     *
+     * @psalm-mutation-free
      */
     private function resolve(string $name): ResolverInterface
     {
@@ -72,6 +76,8 @@ final readonly class SplitHorizonResolver implements ResolverInterface
 
     /**
      * Check whether a name matches a domain pattern on a domain boundary.
+     *
+     * @pure
      */
     private static function matchesDomain(string $name, string $pattern): bool
     {

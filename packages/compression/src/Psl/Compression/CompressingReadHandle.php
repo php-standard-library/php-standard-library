@@ -31,6 +31,8 @@ final class CompressingReadHandle implements IO\ReadHandleInterface
 
     /**
      * @param positive-int $chunkSize Number of bytes to read from the inner handle per iteration.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly IO\ReadHandleInterface $inner,
@@ -90,6 +92,8 @@ final class CompressingReadHandle implements IO\ReadHandleInterface
      *
      * Returns true only after the inner handle reaches EOF and the compressor
      * has been finalized, with all buffered output consumed.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function reachedEndOfDataSource(): bool

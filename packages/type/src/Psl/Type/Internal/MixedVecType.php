@@ -23,6 +23,8 @@ final readonly class MixedVecType extends Type\Type
 {
     /**
      * @psalm-assert-if-true list<mixed> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -71,6 +73,8 @@ final readonly class MixedVecType extends Type\Type
      * @return list<mixed>
      *
      * @psalm-assert list<mixed> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): array
@@ -82,6 +86,9 @@ final readonly class MixedVecType extends Type\Type
         return $value;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

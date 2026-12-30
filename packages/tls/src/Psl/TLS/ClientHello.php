@@ -23,6 +23,8 @@ final readonly class ClientHello
     /**
      * @param ?non-empty-string $serverName
      * @param ?list<non-empty-string> $alpnProtocols
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private Network\StreamInterface $stream,
@@ -34,6 +36,8 @@ final readonly class ClientHello
      * The SNI hostname the client requested, or null if not present.
      *
      * @return ?non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function getServerName(): null|string
     {
@@ -44,6 +48,8 @@ final readonly class ClientHello
      * The ALPN protocols the client advertised, or null if not present.
      *
      * @return ?list<non-empty-string>
+     *
+     * @psalm-mutation-free
      */
     public function getAlpnProtocols(): null|array
     {

@@ -30,6 +30,8 @@ final class DSRecord implements RecordInterface
      * @param Algorithm       $algorithm  The algorithm of the referenced DNSKEY record.
      * @param DigestAlgorithm $digestType The digest algorithm used.
      * @param string          $digest     The hex-encoded digest of the referenced DNSKEY record.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

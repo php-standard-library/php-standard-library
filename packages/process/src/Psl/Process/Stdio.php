@@ -19,6 +19,9 @@ final readonly class Stdio
     private const int TYPE_HANDLE = 3;
     private const int TYPE_TTY = 4;
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(
         private int $type,
         private null|IO\StreamHandleInterface $handle = null,
@@ -26,6 +29,8 @@ final readonly class Stdio
 
     /**
      * A new pipe should be arranged to connect the parent and child processes.
+     *
+     * @pure
      */
     public static function piped(): self
     {
@@ -34,6 +39,8 @@ final readonly class Stdio
 
     /**
      * The child inherits from the corresponding parent descriptor.
+     *
+     * @pure
      */
     public static function inherit(): self
     {
@@ -42,6 +49,8 @@ final readonly class Stdio
 
     /**
      * This stream will be ignored. This is the equivalent of attaching the stream to /dev/null.
+     *
+     * @pure
      */
     public static function null(): self
     {
@@ -56,6 +65,8 @@ final readonly class Stdio
      *
      * Only available on Unix systems. On Windows, this will throw a
      * {@see Exception\RuntimeException} when the process is spawned.
+     *
+     * @pure
      */
     public static function tty(): self
     {
@@ -64,6 +75,8 @@ final readonly class Stdio
 
     /**
      * The child will use the given stream handle.
+     *
+     * @pure
      */
     public static function fromStreamHandle(IO\StreamHandleInterface $handle): self
     {
@@ -71,6 +84,8 @@ final readonly class Stdio
     }
 
     /**
+     * @psalm-mutation-free
+     *
      * @internal
      */
     public function isPiped(): bool
@@ -79,6 +94,8 @@ final readonly class Stdio
     }
 
     /**
+     * @psalm-mutation-free
+     *
      * @internal
      */
     public function isInherit(): bool
@@ -87,6 +104,8 @@ final readonly class Stdio
     }
 
     /**
+     * @psalm-mutation-free
+     *
      * @internal
      */
     public function isNull(): bool
@@ -95,6 +114,8 @@ final readonly class Stdio
     }
 
     /**
+     * @psalm-mutation-free
+     *
      * @internal
      */
     public function isTty(): bool
@@ -103,6 +124,8 @@ final readonly class Stdio
     }
 
     /**
+     * @psalm-mutation-free
+     *
      * @internal
      */
     public function isHandle(): bool
@@ -111,6 +134,8 @@ final readonly class Stdio
     }
 
     /**
+     * @psalm-mutation-free
+     *
      * @internal
      */
     public function getHandle(): null|IO\StreamHandleInterface

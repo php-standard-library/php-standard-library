@@ -43,6 +43,8 @@ use function array_key_exists;
  *
  * @return Iterator<int, EitherOrBoth\EitherOrBoth<T, T>>
  *
+ * @pure
+ *
  * @api
  */
 function merge_join_by_key(iterable $left, iterable $right, Closure $key_by): Iterator

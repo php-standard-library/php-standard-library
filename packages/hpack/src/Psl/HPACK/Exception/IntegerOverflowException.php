@@ -15,6 +15,8 @@ final class IntegerOverflowException extends OverflowException
      * Private constructor; use named factory methods instead.
      *
      * @param string $message The exception message.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(string $message)
     {
@@ -25,6 +27,8 @@ final class IntegerOverflowException extends OverflowException
      * Create an exception for an integer value that overflows PHP_INT_MAX.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forValue(): self
     {

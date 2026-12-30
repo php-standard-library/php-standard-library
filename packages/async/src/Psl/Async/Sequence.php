@@ -43,6 +43,8 @@ final class Sequence
 
     /**
      * @param (Closure(Tin): Tout) $operation
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly Closure $operation,
@@ -134,6 +136,8 @@ final class Sequence
      * Get the number of operations pending execution.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function getPendingOperations(): int
     {
@@ -144,6 +148,8 @@ final class Sequence
      * Check if there's any operations pending execution.
      *
      * If this method returns `true`, it means future calls to `waitFor` will wait.
+     *
+     * @psalm-mutation-free
      */
     public function hasPendingOperations(): bool
     {
@@ -155,6 +161,8 @@ final class Sequence
      *
      * If this method returns `true`, it means future calls to `waitFor` will wait.
      * If this method returns `false`, it means future calls to `waitFor` will execute immediately.
+     *
+     * @psalm-mutation-free
      */
     public function hasOngoingOperations(): bool
     {

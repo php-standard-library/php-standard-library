@@ -39,6 +39,8 @@ final class HeaderBlockAssembler
     /**
      * @param int<0, max> $maxBufferSize Maximum accumulated header block size in bytes,
      *                                   {@see DEFAULT_MAX_HEADER_BLOCK_SIZE} by default; 0 for unlimited.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly int $maxBufferSize = DEFAULT_MAX_HEADER_BLOCK_SIZE,
@@ -46,6 +48,8 @@ final class HeaderBlockAssembler
 
     /**
      * Whether a header block is currently being assembled (awaiting CONTINUATION frames).
+     *
+     * @psalm-mutation-free
      */
     public function isActive(): bool
     {
@@ -54,6 +58,8 @@ final class HeaderBlockAssembler
 
     /**
      * Return the stream ID being assembled, or null if no assembly is in progress.
+     *
+     * @psalm-mutation-free
      */
     public function activeStreamId(): null|int
     {

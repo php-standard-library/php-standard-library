@@ -166,6 +166,9 @@ final class H2Session
         }
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function hasStreamWaiters(): bool
     {
         return $this->streamWaiters !== [];

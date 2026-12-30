@@ -15,6 +15,9 @@ use Psl\Math;
  */
 final readonly class Rect
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         public int $x,
         public int $y,
@@ -24,6 +27,8 @@ final readonly class Rect
 
     /**
      * Create a rect at origin (0, 0) with the given dimensions.
+     *
+     * @pure
      */
     public static function fromSize(int $width, int $height): self
     {
@@ -32,6 +37,8 @@ final readonly class Rect
 
     /**
      * Returns the total number of cells in this rect.
+     *
+     * @psalm-mutation-free
      */
     public function area(): int
     {
@@ -40,6 +47,8 @@ final readonly class Rect
 
     /**
      * Returns the right edge x-coordinate (exclusive).
+     *
+     * @psalm-mutation-free
      */
     public function right(): int
     {
@@ -48,6 +57,8 @@ final readonly class Rect
 
     /**
      * Returns the bottom edge y-coordinate (exclusive).
+     *
+     * @psalm-mutation-free
      */
     public function bottom(): int
     {
@@ -56,6 +67,8 @@ final readonly class Rect
 
     /**
      * Returns true if this rect has zero area.
+     *
+     * @psalm-mutation-free
      */
     public function isEmpty(): bool
     {
@@ -69,6 +82,8 @@ final readonly class Rect
      * @param int<0, max> $right
      * @param int<0, max> $bottom
      * @param int<0, max> $left
+     *
+     * @psalm-mutation-free
      */
     public function inner(int $top = 0, int $right = 0, int $bottom = 0, int $left = 0): self
     {
@@ -82,6 +97,8 @@ final readonly class Rect
 
     /**
      * Returns true if the given coordinates are inside this rect.
+     *
+     * @psalm-mutation-free
      */
     public function contains(int $x, int $y): bool
     {

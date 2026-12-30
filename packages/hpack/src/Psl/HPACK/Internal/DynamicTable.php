@@ -53,6 +53,8 @@ final class DynamicTable
      * Create a new dynamic table with the given maximum size.
      *
      * @param int $maxSize Maximum table size in bytes (default: 4096).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(int $maxSize = 4_096)
     {
@@ -98,6 +100,8 @@ final class DynamicTable
      * @param non-negative-int $index
      *
      * @return null|array{non-empty-lowercase-string, string}
+     *
+     * @psalm-mutation-free
      */
     public function get(int $index): null|array
     {
@@ -115,6 +119,8 @@ final class DynamicTable
      * @param non-empty-lowercase-string $name
      *
      * @return null|array{int, bool} [0-based index, full match]
+     *
+     * @psalm-mutation-free
      */
     public function search(string $name, string $value): null|array
     {
@@ -157,6 +163,8 @@ final class DynamicTable
      * Return the number of entries currently in the table.
      *
      * @return int
+     *
+     * @psalm-mutation-free
      */
     public function count(): int
     {
@@ -167,6 +175,8 @@ final class DynamicTable
      * Return the current table size in bytes (including per-entry overhead).
      *
      * @return int
+     *
+     * @psalm-mutation-free
      */
     public function size(): int
     {
@@ -175,6 +185,8 @@ final class DynamicTable
 
     /**
      * Return the maximum table size in bytes.
+     *
+     * @psalm-mutation-free
      */
     public function maxSize(): int
     {

@@ -21,6 +21,8 @@ final class CoercionException extends Exception
 
     /**
      * @param list<string> $paths
+     *
+     * @psalm-mutation-free
      */
     private function __construct(string $actual, string $target, array $paths = [], null|Throwable $previous = null)
     {
@@ -42,11 +44,17 @@ final class CoercionException extends Exception
         $this->target = $target;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function getTargetType(): string
     {
         return $this->target;
     }
 
+    /**
+     * @pure
+     */
     public static function withValue(
         mixed $value,
         string $target,

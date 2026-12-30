@@ -26,6 +26,8 @@ interface StreamInterface extends
 {
     /**
      * Returns the address of the remote side of the connection.
+     *
+     * @psalm-mutation-free
      */
     public function getPeerAddress(): Address;
 

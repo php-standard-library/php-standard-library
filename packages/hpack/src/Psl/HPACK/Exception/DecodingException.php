@@ -15,6 +15,8 @@ final class DecodingException extends RuntimeException
      * Private constructor; use named factory methods instead.
      *
      * @param string $message The exception message.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(string $message)
     {
@@ -25,6 +27,8 @@ final class DecodingException extends RuntimeException
      * Create an exception for Huffman padding that contains non-1 bits.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forInvalidHuffmanPadding(): self
     {
@@ -35,6 +39,8 @@ final class DecodingException extends RuntimeException
      * Create an exception for an EOS symbol encountered in Huffman-encoded data.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forEosInHuffmanData(): self
     {
@@ -45,6 +51,8 @@ final class DecodingException extends RuntimeException
      * Create an exception for an incomplete Huffman sequence at the end of data.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forIncompleteHuffmanSequence(): self
     {
@@ -55,6 +63,8 @@ final class DecodingException extends RuntimeException
      * Create an exception for a table size update that does not occur at the start of a header block.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forTableSizeUpdateNotAtBlockStart(): self
     {
@@ -65,6 +75,8 @@ final class DecodingException extends RuntimeException
      * Create an exception for unexpected end of HPACK data.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forUnexpectedEndOfData(): self
     {
@@ -75,6 +87,8 @@ final class DecodingException extends RuntimeException
      * Create an exception for a string length that exceeds available data.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forInvalidStringLength(): self
     {
@@ -85,6 +99,8 @@ final class DecodingException extends RuntimeException
      * Create an exception for a dynamic table size update that exceeds the protocol limit.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forTableSizeExceedsLimit(): self
     {
@@ -95,6 +111,8 @@ final class DecodingException extends RuntimeException
      * Create an exception for too many dynamic table size updates at the start of a header block.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forTooManyTableSizeUpdates(): self
     {

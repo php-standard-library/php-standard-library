@@ -23,6 +23,8 @@ final class NSIDOption implements OptionInterface
 
     /**
      * @param string $id Opaque server identifier; empty in queries.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $id = '',
@@ -30,6 +32,8 @@ final class NSIDOption implements OptionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function toWireFormat(): string
     {

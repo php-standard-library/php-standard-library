@@ -63,6 +63,8 @@ final class ProtocolException extends RuntimeException
      * @param string $detail Human-readable description of the malformation.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc9112#section-2.1 Message Format
+     *
+     * @pure
      */
     public static function forMalformedResponse(string $detail): self
     {
@@ -80,6 +82,8 @@ final class ProtocolException extends RuntimeException
      *
      * @see Client\ClientConfiguration::$protocolVersions The configuration that governs allowed versions.
      * @see Client\Connection\ConnectorInterface Protocol version resolution rules.
+     *
+     * @pure
      */
     public static function forUnsupportedProtocol(ProtocolVersion $version): self
     {
@@ -93,6 +97,8 @@ final class ProtocolException extends RuntimeException
      * before the full response status line or headers have been received.
      * This typically indicates a server crash, network interruption, or
      * an intermediary (proxy or load balancer) dropping the connection.
+     *
+     * @pure
      */
     public static function forUnexpectedEndOfStream(): self
     {
@@ -108,6 +114,8 @@ final class ProtocolException extends RuntimeException
      * is read from the connection.
      *
      * @param int $limit The maximum allowed body size in bytes.
+     *
+     * @pure
      */
     public static function forResponseBodyTooLarge(int $limit): self
     {

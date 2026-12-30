@@ -16,6 +16,8 @@ final class CMSException extends RuntimeException
 {
     /**
      * Create an exception for an invalid or unparseable X.509 certificate.
+     *
+     * @pure
      */
     public static function forInvalidCertificate(string $reason): self
     {
@@ -24,6 +26,8 @@ final class CMSException extends RuntimeException
 
     /**
      * Create an exception for an invalid or unparseable private key.
+     *
+     * @pure
      */
     public static function forInvalidKey(string $reason): self
     {
@@ -32,6 +36,8 @@ final class CMSException extends RuntimeException
 
     /**
      * Create an exception for a CMS/PKCS#7 container whose ASN.1 structure is invalid or unsupported.
+     *
+     * @pure
      */
     public static function forMalformedStructure(string $reason): self
     {
@@ -41,6 +47,8 @@ final class CMSException extends RuntimeException
     /**
      * Create an exception when the signer certificate cannot be verified against any
      * of the provided Certificate Authority certificates.
+     *
+     * @pure
      */
     public static function forUntrustedCertificate(): self
     {

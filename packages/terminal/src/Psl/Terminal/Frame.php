@@ -17,6 +17,9 @@ final class Frame
 {
     private null|DateTime\Timestamp $lastDrawTimestamp = null;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private Rect $rect,
         private readonly Buffer $buffer,
@@ -24,6 +27,8 @@ final class Frame
 
     /**
      * Get the root rect (full terminal area).
+     *
+     * @psalm-mutation-free
      */
     public function rect(): Rect
     {
@@ -32,6 +37,8 @@ final class Frame
 
     /**
      * Get the underlying buffer.
+     *
+     * @psalm-mutation-free
      */
     public function buffer(): Buffer
     {
@@ -40,6 +47,8 @@ final class Frame
 
     /**
      * Get the monotonic timestamp of the last draw, or null if this is the first frame.
+     *
+     * @psalm-mutation-free
      */
     public function getLastDrawTimestamp(): null|DateTime\Timestamp
     {

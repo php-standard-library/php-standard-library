@@ -13,6 +13,9 @@ use Throwable;
  */
 final class NetworkException extends RuntimeException
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(string $message, null|Throwable $previous)
     {
         parent::__construct($message, $previous);
@@ -20,6 +23,8 @@ final class NetworkException extends RuntimeException
 
     /**
      * Create an exception for a DNS socket that closed unexpectedly.
+     *
+     * @pure
      */
     public static function forSocketClosed(Throwable $previous): self
     {
@@ -28,6 +33,8 @@ final class NetworkException extends RuntimeException
 
     /**
      * Create an exception for a failed DNS query over a given transport protocol.
+     *
+     * @pure
      */
     public static function forQueryFailed(string $protocol, string $detail, null|Throwable $previous = null): self
     {
@@ -36,6 +43,8 @@ final class NetworkException extends RuntimeException
 
     /**
      * Create an exception for an invalid DNS server address.
+     *
+     * @pure
      */
     public static function forInvalidServerAddress(string $detail, Throwable $previous): self
     {

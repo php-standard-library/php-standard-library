@@ -41,6 +41,8 @@ final readonly class MessageId implements Stringable
      * @param non-empty-string $id
      *
      * @throws ParsingException If the ID is empty.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(string $id)
     {
@@ -79,6 +81,8 @@ final readonly class MessageId implements Stringable
      * - `id@domain` (bare form)
      *
      * @throws ParsingException If the input is empty or malformed.
+     *
+     * @pure
      */
     public static function parse(string $input): self
     {
@@ -106,6 +110,8 @@ final readonly class MessageId implements Stringable
      * Serialize as angle-bracket form for use in headers.
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -114,6 +120,8 @@ final readonly class MessageId implements Stringable
 
     /**
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

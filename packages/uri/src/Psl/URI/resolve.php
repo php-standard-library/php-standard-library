@@ -13,6 +13,8 @@ use Psl\URI\Internal\Resolver;
  *
  * @link https://datatracker.ietf.org/doc/html/rfc3986#section-5
  *
+ * @pure
+ *
  * @api
  */
 function resolve(URI $base, URI $reference): URI

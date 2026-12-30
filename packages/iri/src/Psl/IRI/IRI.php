@@ -27,6 +27,8 @@ final readonly class IRI implements Stringable
      * @param null|non-empty-string $scheme
      * @param null|string $query null = absent, "" = ? present but empty.
      * @param null|string $fragment null = absent, "" = # present but empty.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public null|string $scheme,
@@ -44,6 +46,8 @@ final readonly class IRI implements Stringable
      *
      * @throws \Psl\Punycode\Exception\EncodingException If Punycode encoding fails for an internationalized host.
      * @throws Exception\InvalidIRIException If the host contains invalid IDNA labels.
+     *
+     * @psalm-mutation-free
      */
     public function toURI(): URI
     {
@@ -68,6 +72,8 @@ final readonly class IRI implements Stringable
      * Returns the IRI string preserving Unicode characters.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-2.1
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -96,6 +102,8 @@ final readonly class IRI implements Stringable
 
     /**
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-2.1
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

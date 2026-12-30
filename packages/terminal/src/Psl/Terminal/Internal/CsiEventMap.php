@@ -18,6 +18,9 @@ use function substr;
  */
 final class CsiEventMap
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**
@@ -27,6 +30,8 @@ final class CsiEventMap
      * notifications; everything else is mapped by {@see CsiKeyMap::map()}.
      *
      * @return Event\Key|Event\Mouse|Event\Resize|Event\Focus|null
+     *
+     * @pure
      */
     public static function map(string $params, string $final): Event\Key|Event\Mouse|Event\Resize|Event\Focus|null
     {
@@ -58,6 +63,8 @@ final class CsiEventMap
      * Parse in-band resize notification (mode 2048).
      *
      * Format: \e[48;rows;cols;height_px;width_px t
+     *
+     * @pure
      */
     private static function parseInBandResize(string $params): null|Event\Resize
     {

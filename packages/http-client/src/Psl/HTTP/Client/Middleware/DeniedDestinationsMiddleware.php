@@ -73,6 +73,8 @@ final readonly class DeniedDestinationsMiddleware implements MiddlewareInterface
      * Create a new denied destinations middleware with the given deny list.
      *
      * @param list<CIDR\Block|IP\Address> $denied List of IP addresses and CIDR ranges to deny. An empty list disables the check (all destinations are allowed).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private array $denied,
@@ -106,6 +108,8 @@ final readonly class DeniedDestinationsMiddleware implements MiddlewareInterface
      *
      * Suitable for any application that fetches user-supplied URLs and needs to prevent
      * access to internal network resources.
+     *
+     * @pure
      */
     public static function forPrivateNetworkRanges(): self
     {
@@ -214,6 +218,9 @@ final readonly class DeniedDestinationsMiddleware implements MiddlewareInterface
         return $handler->handle($connection, $request, $configuration, $cancellation);
     }
 
+    /**
+     * @pure
+     */
     private static function normalize(IP\Address $address): IP\Address
     {
         $bytes = $address->toBytes();

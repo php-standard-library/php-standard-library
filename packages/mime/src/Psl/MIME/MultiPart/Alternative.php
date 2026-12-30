@@ -77,6 +77,8 @@ final class Alternative implements MultiPartInterface
      * separated by the MIME boundary delimiter.
      *
      * Per RFC 2046 SS5.1.4, the last part is the most preferred representation.
+     *
+     * @psalm-mutation-free
      */
     public function body(): IO\ReadHandleInterface
     {

@@ -90,6 +90,8 @@ final readonly class Connector implements ConnectorInterface
      *
      * @param null|TCP\ConnectorInterface $tcpConnector Custom TCP connector for establishing raw TCP connections.
      *        When {@see null}, a default connector with TCP_NODELAY enabled is created.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(null|TCP\ConnectorInterface $tcpConnector = null)
     {
@@ -146,6 +148,8 @@ final readonly class Connector implements ConnectorInterface
      * @param ClientConfiguration $configuration The client configuration that may specify a SOCKS5 proxy.
      *
      * @return TCP\ConnectorInterface The connector to use for TCP connections.
+     *
+     * @psalm-mutation-free
      */
     private function resolveTcpConnector(ClientConfiguration $configuration): TCP\ConnectorInterface
     {

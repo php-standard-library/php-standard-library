@@ -45,6 +45,8 @@ final class Encoder
      *                                       Each header contributes name length + value length + 32 bytes overhead.
      *
      * @throws InvalidSizeException If $maxTableSize or $maxHeaderListSize is negative.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(int $maxTableSize = 4_096, int $maxHeaderListSize = 16_384)
     {
@@ -263,6 +265,8 @@ final class Encoder
      * @param string $value
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     private function encodeLiteralNeverIndexed(string $name, int $nameLen, string $value, int $valueLen): string
     {
@@ -287,6 +291,8 @@ final class Encoder
 
     /**
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     private function encodeString(string $value, int $rawLen): string
     {

@@ -227,6 +227,8 @@ final readonly class CachedResolver implements ResolverInterface
      * @param list<EDNS\OptionInterface> $ednsOptions
      *
      * @return non-empty-string
+     *
+     * @pure
      */
     private static function buildKey(string $name, RecordType $kind, array $ednsOptions): string
     {
@@ -249,6 +251,8 @@ final readonly class CachedResolver implements ResolverInterface
 
     /**
      * Extract the answer TTL or the negative TTL from the SOA (RFC 2308, section 5).
+     *
+     * @pure
      */
     private static function extractMinTtl(Response $response, RecordType $type): int
     {

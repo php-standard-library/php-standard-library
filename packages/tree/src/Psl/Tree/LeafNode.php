@@ -19,6 +19,8 @@ final readonly class LeafNode implements NodeInterface
 {
     /**
      * @param T $value
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private mixed $value,
@@ -37,6 +39,8 @@ final readonly class LeafNode implements NodeInterface
 
     /**
      * @return array{value: T, ...}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function jsonSerialize(): array

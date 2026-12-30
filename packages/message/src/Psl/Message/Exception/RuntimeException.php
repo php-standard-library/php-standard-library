@@ -18,6 +18,9 @@ use Throwable;
  */
 class RuntimeException extends Exception\RuntimeException implements ExceptionInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     protected function __construct(string $message, null|Throwable $previous = null)
     {
         parent::__construct($message, 0, $previous);
@@ -27,6 +30,8 @@ class RuntimeException extends Exception\RuntimeException implements ExceptionIn
      * Create an exception for when no recipients could be derived from the message headers.
      *
      * @see Envelope::fromMessage()
+     *
+     * @pure
      */
     public static function forNoRecipients(): self
     {

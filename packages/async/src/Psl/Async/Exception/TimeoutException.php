@@ -9,6 +9,9 @@ namespace Psl\Async\Exception;
  */
 final class TimeoutException extends RuntimeException
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(string $message = 'operation timed out.')
     {
         parent::__construct($message);

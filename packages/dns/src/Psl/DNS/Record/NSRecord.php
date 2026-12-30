@@ -24,6 +24,8 @@ final class NSRecord implements RecordInterface
      * @param string $name The domain name this record belongs to.
      * @param Duration $duration The time-to-live for this record.
      * @param string $host The hostname of the authoritative nameserver.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

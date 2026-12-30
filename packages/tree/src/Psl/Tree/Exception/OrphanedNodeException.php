@@ -14,6 +14,8 @@ final class OrphanedNodeException extends PslInvalidArgumentException implements
     /**
      * @param mixed $nodeId
      * @param mixed $parentId
+     *
+     * @psalm-mutation-free
      */
     public function __construct(mixed $nodeId, mixed $parentId)
     {

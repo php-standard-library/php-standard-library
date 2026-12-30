@@ -20,6 +20,8 @@ final readonly class ObjectType extends Type
 {
     /**
      * @psalm-assert-if-true object $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -31,6 +33,8 @@ final readonly class ObjectType extends Type
      * @throws CoercionException
      *
      * @return object
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function coerce(mixed $value): object
@@ -48,6 +52,8 @@ final readonly class ObjectType extends Type
      * @return object
      *
      * @psalm-assert object $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): object
@@ -59,6 +65,9 @@ final readonly class ObjectType extends Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

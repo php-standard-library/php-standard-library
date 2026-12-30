@@ -44,6 +44,8 @@ interface CancellationTokenInterface
 
     /**
      * Check whether the token has been cancelled.
+     *
+     * @psalm-mutation-free
      */
     public function isCancelled(): bool;
 
@@ -51,6 +53,8 @@ interface CancellationTokenInterface
      * Throw a {@see Exception\CancelledException} if the token has been cancelled.
      *
      * @throws Exception\CancelledException If the token has been cancelled.
+     *
+     * @psalm-mutation-free
      */
     public function throwIfCancelled(): void;
 }

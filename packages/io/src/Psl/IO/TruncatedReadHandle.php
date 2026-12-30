@@ -38,6 +38,8 @@ final class TruncatedReadHandle implements ReadHandleInterface, CloseHandleInter
      *
      * @param ReadHandleInterface $handle The underlying handle to read from.
      * @param int $limit The maximum total number of bytes to read from the underlying handle.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly ReadHandleInterface $handle,
@@ -124,6 +126,8 @@ final class TruncatedReadHandle implements ReadHandleInterface, CloseHandleInter
 
     /**
      * Whether the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -168,6 +172,8 @@ final class TruncatedReadHandle implements ReadHandleInterface, CloseHandleInter
 
     /**
      * @throws Exception\AlreadyClosedException If the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     private function assertHandleIsOpen(): void
     {

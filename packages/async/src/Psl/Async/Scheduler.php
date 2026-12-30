@@ -24,6 +24,9 @@ use Revolt\EventLoop\Suspension;
  */
 final readonly class Scheduler
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**

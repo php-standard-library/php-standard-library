@@ -36,6 +36,8 @@ final class RRSIGRecord implements RecordInterface
      * @param int        $keyTag      The key tag of the DNSKEY used to create this signature.
      * @param string     $signer      The domain name of the signer.
      * @param string     $signature   The raw binary cryptographic signature.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

@@ -26,6 +26,8 @@ final readonly class StreamReset implements EventInterface
     /**
      * @param int<1, max> $streamId The reset stream identifier.
      * @param ErrorCode $errorCode The reason for the reset.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,

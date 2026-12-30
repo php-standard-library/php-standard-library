@@ -42,6 +42,8 @@ final class Parser
      * @throws InvalidURIException If the input is not a valid URI.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#appendix-B
+     *
+     * @pure
      */
     public static function parse(string $input): URI
     {
@@ -100,6 +102,8 @@ final class Parser
      * @throws InvalidURIException If the input contains non-ASCII bytes.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-2
+     *
+     * @pure
      */
     private static function rejectNonASCII(string $input): void
     {
@@ -114,6 +118,8 @@ final class Parser
      * @throws InvalidURIException If the input contains a control character or a space.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-2
+     *
+     * @pure
      */
     private static function rejectControlCharactersAndSpaces(string $input): void
     {
@@ -128,6 +134,8 @@ final class Parser
      * @throws InvalidURIException If the input contains invalid percent-encoding.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-2.1
+     *
+     * @pure
      */
     private static function validatePercentEncoding(string $input): void
     {
@@ -152,6 +160,8 @@ final class Parser
      * @throws InvalidURIException If the scheme is invalid.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.1
+     *
+     * @pure
      */
     private static function validateScheme(string $scheme): void
     {
@@ -166,6 +176,8 @@ final class Parser
      * @throws InvalidURIException If the authority is malformed.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.2
+     *
+     * @pure
      */
     private static function parseAuthority(string $authority): Authority
     {
@@ -192,6 +204,8 @@ final class Parser
      * @throws InvalidURIException If the host or port is invalid.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.2.2
+     *
+     * @pure
      */
     private static function parseHost(string $hostPort): array
     {
@@ -248,6 +262,8 @@ final class Parser
      * @throws InvalidURIException If the port is not an integer between 0 and 65535.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.2.3
+     *
+     * @pure
      */
     private static function parsePort(string $port): null|int
     {
@@ -272,6 +288,8 @@ final class Parser
      * @throws InvalidURIException If the IP-literal is malformed.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.2.2
+     *
+     * @pure
      */
     private static function parseIPLiteral(string $input): array
     {
@@ -314,6 +332,8 @@ final class Parser
      * Determine the path kind from a path string.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.3
+     *
+     * @pure
      */
     private static function determinePathKind(string $path): PathKind
     {

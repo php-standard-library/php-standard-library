@@ -22,6 +22,8 @@ final readonly class StaticConnector implements ConnectorInterface
      * @param non-empty-string $host The fixed host to connect to.
      * @param int<0, 65535> $port The fixed port to connect to.
      * @param ConnectorInterface $connector The underlying connector to use.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private string $host,

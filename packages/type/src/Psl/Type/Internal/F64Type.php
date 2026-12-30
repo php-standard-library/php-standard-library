@@ -20,6 +20,8 @@ final readonly class F64Type extends Type\Type
 {
     /**
      * @psalm-assert-if-true float $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -44,6 +46,8 @@ final readonly class F64Type extends Type\Type
      * @throws AssertException
      *
      * @return float
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): float
@@ -51,6 +55,9 @@ final readonly class F64Type extends Type\Type
         return Type\float()->assert($value);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

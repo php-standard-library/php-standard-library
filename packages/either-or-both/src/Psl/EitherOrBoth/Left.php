@@ -240,6 +240,8 @@ final readonly class Left implements EitherOrBoth
 
     /**
      * @param EitherOrBoth<TLeft, mixed> $other
+     *
+     * @psalm-mutation-free
      */
     public function equals(mixed $other): bool
     {

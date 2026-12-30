@@ -17,6 +17,8 @@ interface BufferedReaderInterface extends ReaderInterface
      * Return the current cursor position (number of bytes consumed).
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function cursor(): int;
 
@@ -24,6 +26,8 @@ interface BufferedReaderInterface extends ReaderInterface
      * Return the total number of bytes in the buffer.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function length(): int;
 
@@ -31,6 +35,8 @@ interface BufferedReaderInterface extends ReaderInterface
      * Return the number of remaining unread bytes.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function remaining(): int;
 }

@@ -28,6 +28,8 @@ final readonly class DataFrame implements FrameInterface
      * @param int<1, max> $streamId The stream this data belongs to (must not be 0).
      * @param string $data The application data payload (may be empty for END_STREAM-only frames).
      * @param bool $endStream Whether the END_STREAM flag is set.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,
@@ -42,6 +44,8 @@ final readonly class DataFrame implements FrameInterface
      *
      * @throws ProtocolException If the payload is too short or has an invalid fixed size.
      * @throws FrameDecodingException If the frame payload is malformed or missing required fields.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -80,6 +84,8 @@ final readonly class DataFrame implements FrameInterface
      * Serialize this DATA frame into a RawFrame with the END_STREAM flag set as appropriate.
      *
      * Padding is not added during serialization.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

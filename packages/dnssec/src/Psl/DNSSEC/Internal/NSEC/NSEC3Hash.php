@@ -36,6 +36,8 @@ final class NSEC3Hash
      *
      * @throws InvalidProofException If the iteration count exceeds the maximum allowed or hashing fails.
      * @throws InvalidArgumentException If the domain name is invalid.
+     *
+     * @pure
      */
     public static function compute(string $name, int $algorithm, int $iterations, string $salt): string
     {

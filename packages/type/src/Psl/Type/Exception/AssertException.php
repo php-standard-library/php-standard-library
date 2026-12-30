@@ -21,6 +21,8 @@ final class AssertException extends Exception
 
     /**
      * @param list<string> $paths
+     *
+     * @psalm-mutation-free
      */
     private function __construct(string $actual, string $expected, array $paths = [], null|Throwable $previous = null)
     {
@@ -41,11 +43,17 @@ final class AssertException extends Exception
         $this->expected = $expected;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function getExpectedType(): string
     {
         return $this->expected;
     }
 
+    /**
+     * @pure
+     */
     public static function withValue(
         mixed $value,
         string $expectedType,

@@ -17,6 +17,8 @@ enum BorderStyle
     /**
      * @return array{string, string, string, string, string, string}
      *  [top-left, top-right, bottom-left, bottom-right, horizontal, vertical]
+     *
+     * @psalm-mutation-free
      */
     public function characters(): array
     {

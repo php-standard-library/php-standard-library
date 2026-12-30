@@ -26,6 +26,8 @@ final readonly class UIntType extends Type\Type
 {
     /**
      * @psalm-assert-if-true int<0, max> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -81,6 +83,8 @@ final readonly class UIntType extends Type\Type
      * @psalm-assert int<0, max> $value
      *
      * @throws AssertException
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): int
@@ -92,6 +96,9 @@ final readonly class UIntType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

@@ -18,6 +18,8 @@ final readonly class PublicKey
      * @param non-empty-string $bytes
      *
      * @throws Exception\InvalidArgumentException If the key is not exactly {@see PUBLIC_KEY_BYTES} bytes.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         #[SensitiveParameter]

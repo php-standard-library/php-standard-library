@@ -20,6 +20,8 @@ final readonly class Settings
     /**
      * @param list<Nameserver> $nameservers The discovered nameserver entries.
      * @param list<string> $searchDomains The DNS search domains for short name resolution.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public array $nameservers,

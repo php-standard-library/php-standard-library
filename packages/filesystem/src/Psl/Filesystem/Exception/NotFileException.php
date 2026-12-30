@@ -11,6 +11,9 @@ use function sprintf;
  */
 final class NotFileException extends InvalidArgumentException
 {
+    /**
+     * @pure
+     */
     public static function for(string $path): NotFileException
     {
         return new self(sprintf('Path "%s" does not point to a file.', $path));

@@ -31,12 +31,18 @@ final class Block
     private Padding $margin;
     private null|ControlSequenceIntroducer $background = null;
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct()
     {
         $this->padding = new Padding();
         $this->margin = new Padding();
     }
 
+    /**
+     * @pure
+     */
     public static function new(): self
     {
         return new self();
@@ -126,6 +132,8 @@ final class Block
 
     /**
      * Calculate the inner area (area minus margin, border, and padding).
+     *
+     * @psalm-mutation-free
      */
     public function innerArea(Rect $area): Rect
     {

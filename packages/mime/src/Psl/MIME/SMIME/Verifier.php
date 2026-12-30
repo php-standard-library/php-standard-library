@@ -30,6 +30,8 @@ final readonly class Verifier implements VerifierInterface
      *                                          the signer's certificate chain. An empty list means no
      *                                          chain validation is possible unless verification is
      *                                          performed with certificate chain checking disabled.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private array $trustedCertificates = [],

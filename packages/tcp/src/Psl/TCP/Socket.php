@@ -31,12 +31,17 @@ final class Socket
      */
     private null|array $bindAddress = null;
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(
         private readonly bool $ipv6,
     ) {}
 
     /**
      * Create a new IPv4 TCP socket.
+     *
+     * @pure
      */
     public static function createV4(): self
     {
@@ -45,6 +50,8 @@ final class Socket
 
     /**
      * Create a new IPv6 TCP socket.
+     *
+     * @pure
      */
     public static function createV6(): self
     {
@@ -123,6 +130,8 @@ final class Socket
      * Get the local address the socket is bound to.
      *
      * @throws Network\Exception\RuntimeException If no address has been bound.
+     *
+     * @psalm-mutation-free
      */
     public function getLocalAddress(): Network\Address
     {
@@ -141,6 +150,8 @@ final class Socket
      * @codeCoverageIgnore
      *
      * @return array{socket: array<string, mixed>}
+     *
+     * @psalm-mutation-free
      */
     private function buildContext(ListenConfiguration|ConnectConfiguration $configuration): array
     {
@@ -173,6 +184,9 @@ final class Socket
         return ['socket' => $socket];
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     private function ensureNotConsumed(): void
     {
         if ($this->consumed) {

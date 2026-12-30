@@ -129,6 +129,8 @@ final readonly class Vector implements VectorInterface
      * Retrieve an external iterator.
      *
      * @return Iterator<int, T>
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getIterator(): Iterator

@@ -21,6 +21,8 @@ use function str_contains;
  *   `php_openssl_apply_peer_verification_policy` and the checks it calls), which PHP 8.5
  *   and later classify as AuthFailed or NetworkRecvFailed stream errors.
  *
+ * @pure
+ *
  * @internal
  *
  * @codeCoverageIgnore

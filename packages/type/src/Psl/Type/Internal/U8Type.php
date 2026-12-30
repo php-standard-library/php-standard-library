@@ -21,6 +21,8 @@ final readonly class U8Type extends Type\Type
 {
     /**
      * @psalm-assert-if-true int<0, 255> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -51,6 +53,8 @@ final readonly class U8Type extends Type\Type
      * @throws AssertException
      *
      * @return int<0, 255>
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): int
@@ -62,6 +66,9 @@ final readonly class U8Type extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

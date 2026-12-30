@@ -13,6 +13,8 @@ interface Equable
 {
     /**
      * @param T $other
+     *
+     * @psalm-mutation-free
      */
     public function equals(mixed $other): bool;
 }

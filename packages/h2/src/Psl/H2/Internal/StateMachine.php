@@ -209,6 +209,8 @@ final class StateMachine
      * @param null|RateLimiter $rateLimiter Optional rate limiter for incoming frames.
      * @param int<0, max> $maxHeaderBlockSize Maximum accumulated header block size in bytes before HPACK decoding,
      *                                        {@see DEFAULT_MAX_HEADER_BLOCK_SIZE} by default; 0 for unlimited.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly bool $isClient,
@@ -373,6 +375,8 @@ final class StateMachine
      * Reject oversized frames before reading their payload.
      *
      * @throws ProtocolException
+     *
+     * @psalm-mutation-free
      */
     public function validateFrameSize(int $length): void
     {
@@ -465,6 +469,8 @@ final class StateMachine
      * @throws ProtocolException
      * @throws StreamException
      * @throws FlowControlException
+     *
+     * @psalm-mutation-free
      */
     private function prepareHeaderStream(int $streamId): void
     {
@@ -752,6 +758,8 @@ final class StateMachine
      * Return the highest stream ID initiated by the remote peer.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function lastPeerStreamId(): int
     {
@@ -764,6 +772,8 @@ final class StateMachine
      * Returns {@see StreamState::Idle} for streams that have never been opened.
      *
      * @param positive-int $streamId
+     *
+     * @psalm-mutation-free
      */
     public function getStreamState(int $streamId): StreamState
     {
@@ -796,6 +806,8 @@ final class StateMachine
      * Get the number of streams currently in an active state.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function activeStreamCount(): int
     {
@@ -839,6 +851,8 @@ final class StateMachine
      * @throws ProtocolException If the stream ID is invalid.
      *
      * @return list<RawFrame>
+     *
+     * @psalm-mutation-free
      */
     public function sendPriority(int $streamId, int $streamDependency, int $weight, bool $exclusive): array
     {
@@ -856,6 +870,8 @@ final class StateMachine
      * @throws ProtocolException If the stream ID is invalid.
      *
      * @return list<RawFrame>
+     *
+     * @psalm-mutation-free
      */
     public function sendPriorityUpdate(int $prioritizedStreamId, string $fieldValue): array
     {
@@ -872,6 +888,8 @@ final class StateMachine
      * @param string $fieldValue The Alt-Svc field value.
      *
      * @return list<RawFrame>
+     *
+     * @psalm-mutation-free
      */
     public function sendAltSvc(int $streamId, string $origin, string $fieldValue): array
     {
@@ -884,6 +902,8 @@ final class StateMachine
      * @param list<non-empty-string> $origins The origins the server is authoritative for.
      *
      * @return list<RawFrame>
+     *
+     * @psalm-mutation-free
      */
     public function sendOrigin(array $origins): array
     {
@@ -935,6 +955,8 @@ final class StateMachine
      * Get the maximum DATA frame payload size the peer will accept.
      *
      * @return int<0, max> Maximum frame payload size in bytes.
+     *
+     * @psalm-mutation-free
      */
     public function getRemoteMaxFrameSize(): int
     {
@@ -950,6 +972,8 @@ final class StateMachine
      * @param int $streamId The stream to check.
      *
      * @return int Available bytes that can be sent.
+     *
+     * @psalm-mutation-free
      */
     public function availableSendWindow(int $streamId): int
     {
@@ -1057,6 +1081,8 @@ final class StateMachine
      * @throws ProtocolException If the stream ID is out of the valid 31-bit range.
      *
      * @psalm-assert =int<1, max> $streamId
+     *
+     * @psalm-mutation-free
      */
     private function isStreamKnown(int $streamId): bool
     {
@@ -1082,6 +1108,8 @@ final class StateMachine
      * @psalm-assert =positive-int $streamId
      *
      * @throws ProtocolException If the stream ID is not a positive integer within range.
+     *
+     * @psalm-mutation-free
      */
     private function requirePositiveStreamId(int $streamId): void
     {
@@ -1094,6 +1122,8 @@ final class StateMachine
      * @psalm-assert =positive-int $streamId
      *
      * @throws ProtocolException If stream ID has wrong parity or is not monotonically increasing.
+     *
+     * @psalm-mutation-free
      */
     private function validatePeerStreamId(int $streamId): void
     {
@@ -1183,6 +1213,8 @@ final class StateMachine
 
     /**
      * @throws ProtocolException
+     *
+     * @psalm-mutation-free
      */
     private function validateSetting(int $id, int $value): void
     {
@@ -1208,7 +1240,11 @@ final class StateMachine
         };
     }
 
-    /** @param positive-int $streamId */
+    /**
+     * @param positive-int $streamId
+     *
+     * @psalm-mutation-free
+     */
     private function ignoreHeaders(int $streamId): bool
     {
         return (
@@ -1217,7 +1253,11 @@ final class StateMachine
         );
     }
 
-    /** @param positive-int $streamId */
+    /**
+     * @param positive-int $streamId
+     *
+     * @psalm-mutation-free
+     */
     private function ignorePeerStreamAfterGoAway(int $streamId): bool
     {
         return (
@@ -1443,6 +1483,8 @@ final class StateMachine
      * @param list<Header> $headers
      *
      * @throws StreamException If a value is malformed, or conflicts with an earlier one.
+     *
+     * @pure
      */
     private static function resolveContentLength(int $streamId, array $headers): null|string
     {
@@ -1468,6 +1510,8 @@ final class StateMachine
 
     /**
      * @param list<Header> $headers
+     *
+     * @pure
      */
     private static function responseHasContent(array $headers, null|string $requestMethod): bool
     {
@@ -1495,6 +1539,8 @@ final class StateMachine
 
     /**
      * @param list<Header> $headers
+     *
+     * @pure
      */
     private static function isInformationalResponse(array $headers): bool
     {
@@ -1655,6 +1701,8 @@ final class StateMachine
      * @return array{list<RawFrame>, list{}}
      *
      * @throws StreamException If the stream depends on itself.
+     *
+     * @psalm-mutation-free
      */
     private function receivePriority(PriorityFrame $frame): array
     {
@@ -1672,6 +1720,8 @@ final class StateMachine
 
     /**
      * @return array{list<RawFrame>, list<PriorityUpdateReceived>}
+     *
+     * @psalm-mutation-free
      */
     private function receivePriorityUpdate(PriorityUpdateFrame $frame): array
     {
@@ -1680,6 +1730,8 @@ final class StateMachine
 
     /**
      * @return array{list<RawFrame>, list<AltSvcReceived>}
+     *
+     * @psalm-mutation-free
      */
     private function receiveAltSvc(AltSvcFrame $frame): array
     {
@@ -1688,6 +1740,8 @@ final class StateMachine
 
     /**
      * @return array{list<RawFrame>, list<OriginReceived>}
+     *
+     * @psalm-mutation-free
      */
     private function receiveOrigin(OriginFrame $frame): array
     {

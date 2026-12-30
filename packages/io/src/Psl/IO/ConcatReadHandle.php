@@ -37,6 +37,8 @@ final class ConcatReadHandle implements ReadHandleInterface, CloseHandleInterfac
      *
      * @param ReadHandleInterface $first The first handle to read from.
      * @param ReadHandleInterface $second The second handle to read from after $first is exhausted.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly ReadHandleInterface $first,
@@ -128,6 +130,8 @@ final class ConcatReadHandle implements ReadHandleInterface, CloseHandleInterfac
 
     /**
      * Whether the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -171,6 +175,8 @@ final class ConcatReadHandle implements ReadHandleInterface, CloseHandleInterfac
 
     /**
      * @throws Exception\AlreadyClosedException If the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     private function assertHandleIsOpen(): void
     {

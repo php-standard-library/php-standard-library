@@ -15,6 +15,8 @@ use function strlen;
  *
  * @link https://datatracker.ietf.org/doc/html/rfc9113#section-4.1
  *
+ * @pure
+ *
  * @api
  */
 function encode(RawFrame $frame): string

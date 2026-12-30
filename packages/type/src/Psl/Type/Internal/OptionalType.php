@@ -53,6 +53,8 @@ final readonly class OptionalType extends Type\Type
 
     /**
      * Return whether this type is optional.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isOptional(): bool
@@ -62,6 +64,8 @@ final readonly class OptionalType extends Type\Type
 
     /**
      * Returns a string representation of the type.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toString(): string

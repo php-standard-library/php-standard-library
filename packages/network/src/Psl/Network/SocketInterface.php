@@ -17,6 +17,8 @@ interface SocketInterface extends IO\CloseHandleInterface
 {
     /**
      * Returns the address of the local side of the socket.
+     *
+     * @psalm-mutation-free
      */
     public function getLocalAddress(): Address;
 }

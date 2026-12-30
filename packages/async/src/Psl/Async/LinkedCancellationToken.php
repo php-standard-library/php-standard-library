@@ -117,6 +117,8 @@ final class LinkedCancellationToken implements CancellationTokenInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     public function isCancelled(): bool
     {
@@ -125,6 +127,8 @@ final class LinkedCancellationToken implements CancellationTokenInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     public function throwIfCancelled(): void
     {

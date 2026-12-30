@@ -374,6 +374,8 @@ final readonly class Option implements Comparison\Comparable, Comparison\Equable
 
     /**
      * @param Option<T> $other
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function compare(mixed $other): Comparison\Order
@@ -389,6 +391,8 @@ final readonly class Option implements Comparison\Comparable, Comparison\Equable
 
     /**
      * @param Option<T> $other
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function equals(mixed $other): bool
@@ -405,6 +409,8 @@ final readonly class Option implements Comparison\Comparable, Comparison\Equable
      * @param Option<Tu> $other The other `Option` to zip with.
      *
      * @return Option<array{T, Tu}> The resulting `Option` containing the combined tuple or `None`.
+     *
+     * @psalm-mutation-free
      */
     public function zip(Option $other): Option
     {

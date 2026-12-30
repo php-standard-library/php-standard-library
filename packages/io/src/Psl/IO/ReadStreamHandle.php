@@ -69,6 +69,8 @@ final class ReadStreamHandle implements StreamHandleInterface, ReadHandleInterfa
      * @return resource|object|null
      *
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

@@ -44,6 +44,8 @@ final class RequestException extends RuntimeException
      * @param null|Throwable $previous Optional underlying cause, typically an exception
      *                                 from URL parsing when a base URL was present but
      *                                 resolution still failed.
+     *
+     * @pure
      */
     public static function forMissingUrl(null|Throwable $previous = null): self
     {
@@ -63,6 +65,8 @@ final class RequestException extends RuntimeException
      * @param string $detail Human-readable description of why the request is invalid.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc9110#section-9.3.8 TRACE requests must not include a body.
+     *
+     * @pure
      */
     public static function forInvalidRequest(string $detail): self
     {

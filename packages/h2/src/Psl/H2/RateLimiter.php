@@ -45,6 +45,8 @@ final class RateLimiter implements DefaultInterface
      *
      * @param array<-2|-1|int<0, 9>, array{int, DateTime\Duration}> $limits Map of frame type value to [max count, window duration].
      *  Use {@see FrameType} values, {@see self::EMPTY_DATA_FRAME}, or {@see self::STREAM_ERROR_RESET} as keys.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly array $limits,
@@ -60,6 +62,8 @@ final class RateLimiter implements DefaultInterface
      * - PRIORITY: 100
      * - Empty DATA: 100
      * - Resets caused by peer errors: 100
+     *
+     * @pure
      */
     public static function default(): static
     {
@@ -78,6 +82,8 @@ final class RateLimiter implements DefaultInterface
      *
      * A {@see Configuration} may be reused for many connections, so each connection counts its peer's frames
      * on a limiter of its own instead of the configured one.
+     *
+     * @psalm-mutation-free
      *
      * @internal
      */

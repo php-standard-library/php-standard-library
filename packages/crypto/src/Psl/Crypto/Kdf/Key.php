@@ -18,6 +18,8 @@ final readonly class Key
      * @param non-empty-string $bytes
      *
      * @throws Exception\InvalidArgumentException If the key is not exactly {@see KEY_BYTES} bytes.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         #[SensitiveParameter]

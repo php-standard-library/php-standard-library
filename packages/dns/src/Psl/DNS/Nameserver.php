@@ -18,6 +18,8 @@ final readonly class Nameserver
      * @param non-empty-string $host
      * @param int<0, 65535> $port
      * @param list<string> $forDomains Domains this nameserver is scoped to (empty = all domains).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $host,

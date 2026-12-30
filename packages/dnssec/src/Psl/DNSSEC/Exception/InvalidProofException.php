@@ -24,6 +24,9 @@ final class InvalidProofException extends RuntimeException
      */
     public readonly null|int $algorithm;
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(
         string $message,
         null|string $queryName = null,
@@ -37,6 +40,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no NSEC record covers the query name.
+     *
+     * @pure
      */
     public static function forNameNotCovered(string $queryName): self
     {
@@ -45,6 +50,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when a wildcard record exists, invalidating the NXDOMAIN proof.
+     *
+     * @pure
      */
     public static function forWildcardExists(string $wildcard, string $queryName): self
     {
@@ -56,6 +63,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no NSEC record covers the wildcard for the query name.
+     *
+     * @pure
      */
     public static function forWildcardNotCovered(string $queryName): self
     {
@@ -64,6 +73,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when an NSEC record includes the queried record type.
+     *
+     * @pure
      */
     public static function forTypeExists(string $queryName, string $type): self
     {
@@ -72,6 +83,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no NSEC record matches the query name.
+     *
+     * @pure
      */
     public static function forNameNotMatched(string $queryName): self
     {
@@ -80,6 +93,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no closest encloser is found in NSEC3 records.
+     *
+     * @pure
      */
     public static function forNoClosestEncloser(string $queryName): self
     {
@@ -91,6 +106,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no NSEC3 record covers the next closer name.
+     *
+     * @pure
      */
     public static function forNextCloserNotCovered(string $queryName): self
     {
@@ -102,6 +119,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no NSEC3 record covers the wildcard at the closest encloser.
+     *
+     * @pure
      */
     public static function forNSEC3WildcardNotCovered(string $queryName): self
     {
@@ -113,6 +132,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when an NSEC3 record includes the queried record type.
+     *
+     * @pure
      */
     public static function forNSEC3TypeExists(string $queryName, string $type): self
     {
@@ -121,6 +142,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no NSEC3 record matches the query name hash.
+     *
+     * @pure
      */
     public static function forNSEC3NameNotMatched(string $queryName): self
     {
@@ -132,6 +155,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no NSEC3 proof of DS non-existence exists.
+     *
+     * @pure
      */
     public static function forDSNotProven(string $queryName): self
     {
@@ -140,6 +165,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when NSEC3 hash computation fails.
+     *
+     * @pure
      */
     public static function forComputationFailed(string $detail, Throwable $previous): self
     {
@@ -148,6 +175,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when NSEC3 parameters are inconsistent across records.
+     *
+     * @pure
      */
     public static function forInconsistentParameters(): self
     {
@@ -156,6 +185,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception for an unsupported NSEC3 hash algorithm.
+     *
+     * @pure
      */
     public static function forUnsupportedHashAlgorithm(int $algorithm): self
     {
@@ -164,6 +195,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no RRSIG records are found for a query name.
+     *
+     * @pure
      */
     public static function forRRSIG(string $queryName): self
     {
@@ -172,6 +205,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no NSEC/NSEC3 records are found for an NXDOMAIN proof.
+     *
+     * @pure
      */
     public static function forNSECProof(string $queryName): self
     {
@@ -183,6 +218,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no NSEC/NSEC3 records are found for a NODATA proof.
+     *
+     * @pure
      */
     public static function forNODATAProof(string $queryName): self
     {
@@ -194,6 +231,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when no NSEC/NSEC3 records are found for DS non-existence proof.
+     *
+     * @pure
      */
     public static function forDSProof(string $queryName): self
     {
@@ -205,6 +244,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when a signed negative response is missing NSEC/NSEC3 proof.
+     *
+     * @pure
      */
     public static function forSignedResponse(string $queryName): self
     {
@@ -216,6 +257,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when the DNSKEY record count exceeds safety limits.
+     *
+     * @pure
      */
     public static function forExcessiveDNSKEYCount(int $count): self
     {
@@ -224,6 +267,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when the RRSIG record count exceeds safety limits.
+     *
+     * @pure
      */
     public static function forExcessiveRRSIGCount(int $count): self
     {
@@ -232,6 +277,8 @@ final class InvalidProofException extends RuntimeException
 
     /**
      * Create an exception when the NSEC3 iteration count exceeds the allowed maximum.
+     *
+     * @pure
      */
     public static function forExcessiveNSEC3Iterations(int $iterations, int $limit): self
     {

@@ -18,6 +18,9 @@ use Throwable;
  */
 final class InvalidURLException extends InvalidArgumentException
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(string $message, null|Throwable $previous = null)
     {
         parent::__construct($message, $previous);
@@ -25,6 +28,8 @@ final class InvalidURLException extends InvalidArgumentException
 
     /**
      * Create an exception for a URI missing its scheme component.
+     *
+     * @pure
      */
     public static function forMissingScheme(): self
     {
@@ -33,6 +38,8 @@ final class InvalidURLException extends InvalidArgumentException
 
     /**
      * Create an exception for a URI missing its authority component.
+     *
+     * @pure
      */
     public static function forMissingAuthority(): self
     {
@@ -41,6 +48,8 @@ final class InvalidURLException extends InvalidArgumentException
 
     /**
      * Create an exception for a URI with a rootless (non-absolute) path.
+     *
+     * @pure
      */
     public static function forRootlessPath(): self
     {
@@ -49,6 +58,8 @@ final class InvalidURLException extends InvalidArgumentException
 
     /**
      * Create an exception wrapping an underlying URI or IRI parsing failure.
+     *
+     * @pure
      */
     public static function forInvalidURI(string $detail, Throwable $previous): self
     {

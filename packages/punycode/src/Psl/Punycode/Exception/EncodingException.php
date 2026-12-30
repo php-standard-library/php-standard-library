@@ -17,6 +17,8 @@ final class EncodingException extends InvalidArgumentException
      * Create an exception for integer overflow during Punycode encoding/decoding.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3492#section-6.2
+     *
+     * @pure
      */
     public static function forOverflow(): self
     {
@@ -27,6 +29,8 @@ final class EncodingException extends InvalidArgumentException
      * Create an exception for invalid Punycode input.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3492#section-6.2
+     *
+     * @pure
      */
     public static function forInvalidInput(string $detail): self
     {
@@ -37,6 +41,8 @@ final class EncodingException extends InvalidArgumentException
      * Create an exception for a Punycode label that cannot be decoded.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3492#section-6.2
+     *
+     * @pure
      */
     public static function forBadEncoding(string $label): self
     {

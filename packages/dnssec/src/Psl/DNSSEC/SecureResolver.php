@@ -64,6 +64,8 @@ final readonly class SecureResolver implements ResolverInterface
     /**
      * @param ResolverInterface $resolver The inner DNS resolver to perform queries.
      * @param TrustChainResolverInterface $trustChainResolver The resolver used to obtain validated DNSKEY records.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private ResolverInterface $resolver,
@@ -246,6 +248,9 @@ final readonly class SecureResolver implements ResolverInterface
             : $validated;
     }
 
+    /**
+     * @pure
+     */
     private static function labelCount(string $name): int
     {
         $name = self::normalizeName($name);
@@ -253,6 +258,9 @@ final readonly class SecureResolver implements ResolverInterface
         return $name === '' ? 0 : substr_count($name, '.') + 1;
     }
 
+    /**
+     * @pure
+     */
     private static function normalizeName(string $name): string
     {
         return rtrim(strtolower($name), '.');
@@ -425,6 +433,8 @@ final readonly class SecureResolver implements ResolverInterface
      * @param list<RecordInterface> $records
      *
      * @return list<RecordInterface>
+     *
+     * @pure
      */
     private static function proofRecords(array $records): array
     {
@@ -440,6 +450,8 @@ final readonly class SecureResolver implements ResolverInterface
 
     /**
      * Create a copy of the response with the authenticated data flag cleared.
+     *
+     * @pure
      */
     private static function withoutAuthenticatedData(Response $response): Response
     {

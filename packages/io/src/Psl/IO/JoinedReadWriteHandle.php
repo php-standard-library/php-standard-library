@@ -34,6 +34,8 @@ final class JoinedReadWriteHandle implements ReadHandleInterface, BufferedWriteH
      *
      * @param ReadHandleInterface $reader The handle to delegate read operations to.
      * @param WriteHandleInterface $writer The handle to delegate write operations to.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly ReadHandleInterface $reader,
@@ -205,6 +207,8 @@ final class JoinedReadWriteHandle implements ReadHandleInterface, BufferedWriteH
 
     /**
      * Whether the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -236,6 +240,8 @@ final class JoinedReadWriteHandle implements ReadHandleInterface, BufferedWriteH
 
     /**
      * @throws Exception\AlreadyClosedException If the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     private function assertHandleIsOpen(): void
     {

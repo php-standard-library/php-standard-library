@@ -63,6 +63,8 @@ final class CloseReadStreamHandle implements CloseHandleInterface, ReadHandleInt
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -83,6 +85,8 @@ final class CloseReadStreamHandle implements CloseHandleInterface, ReadHandleInt
      * @return resource|object|null
      *
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

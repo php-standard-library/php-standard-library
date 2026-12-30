@@ -24,6 +24,8 @@ final readonly class PingReceived implements EventInterface
     /**
      * @param string $opaqueData The 8-byte opaque data from the PING frame.
      * @param bool $ack Whether this is a PING ACK (response to a previously sent PING).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $opaqueData,

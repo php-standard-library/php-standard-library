@@ -19,6 +19,8 @@ final class LimitExceededException extends RuntimeException
 {
     /**
      * @param int $limit The configured limit, in bytes.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(
         string $message,

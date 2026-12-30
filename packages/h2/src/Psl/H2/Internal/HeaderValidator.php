@@ -73,6 +73,8 @@ final readonly class HeaderValidator
      * @param list<Header> $headers
      *
      * @throws StreamException If headers violate RFC 9113 §8.2–§8.3.
+     *
+     * @pure
      */
     public static function validate(array $headers, bool $isClient, bool $isTrailing, int $streamId): void
     {
@@ -175,6 +177,8 @@ final readonly class HeaderValidator
      * non-empty token characters.
      *
      * @throws StreamException If the name is empty or contains non-token bytes.
+     *
+     * @pure
      */
     public static function validateFieldName(string $name, int $streamId): void
     {
@@ -193,6 +197,8 @@ final readonly class HeaderValidator
 
     /**
      * @throws StreamException If the header has connection-specific semantics.
+     *
+     * @pure
      */
     public static function validateConnectionSpecificField(Header $header, int $streamId): void
     {
@@ -212,6 +218,8 @@ final readonly class HeaderValidator
      * (RFC 9113 Section 8.2.1, RFC 9110 Section 5.5).
      *
      * @throws StreamException If the field value contains a forbidden byte.
+     *
+     * @pure
      */
     public static function validateFieldValue(Header $header, int $streamId): void
     {
@@ -227,6 +235,8 @@ final readonly class HeaderValidator
      * @param array<string, true> $pseudoSeen
      *
      * @throws StreamException
+     *
+     * @pure
      */
     private static function validateRequestPseudoHeaders(
         array $pseudoSeen,
@@ -287,6 +297,8 @@ final readonly class HeaderValidator
      * @param array<string, true> $pseudoSeen
      *
      * @throws StreamException
+     *
+     * @pure
      */
     private static function validateResponsePseudoHeaders(array $pseudoSeen, int $streamId): void
     {

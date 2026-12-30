@@ -82,6 +82,8 @@ final readonly class RedirectClient implements ClientInterface
      * @param ClientInterface $inner The inner client to delegate requests to. This is typically a {@see Client} instance, but may be any {@see ClientInterface} implementation.
      * @param int $maxRedirects Maximum number of redirects to follow before throwing {@see Exception\TooManyRedirectsException}. Defaults to 10.
      * @param bool $autoReferrer Whether to automatically set the Referer header on redirect requests. Defaults to {@see true}. The Referer is suppressed when redirecting from HTTPS to HTTP.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private ClientInterface $inner,
@@ -252,6 +254,8 @@ final readonly class RedirectClient implements ClientInterface
      * @param non-empty-string $location The Location header value from the redirect response.
      *
      * @throws ProtocolException If the Location URL cannot be resolved.
+     *
+     * @pure
      */
     private static function resolveLocation(string $location, null|URL\URL $baseUrl): URL\URL
     {
@@ -277,6 +281,8 @@ final readonly class RedirectClient implements ClientInterface
      * Uses case-insensitive comparison for scheme and host. When an explicit port
      * is not present in the URL, the default port for the scheme is assumed
      * (e.g., 443 for HTTPS, 80 for HTTP).
+     *
+     * @pure
      */
     private static function isSameOrigin(URL\URL $a, URL\URL $b): bool
     {

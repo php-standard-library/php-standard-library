@@ -33,6 +33,8 @@ final readonly class LiteralScalarType extends Type\Type
 
     /**
      * @psalm-assert-if-true T $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -102,6 +104,8 @@ final readonly class LiteralScalarType extends Type\Type
      * @psalm-assert T $value
      *
      * @throws AssertException
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): string|int|float|bool
@@ -114,6 +118,9 @@ final readonly class LiteralScalarType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

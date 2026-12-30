@@ -30,6 +30,8 @@ final class BoundedReceiver implements ReceiverInterface
 
     /**
      * @param BoundedChannelState<T> $state
+     *
+     * @psalm-mutation-free
      */
     public function __construct(BoundedChannelState $state)
     {

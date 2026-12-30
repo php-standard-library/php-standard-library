@@ -31,6 +31,8 @@ final readonly class Signer implements SignerInterface
      * @param list<string> $extraCertificates Additional intermediate certificates to include in the
      *                                        SignedData structure (PEM format), enabling the recipient
      *                                        to build the full certificate chain.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private string $certificate,

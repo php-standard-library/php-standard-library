@@ -25,6 +25,8 @@ final readonly class TreeNode implements NodeInterface
     /**
      * @param T $value
      * @param list<NodeInterface<T>> $children
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private mixed $value,
@@ -74,6 +76,8 @@ final readonly class TreeNode implements NodeInterface
      *     }>
      *   }>
      * }
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function jsonSerialize(): array

@@ -20,6 +20,8 @@ final readonly class Authority implements Stringable
     /**
      * @param null|string $userInfo null = absent, "" = @ present but empty.
      * @param null|int<0, 65535> $port null = absent.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public null|string $userInfo,
@@ -33,6 +35,8 @@ final readonly class Authority implements Stringable
      * Format: [userinfo@]host[:port]
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.2
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -52,6 +56,8 @@ final readonly class Authority implements Stringable
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

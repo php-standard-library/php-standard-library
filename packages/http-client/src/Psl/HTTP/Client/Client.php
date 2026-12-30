@@ -81,6 +81,8 @@ final class Client implements ClientInterface
      * @param ConnectorInterface $connector The connector used to establish connections. Defaults to {@see PooledConnector}, which provides connection pooling and HTTP/2 session sharing.
      * @param ClientConfiguration $configuration Default client configuration for transport settings, protocol preferences, and response limits.
      * @param list<MiddlewareInterface> $middleware Connection-level middleware applied in order. The first middleware is the outermost (executed first). Common middleware includes {@see Middleware\DeniedDestinationsMiddleware} for SSRF protection.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly ConnectorInterface $connector = new PooledConnector(),
@@ -167,6 +169,8 @@ final class Client implements ClientInterface
      * is available, a {@see Exception\RequestException} is thrown.
      *
      * @throws Exception\RequestException If the URL cannot be resolved (no URL on the request and no base URL configured, or the request target cannot be resolved against the base URL).
+     *
+     * @psalm-mutation-free
      */
     private function resolveUrl(Request $request, ClientConfiguration $configuration): URL\URL
     {

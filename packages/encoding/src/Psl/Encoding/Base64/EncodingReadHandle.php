@@ -31,6 +31,9 @@ final class EncodingReadHandle implements IO\BufferedReadHandleInterface
     private bool $eof = false;
     private readonly Internal\StreamEncoder $encoder;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly IO\ReadHandleInterface $handle,
         Variant $variant = Variant::Standard,
@@ -41,6 +44,8 @@ final class EncodingReadHandle implements IO\BufferedReadHandleInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function reachedEndOfDataSource(): bool
     {

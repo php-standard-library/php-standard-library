@@ -25,12 +25,17 @@ final class ConsumptionTrackingReadHandle implements IO\ReadHandleInterface
 
     private bool $consumed = false;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly IO\ReadHandleInterface $inner,
     ) {}
 
     /**
      * Whether any bytes have been read from the wrapped body.
+     *
+     * @psalm-mutation-free
      */
     public function wasConsumed(): bool
     {

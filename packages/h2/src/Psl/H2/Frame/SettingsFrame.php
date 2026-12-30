@@ -50,6 +50,8 @@ final readonly class SettingsFrame implements FrameInterface
      * @param array<int<1, max>, int<0, max>> $settings Map of setting identifiers to values.
      * @param bool $ack Whether this is a SETTINGS ACK.
      * @param null|list<array{positive-int, non-negative-int}> $settingPairs Ordered pairs; when set, these define the settings map.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         array $settings,
@@ -79,6 +81,8 @@ final readonly class SettingsFrame implements FrameInterface
      * Parse a raw frame into a SettingsFrame, extracting key-value setting pairs.
      *
      * @throws ProtocolException If an ACK frame has a non-empty payload or the payload length is not a multiple of 6.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -113,6 +117,8 @@ final readonly class SettingsFrame implements FrameInterface
      * Serialize this SETTINGS frame into a RawFrame with 6-byte key-value pairs as the payload.
      *
      * An ACK frame produces an empty payload with the ACK flag set.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

@@ -22,6 +22,8 @@ final class LazyEvaluator
 
     /**
      * @param (Closure(): T) $initializer
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly Closure $initializer,

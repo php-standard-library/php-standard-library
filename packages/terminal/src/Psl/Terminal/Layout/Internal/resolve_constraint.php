@@ -12,6 +12,8 @@ use function min;
 /**
  * Resolve a constraint to a concrete size, or -1 for fill.
  *
+ * @pure
+ *
  * @internal
  */
 function resolve_constraint(Constraint $constraint, int $totalSpace): int

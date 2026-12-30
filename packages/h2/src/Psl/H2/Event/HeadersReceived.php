@@ -29,6 +29,8 @@ final readonly class HeadersReceived implements EventInterface
      * @param int<1, max> $streamId The stream this header block belongs to.
      * @param list<Header> $headers The decoded headers.
      * @param bool $endStream Whether the END_STREAM flag was set, indicating no further DATA frames.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,

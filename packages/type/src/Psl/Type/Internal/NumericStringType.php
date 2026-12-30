@@ -25,6 +25,8 @@ final readonly class NumericStringType extends Type\Type
 {
     /**
      * @psalm-assert-if-true numeric-string $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -65,6 +67,8 @@ final readonly class NumericStringType extends Type\Type
      * @return numeric-string
      *
      * @psalm-assert numeric-string $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): string
@@ -76,6 +80,9 @@ final readonly class NumericStringType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

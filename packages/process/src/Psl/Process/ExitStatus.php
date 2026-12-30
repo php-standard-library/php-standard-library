@@ -10,6 +10,8 @@ namespace Psl\Process;
 final readonly class ExitStatus
 {
     /**
+     * @psalm-mutation-free
+     *
      * @internal
      */
     public function __construct(
@@ -20,6 +22,8 @@ final readonly class ExitStatus
 
     /**
      * Returns whether the process exited successfully (exit code 0).
+     *
+     * @psalm-mutation-free
      */
     public function isSuccessful(): bool
     {
@@ -28,6 +32,8 @@ final readonly class ExitStatus
 
     /**
      * Returns the exit code of the process.
+     *
+     * @psalm-mutation-free
      */
     public function getCode(): int
     {
@@ -36,6 +42,8 @@ final readonly class ExitStatus
 
     /**
      * Returns whether the process was terminated by a signal.
+     *
+     * @psalm-mutation-free
      */
     public function hasBeenSignaled(): bool
     {
@@ -44,6 +52,8 @@ final readonly class ExitStatus
 
     /**
      * Returns the signal that terminated the process, if any.
+     *
+     * @psalm-mutation-free
      */
     public function getTerminationSignal(): null|Signal
     {

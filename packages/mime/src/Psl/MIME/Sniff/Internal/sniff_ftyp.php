@@ -16,6 +16,8 @@ use function substr;
  *
  * Returns the MIME type string, or null if no ftyp box is present or the content is too short.
  *
+ * @pure
+ *
  * @internal
  */
 function sniff_ftyp(string $content): null|string

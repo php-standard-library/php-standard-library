@@ -9,6 +9,8 @@ use Psl\Terminal\Layout\Constraint;
 use function min;
 
 /**
+ * @pure
+ *
  * @internal
  */
 function resolve_max(Constraint $constraint, int $totalSpace): int

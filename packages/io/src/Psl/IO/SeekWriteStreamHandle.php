@@ -88,6 +88,8 @@ final class SeekWriteStreamHandle implements StreamHandleInterface, WriteHandleI
      * @return resource|object|null
      *
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

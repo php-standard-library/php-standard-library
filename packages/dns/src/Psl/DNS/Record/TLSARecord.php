@@ -31,6 +31,8 @@ final class TLSARecord implements RecordInterface
      * @param Selector         $selector                   The selector field.
      * @param MatchingType     $matchingType               The matching type.
      * @param string           $certificateAssociationData The hex-encoded certificate association data.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

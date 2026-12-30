@@ -21,6 +21,8 @@ final readonly class Border
 {
     /**
      * @param list<ControlSequenceIntroducer> $style
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public BorderStyle $borderStyle = BorderStyle::Rounded,
@@ -31,21 +33,33 @@ final readonly class Border
         public bool $left = true,
     ) {}
 
+    /**
+     * @pure
+     */
     public static function rounded(ControlSequenceIntroducer ...$style): self
     {
         return new self(BorderStyle::Rounded, array_values($style));
     }
 
+    /**
+     * @pure
+     */
     public static function plain(ControlSequenceIntroducer ...$style): self
     {
         return new self(BorderStyle::Plain, array_values($style));
     }
 
+    /**
+     * @pure
+     */
     public static function double(ControlSequenceIntroducer ...$style): self
     {
         return new self(BorderStyle::Double, array_values($style));
     }
 
+    /**
+     * @pure
+     */
     public static function thick(ControlSequenceIntroducer ...$style): self
     {
         return new self(BorderStyle::Thick, array_values($style));
@@ -54,6 +68,8 @@ final readonly class Border
     /**
      * @return array{string, string, string, string, string, string}
      *  [top-left, top-right, bottom-left, bottom-right, horizontal, vertical]
+     *
+     * @psalm-mutation-free
      */
     public function characters(): array
     {

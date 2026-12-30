@@ -35,6 +35,8 @@ final class ECSOption implements OptionInterface
      * @param Address $address The client subnet address.
      * @param int $sourcePrefixLength Number of significant bits in the address (e.g. 24).
      * @param int $scopePrefixLength Scope prefix length; 0 in queries, set by server in responses.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly Address $address,
@@ -44,6 +46,8 @@ final class ECSOption implements OptionInterface
 
     /**
      * @throws InvalidArgumentException If the ECS option cannot be encoded.
+     *
+     * @psalm-mutation-free
      */
     public function toWireFormat(): string
     {

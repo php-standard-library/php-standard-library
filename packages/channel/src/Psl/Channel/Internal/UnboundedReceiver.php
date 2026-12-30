@@ -30,6 +30,8 @@ final class UnboundedReceiver implements ReceiverInterface
 
     /**
      * @param UnboundedChannelState<T> $state
+     *
+     * @psalm-mutation-free
      */
     public function __construct(UnboundedChannelState $state)
     {

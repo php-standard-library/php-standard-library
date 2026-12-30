@@ -18,6 +18,8 @@ use function substr;
  *
  * @throws Exception\DecryptionException If decryption fails.
  *
+ * @pure
+ *
  * @api
  */
 function decrypt(

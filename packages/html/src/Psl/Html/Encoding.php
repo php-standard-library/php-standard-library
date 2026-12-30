@@ -98,6 +98,8 @@ enum Encoding: string implements DefaultInterface
      * maximum compatibility and inclusivity.
      *
      * @return static The UTF-8 encoding instance, representing the default encoding.
+     *
+     * @pure
      */
     #[Override]
     public static function default(): static

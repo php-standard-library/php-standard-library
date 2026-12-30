@@ -33,6 +33,8 @@ final class TXTRecord implements RecordInterface
      * @param string $name The domain name this record belongs to.
      * @param Duration $duration The time-to-live for this record.
      * @param non-empty-list<string> $strings The individual character strings from the record.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

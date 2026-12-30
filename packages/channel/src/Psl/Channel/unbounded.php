@@ -13,6 +13,8 @@ namespace Psl\Channel;
  *
  * @return array{ReceiverInterface<T>, SenderInterface<T>}
  *
+ * @pure
+ *
  * @api
  */
 function unbounded(): array

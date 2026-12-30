@@ -20,6 +20,8 @@ use Psl\URI\Internal\TemplateParser;
  *
  * @link https://datatracker.ietf.org/doc/html/rfc6570
  *
+ * @pure
+ *
  * @api
  */
 function parse(string $template): Template

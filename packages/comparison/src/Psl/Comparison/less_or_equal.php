@@ -10,6 +10,8 @@ namespace Psl\Comparison;
  * @param T $a
  * @param T $b
  *
+ * @pure
+ *
  * @api
  */
 function less_or_equal(mixed $a, mixed $b): bool

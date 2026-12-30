@@ -31,6 +31,8 @@ final class Normalizer
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.1
      *
      * @return ($schema is non-empty-string ? non-empty-lowercase-string : lowercase-string)
+     *
+     * @pure
      */
     public static function normalizeScheme(string $scheme): string
     {
@@ -41,6 +43,8 @@ final class Normalizer
      * Lowercase a registered name host per RFC 3986 Section 3.2.2.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.2.2
+     *
+     * @pure
      */
     public static function normalizeHost(string $host): string
     {
@@ -51,6 +55,8 @@ final class Normalizer
      * Normalize percent-encoding in a URI component.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-2.1
+     *
+     * @pure
      */
     public static function normalizeEncoding(string $component): string
     {
@@ -63,6 +69,8 @@ final class Normalizer
      * This is critical for preventing path traversal attacks.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-5.2.4
+     *
+     * @pure
      */
     public static function removeDotSegments(string $path): string
     {

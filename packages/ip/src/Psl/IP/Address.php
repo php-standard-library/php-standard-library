@@ -42,6 +42,8 @@ final readonly class Address implements Stringable, Comparable, Equable
 {
     /**
      * @param non-empty-string $bytes Raw binary bytes (4 for IPv4, 16 for IPv6).
+     *
+     * @psalm-mutation-free
      */
     private function __construct(
         public Family $family,
@@ -54,6 +56,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      * @param non-empty-string $address
      *
      * @throws InvalidArgumentException If the address is not a valid IPv4 address.
+     *
+     * @pure
      */
     public static function v4(string $address): self
     {
@@ -77,6 +81,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      * @param non-empty-string $address
      *
      * @throws InvalidArgumentException If the address is not a valid IPv6 address.
+     *
+     * @pure
      */
     public static function v6(string $address): self
     {
@@ -98,6 +104,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      * @param non-empty-string $bytes
      *
      * @throws InvalidArgumentException If the byte length is not 4 or 16.
+     *
+     * @pure
      */
     public static function fromBytes(string $bytes): self
     {
@@ -118,6 +126,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      * @param non-empty-string $address
      *
      * @throws InvalidArgumentException If the address is not a valid IP address.
+     *
+     * @pure
      */
     public static function parse(string $address): self
     {
@@ -137,6 +147,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      * family are ordered numerically.
      *
      * @throws IncomparableException If the other value is not an Address instance.
+     *
+     * @psalm-mutation-free
      */
     public function compare(mixed $other): Order
     {
@@ -151,6 +163,8 @@ final readonly class Address implements Stringable, Comparable, Equable
 
     /**
      * Check whether two addresses are equal by their raw bytes.
+     *
+     * @psalm-mutation-free
      */
     public function equals(mixed $other): bool
     {
@@ -166,6 +180,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      *
      * IPv4: "192.168.1.10" → "10.1.168.192.in-addr.arpa"
      * IPv6: "2001:db8::1" → "1.0.0.0...8.b.d.0.1.0.0.2.ip6.arpa"
+     *
+     * @psalm-mutation-free
      */
     public function toArpaName(): string
     {
@@ -186,6 +202,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      *
      * IPv4: 127.0.0.0/8
      * IPv6: ::1
+     *
+     * @psalm-mutation-free
      */
     public function isLoopback(): bool
     {
@@ -201,6 +219,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      *
      * IPv4: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16
      * IPv6: fc00::/7 (unique local)
+     *
+     * @psalm-mutation-free
      */
     public function isPrivate(): bool
     {
@@ -222,6 +242,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      *
      * IPv4: 169.254.0.0/16
      * IPv6: fe80::/10
+     *
+     * @psalm-mutation-free
      */
     public function isLinkLocal(): bool
     {
@@ -237,6 +259,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      *
      * IPv4: 224.0.0.0/4
      * IPv6: ff00::/8
+     *
+     * @psalm-mutation-free
      */
     public function isMulticast(): bool
     {
@@ -252,6 +276,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      *
      * IPv4: 0.0.0.0
      * IPv6: ::
+     *
+     * @psalm-mutation-free
      */
     public function isUnspecified(): bool
     {
@@ -267,6 +293,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      *
      * True when not loopback, private, link-local, multicast,
      * unspecified, or documentation.
+     *
+     * @psalm-mutation-free
      */
     public function isGlobalUnicast(): bool
     {
@@ -283,6 +311,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      *
      * IPv4: 192.0.2.0/24 (TEST-NET-1), 198.51.100.0/24 (TEST-NET-2), 203.0.113.0/24 (TEST-NET-3)
      * IPv6: 2001:db8::/32
+     *
+     * @psalm-mutation-free
      */
     public function isDocumentation(): bool
     {
@@ -312,6 +342,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      * Get the raw binary bytes of the address.
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toBytes(): string
     {
@@ -324,6 +356,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      * IPv6 addresses are compressed per RFC 5952.
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -338,6 +372,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      * For IPv4, this is identical to {@see toString()}.
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toExpandedString(): string
     {
@@ -359,6 +395,8 @@ final readonly class Address implements Stringable, Comparable, Equable
      * @return non-empty-string
      *
      * @see toString()
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

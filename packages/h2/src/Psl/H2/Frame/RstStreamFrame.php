@@ -28,6 +28,8 @@ final readonly class RstStreamFrame implements FrameInterface
     /**
      * @param int<0, max> $streamId The stream being terminated.
      * @param ErrorCode $errorCode The reason for termination.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,
@@ -41,6 +43,8 @@ final readonly class RstStreamFrame implements FrameInterface
      *
      * @throws ProtocolException If the payload is too short or has an invalid fixed size.
      * @throws FrameDecodingException If the stream ID is zero or the payload is not exactly 4 bytes.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -60,6 +64,8 @@ final readonly class RstStreamFrame implements FrameInterface
 
     /**
      * Serialize this RST_STREAM frame into a RawFrame with a 4-byte payload encoding the error code.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

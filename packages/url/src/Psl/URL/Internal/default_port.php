@@ -11,6 +11,8 @@ namespace Psl\URL\Internal;
  *
  * @return null|int<1, 65535>
  *
+ * @pure
+ *
  * @internal
  */
 function default_port(string $scheme): null|int

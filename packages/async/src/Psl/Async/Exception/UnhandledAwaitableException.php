@@ -14,6 +14,9 @@ use function sprintf;
  */
 final class UnhandledAwaitableException extends RuntimeException implements ExceptionInterface
 {
+    /**
+     * @pure
+     */
     public static function forThrowable(Throwable $throwable): UnhandledAwaitableException
     {
         return new self(

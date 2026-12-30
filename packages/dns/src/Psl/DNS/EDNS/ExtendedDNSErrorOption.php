@@ -26,6 +26,8 @@ final class ExtendedDNSErrorOption implements OptionInterface
     /**
      * @param int<0, 65535> $infoCode Error info code (see {@see ExtendedDNSError} for known values).
      * @param string $extraText Optional UTF-8 diagnostic text.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly int $infoCode,
@@ -34,6 +36,8 @@ final class ExtendedDNSErrorOption implements OptionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function toWireFormat(): string
     {

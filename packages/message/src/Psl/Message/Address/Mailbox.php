@@ -70,6 +70,8 @@ final readonly class Mailbox implements Stringable
 
     /**
      * @throws InvalidMailboxException If the local part or domain is invalid.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         string $localPart,
@@ -126,6 +128,8 @@ final readonly class Mailbox implements Stringable
      * Removes a final domain dot. Direct construction requires current syntax.
      *
      * @throws ParsingException If the input is not a valid mailbox.
+     *
+     * @pure
      */
     public static function parse(string $input): self
     {
@@ -179,6 +183,8 @@ final readonly class Mailbox implements Stringable
      * With an ASCII local part, domains use lowercase NFC A-labels.
      *
      * @throws InvalidMailboxException If an encoded domain label exceeds 63 bytes.
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -213,6 +219,8 @@ final readonly class Mailbox implements Stringable
 
     /**
      * @see toString()
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {
@@ -227,6 +235,8 @@ final readonly class Mailbox implements Stringable
      * Quoted strings are not scanned for comments.
      *
      * @return array{string, null|string} The stripped input and the first comment text (without parens), or null.
+     *
+     * @pure
      */
     private static function stripComments(string $input): array
     {
@@ -302,6 +312,8 @@ final readonly class Mailbox implements Stringable
      * Parse the display-name portion before an angle-bracket address.
      *
      * Handles quoted strings and RFC 2047 encoded-words.
+     *
+     * @pure
      */
     private static function parseDisplayName(string $displayPart): null|string
     {
@@ -321,6 +333,8 @@ final readonly class Mailbox implements Stringable
 
     /**
      * @throws ParsingException
+     *
+     * @pure
      */
     private static function fromAddrSpec(
         string $addrSpec,

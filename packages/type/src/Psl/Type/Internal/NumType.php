@@ -23,6 +23,9 @@ final readonly class NumType extends UnionType
         parent::__construct(new IntType(), new FloatType());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

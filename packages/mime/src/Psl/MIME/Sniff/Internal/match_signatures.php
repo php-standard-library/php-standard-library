@@ -18,6 +18,8 @@ use function substr;
  *
  * Returns the matched MIME type string, or null if no signature matches.
  *
+ * @pure
+ *
  * @internal
  */
 function match_signatures(string $content): null|string

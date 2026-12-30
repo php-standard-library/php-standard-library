@@ -38,12 +38,17 @@ final class Socket
      */
     private null|string $bindPath = null;
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**
      * Create a new Unix domain socket.
      *
      * @throws Network\Exception\RuntimeException If the platform is Windows.
+     *
+     * @pure
      */
     public static function create(): self
     {
@@ -139,6 +144,8 @@ final class Socket
      * Get the local address the socket is bound to.
      *
      * @throws Network\Exception\RuntimeException If no path has been bound.
+     *
+     * @psalm-mutation-free
      */
     public function getLocalAddress(): Network\Address
     {
@@ -249,6 +256,8 @@ final class Socket
      * Throw if the socket was already consumed by connect() or listen().
      *
      * @throws Network\Exception\RuntimeException If the socket was already consumed.
+     *
+     * @psalm-mutation-free
      */
     private function ensureNotConsumed(): void
     {

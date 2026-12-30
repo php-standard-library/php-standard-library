@@ -24,6 +24,8 @@ use Psl\MIME\MediaType;
  *
  * @link https://datatracker.ietf.org/doc/html/rfc2046#section-4.5.1
  *
+ * @pure
+ *
  * @api
  */
 function from_string(string $content): MediaType

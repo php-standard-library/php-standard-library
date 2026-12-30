@@ -94,6 +94,9 @@ final readonly class JsonDecodedType extends Type\Type
         return $this->inner->assert($value);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

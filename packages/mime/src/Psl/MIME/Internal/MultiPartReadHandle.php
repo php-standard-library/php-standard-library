@@ -82,6 +82,8 @@ final class MultiPartReadHandle implements IO\ReadHandleInterface
     /**
      * @param non-empty-string $boundary
      * @param list<PartInterface> $parts
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly string $boundary,
@@ -138,6 +140,8 @@ final class MultiPartReadHandle implements IO\ReadHandleInterface
 
     /**
      * Returns true when the closing boundary has been fully emitted and the buffer is empty.
+     *
+     * @psalm-mutation-free
      */
     public function reachedEndOfDataSource(): bool
     {

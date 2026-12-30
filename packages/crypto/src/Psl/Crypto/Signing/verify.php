@@ -9,6 +9,8 @@ use SensitiveParameter;
 /**
  * Verify an Ed25519 detached signature.
  *
+ * @pure
+ *
  * @api
  */
 function verify(

@@ -31,6 +31,8 @@ final class OutputEncoder
      * @param string $der Raw DER-encoded CMS structure.
      * @param Encoding $encoding Target encoding format.
      * @param string $smimeType The S/MIME type for SMIME encoding (e.g., 'signed-data', 'enveloped-data').
+     *
+     * @pure
      */
     public static function encode(string $der, Encoding $encoding, string $smimeType): string
     {
@@ -47,6 +49,7 @@ final class OutputEncoder
      * @param string $data Encoded CMS data.
      * @param Encoding $encoding The encoding format of the input.
      *
+     * @pure
      */
     public static function decode(string $data, Encoding $encoding): string
     {
@@ -65,6 +68,8 @@ final class OutputEncoder
      *
      * @param string $der Raw DER-encoded CMS structure.
      * @param string $smimeType The S/MIME type value (e.g. "signed-data", "enveloped-data").
+     *
+     * @pure
      */
     private static function smimeEncode(string $der, string $smimeType): string
     {
@@ -85,6 +90,8 @@ final class OutputEncoder
      *
      * Strips MIME headers (separated by a blank line) and base64-decodes the body.
      * Falls back to PEM decoding if no header/body separator is found.
+     *
+     * @pure
      */
     private static function smimeDecode(string $data): string
     {

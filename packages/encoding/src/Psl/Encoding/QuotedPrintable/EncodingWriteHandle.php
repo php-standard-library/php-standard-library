@@ -44,6 +44,8 @@ final class EncodingWriteHandle implements IO\WriteHandleInterface
     /**
      * @param positive-int $maxLineLength Maximum encoded line length (default 76 per RFC 2045).
      * @param non-empty-string $lineEnding Line ending sequence (default "\r\n" per RFC 2045).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(IO\WriteHandleInterface $handle, int $maxLineLength = 76, string $lineEnding = "\r\n")
     {

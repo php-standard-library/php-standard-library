@@ -22,6 +22,8 @@ final readonly class TrustAnchor
 {
     /**
      * @param list<DSRecord> $anchors The DS records forming the trust anchor.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public array $anchors,
@@ -33,6 +35,8 @@ final readonly class TrustAnchor
      * Key tags 20326 and 38696, algorithm 8 (RSASHA256), digest type 2 (SHA-256).
      *
      * @see https://data.iana.org/root-anchors/root-anchors.xml
+     *
+     * @pure
      */
     public static function root(): self
     {

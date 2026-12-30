@@ -32,6 +32,8 @@ final class OPTRecord implements RecordInterface
      * @param int                   $version        The EDNS version.
      * @param bool                  $dnssecOk       Whether the DO (DNSSEC OK) bit is set.
      * @param list<OptionInterface> $options        Parsed EDNS0 options.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

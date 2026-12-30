@@ -106,6 +106,9 @@ final class Stream implements TLS\StreamInterface
      */
     private readonly Async\Sequence $writes;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly Network\StreamInterface $inner,
         private readonly TLS\ConnectionState $state,
@@ -132,6 +135,9 @@ final class Stream implements TLS\StreamInterface
         );
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getState(): TLS\ConnectionState
     {
@@ -227,6 +233,8 @@ final class Stream implements TLS\StreamInterface
 
     /**
      * @return resource|object|null
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed
@@ -234,12 +242,18 @@ final class Stream implements TLS\StreamInterface
         return $this->inner->getStream();
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getLocalAddress(): Network\Address
     {
         return $this->localAddress;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getPeerAddress(): Network\Address
     {
@@ -290,6 +304,9 @@ final class Stream implements TLS\StreamInterface
         $this->inner->shutdown();
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function isClosed(): bool
     {

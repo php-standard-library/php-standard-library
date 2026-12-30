@@ -151,6 +151,8 @@ final class EnvelopedDataBuilder
      * @throws CMSException If the certificate structure cannot be parsed.
      *
      * @see SignedDataBuilder::extractIssuerAndSerial() Equivalent implementation in the signing builder.
+     *
+     * @pure
      */
     private static function extractIssuerAndSerial(string $certDer): string
     {

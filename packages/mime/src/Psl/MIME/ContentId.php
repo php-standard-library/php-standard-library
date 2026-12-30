@@ -40,6 +40,8 @@ final readonly class ContentId implements Stringable
      * @throws ContentIdParsingException If the ID is empty.
      *
      * @psalm-assert =non-empty-string $id
+     *
+     * @psalm-mutation-free
      */
     public function __construct(string $id)
     {
@@ -88,6 +90,8 @@ final readonly class ContentId implements Stringable
      * @throws ContentIdParsingException If the input is empty or malformed.
      *
      * @psalm-assert =non-empty-string $input
+     *
+     * @pure
      */
     public static function parse(string $input): self
     {
@@ -111,6 +115,8 @@ final readonly class ContentId implements Stringable
      * Serialize as angle-bracket form for use in headers.
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -121,6 +127,8 @@ final readonly class ContentId implements Stringable
      * Serialize as a `cid:` URI per RFC 2392.
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toCidUri(): string
     {
@@ -129,6 +137,8 @@ final readonly class ContentId implements Stringable
 
     /**
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

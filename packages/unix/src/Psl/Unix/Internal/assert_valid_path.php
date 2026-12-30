@@ -23,6 +23,8 @@ use function strlen;
  * @throws Network\Exception\InvalidArgumentException If the path contains a NUL byte other than a leading one, or is
  *                                                    longer than the system can hold.
  *
+ * @pure
+ *
  * @internal
  */
 function assert_valid_path(string $path): void

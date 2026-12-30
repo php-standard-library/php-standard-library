@@ -25,6 +25,8 @@ final class CloseStreamHandle implements CloseHandleInterface, StreamHandleInter
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -43,6 +45,8 @@ final class CloseStreamHandle implements CloseHandleInterface, StreamHandleInter
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

@@ -113,6 +113,8 @@ final class RRSIGVerifier
 
     /**
      * Check that the owner is at or below the signer's zone apex.
+     *
+     * @pure
      */
     public static function isSignerForName(string $signer, string $name): bool
     {
@@ -145,6 +147,8 @@ final class RRSIGVerifier
      * @throws InvalidArgumentException If a domain name or encoding is invalid.
      *
      * @throws LogicException If the record type is not supported.
+     *
+     * @pure
      */
     private static function buildSignedData(RRSIGRecord $rrsig, array $rrset): string
     {
@@ -185,6 +189,8 @@ final class RRSIGVerifier
      * @throws InvalidArgumentException If a domain name or encoding is invalid.
      *
      * @throws LogicException If the record type is not supported.
+     *
+     * @pure
      */
     private static function buildCanonicalRr(RecordInterface $record, RRSIGRecord $rrsig): string
     {
@@ -214,6 +220,8 @@ final class RRSIGVerifier
      * @throws InvalidArgumentException If a domain name or encoding is invalid.
      *
      * @throws LogicException If the record type is not supported.
+     *
+     * @pure
      */
     private static function encodeRecordRdata(RecordInterface $record): string
     {

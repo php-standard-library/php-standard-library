@@ -25,6 +25,8 @@ final class MXRecord implements RecordInterface
      * @param Duration $duration The time-to-live for this record.
      * @param int $preference The priority of this mail server (lower values are preferred).
      * @param string $exchange The hostname of the mail server.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

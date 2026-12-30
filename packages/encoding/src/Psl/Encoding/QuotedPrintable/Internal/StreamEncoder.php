@@ -29,6 +29,8 @@ final class StreamEncoder
     /**
      * @param positive-int $maxLineLength
      * @param non-empty-string $lineEnding
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly int $maxLineLength,

@@ -123,6 +123,8 @@ final class Message implements MessageInterface
      *
      * When headers are provided (e.g. from parsing), structured fields are
      * extracted eagerly. Malformed values are silently treated as absent.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(null|Headers $headers = null, null|PartInterface $body = null)
     {
@@ -164,6 +166,8 @@ final class Message implements MessageInterface
      * ("In-Reply-To" and "References") per RFC 5322 section 3.6.4.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4
+     *
+     * @pure
      */
     public static function reply(MessageInterface $original, Mailbox $from): self
     {
@@ -187,6 +191,8 @@ final class Message implements MessageInterface
      * participants receive the reply.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4
+     *
+     * @pure
      */
     public static function replyAll(MessageInterface $original, Mailbox $from): self
     {
@@ -224,6 +230,8 @@ final class Message implements MessageInterface
      *
      * Prefixes the subject with "Fwd:" and sets up threading headers.
      * The "To" field is left empty for the caller to populate.
+     *
+     * @pure
      */
     public static function forward(MessageInterface $original, Mailbox $from): self
     {
@@ -241,6 +249,8 @@ final class Message implements MessageInterface
      * Return a new message with the given "From" addresses.
      *
      * @throws Exception\ParsingException If a string value cannot be parsed.
+     *
+     * @psalm-mutation-free
      */
     public function withFrom(string|Mailbox|AddressList $from): self
     {
@@ -257,6 +267,8 @@ final class Message implements MessageInterface
      * Return a new message with the given "Sender" mailbox.
      *
      * @throws Exception\ParsingException If a string value cannot be parsed.
+     *
+     * @psalm-mutation-free
      */
     public function withSender(string|Mailbox $sender): self
     {
@@ -273,6 +285,8 @@ final class Message implements MessageInterface
      * Return a new message with the given "To" addresses.
      *
      * @throws Exception\ParsingException If a string value cannot be parsed.
+     *
+     * @psalm-mutation-free
      */
     public function withTo(string|Mailbox|AddressList $to): self
     {
@@ -289,6 +303,8 @@ final class Message implements MessageInterface
      * Return a new message with the given "Cc" addresses.
      *
      * @throws Exception\ParsingException If a string value cannot be parsed.
+     *
+     * @psalm-mutation-free
      */
     public function withCc(string|Mailbox|AddressList $cc): self
     {
@@ -305,6 +321,8 @@ final class Message implements MessageInterface
      * Return a new message with the given "Bcc" addresses.
      *
      * @throws Exception\ParsingException If a string value cannot be parsed.
+     *
+     * @psalm-mutation-free
      */
     public function withBcc(string|Mailbox|AddressList $bcc): self
     {
@@ -321,6 +339,8 @@ final class Message implements MessageInterface
      * Return a new message with the given "Reply-To" addresses.
      *
      * @throws Exception\ParsingException If a string value cannot be parsed.
+     *
+     * @psalm-mutation-free
      */
     public function withReplyTo(string|Mailbox|AddressList $replyTo): self
     {
@@ -337,6 +357,8 @@ final class Message implements MessageInterface
      * Return a new message with the given "Date" value.
      *
      * The date is serialized to RFC 2822 format in the headers.
+     *
+     * @psalm-mutation-free
      */
     public function withDate(DateTimeInterface $date): self
     {
@@ -349,6 +371,8 @@ final class Message implements MessageInterface
 
     /**
      * Return a new message with the given "Message-ID".
+     *
+     * @psalm-mutation-free
      */
     public function withMessageId(MessageId $messageId): self
     {
@@ -379,6 +403,8 @@ final class Message implements MessageInterface
      * The subject is encoded using RFC 2047 encoded-words in the headers.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc2047
+     *
+     * @psalm-mutation-free
      */
     public function withSubject(string $subject): self
     {
@@ -398,6 +424,8 @@ final class Message implements MessageInterface
      *
      * Unlike the typed `with*()` methods, this does not update any structured
      * property; the header is added as-is to the raw {@see Headers} collection.
+     *
+     * @psalm-mutation-free
      */
     public function withHeader(string $name, string $value): self
     {
@@ -413,6 +441,8 @@ final class Message implements MessageInterface
      * An empty array removes the "References" header entirely.
      *
      * @param list<MessageId> $references
+     *
+     * @psalm-mutation-free
      */
     public function withReferences(array $references): self
     {
@@ -434,6 +464,8 @@ final class Message implements MessageInterface
      * An empty array removes the "In-Reply-To" header entirely.
      *
      * @param list<MessageId> $inReplyTo
+     *
+     * @psalm-mutation-free
      */
     public function withInReplyTo(array $inReplyTo): self
     {
@@ -451,6 +483,8 @@ final class Message implements MessageInterface
 
     /**
      * Return a new message with the given MIME part as the body.
+     *
+     * @psalm-mutation-free
      */
     public function withContent(PartInterface $content): self
     {
@@ -460,6 +494,9 @@ final class Message implements MessageInterface
         return $message;
     }
 
+    /**
+     * @pure
+     */
     private static function toAddressList(string|Mailbox|AddressList $value): AddressList
     {
         return match (true) {
@@ -469,11 +506,17 @@ final class Message implements MessageInterface
         };
     }
 
+    /**
+     * @pure
+     */
     private static function toMailbox(string|Mailbox $value): Mailbox
     {
         return $value instanceof Mailbox ? $value : Mailbox::parse($value);
     }
 
+    /**
+     * @pure
+     */
     private static function applyThreading(self $message, MessageInterface $original): self
     {
         if ($original->messageId !== null) {
@@ -485,6 +528,9 @@ final class Message implements MessageInterface
         return $message;
     }
 
+    /**
+     * @pure
+     */
     private static function prefixSubject(null|string $subject, string $prefix): null|string
     {
         if ($subject === null) {
@@ -498,6 +544,9 @@ final class Message implements MessageInterface
         return $prefix . ': ' . $subject;
     }
 
+    /**
+     * @pure
+     */
     private static function parseAddressList(null|string $value): null|AddressList
     {
         if ($value === null || $value === '') {
@@ -509,6 +558,9 @@ final class Message implements MessageInterface
         return $list->addresses === [] ? null : $list;
     }
 
+    /**
+     * @pure
+     */
     private static function parseSender(null|string $value): null|Mailbox
     {
         if ($value === null || $value === '') {
@@ -522,6 +574,9 @@ final class Message implements MessageInterface
         }
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     private static function parseDate(null|string $value): null|DateTimeInterface
     {
         if ($value === null || $value === '') {
@@ -535,6 +590,9 @@ final class Message implements MessageInterface
         }
     }
 
+    /**
+     * @pure
+     */
     private static function parseMessageId(null|string $value): null|MessageId
     {
         if ($value === null || $value === '') {
@@ -548,6 +606,9 @@ final class Message implements MessageInterface
         }
     }
 
+    /**
+     * @pure
+     */
     private static function parseSubject(null|string $value): null|string
     {
         if ($value === null) {
@@ -563,6 +624,8 @@ final class Message implements MessageInterface
 
     /**
      * @return list<MessageId>
+     *
+     * @pure
      */
     private static function parseMessageIdList(null|string $value): array
     {

@@ -24,6 +24,8 @@ final class PTRRecord implements RecordInterface
      * @param string $name The reverse-lookup domain name (e.g. "34.216.184.93.in-addr.arpa").
      * @param Duration $duration The time-to-live for this record.
      * @param string $target The domain name this pointer resolves to.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

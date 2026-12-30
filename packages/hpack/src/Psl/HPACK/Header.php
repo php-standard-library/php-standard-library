@@ -26,6 +26,8 @@ final readonly class Header
      * @param bool $sensitive Whether the header is sensitive and should never be indexed.
      *                        When true, the encoder uses the "literal header field never indexed"
      *                        representation (RFC 7541 Section 6.2.3).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $name,

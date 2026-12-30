@@ -91,6 +91,8 @@ final class StaticTable
      * @param int<1, max> $index
      *
      * @return null|array{non-empty-lowercase-string, string}
+     *
+     * @pure
      */
     public static function get(int $index): null|array
     {
@@ -99,6 +101,8 @@ final class StaticTable
 
     /**
      * @return null|array{int, bool} [1-based index, full match]
+     *
+     * @pure
      */
     public static function search(string $name, string $value): null|array
     {
@@ -122,6 +126,8 @@ final class StaticTable
 
     /**
      * @return array<string, list<int>>
+     *
+     * @pure
      */
     private static function getNameIndex(): array
     {

@@ -18,6 +18,8 @@ final readonly class Padding
      * @param non-negative-int $right
      * @param non-negative-int $bottom
      * @param non-negative-int $left
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $top = 0,

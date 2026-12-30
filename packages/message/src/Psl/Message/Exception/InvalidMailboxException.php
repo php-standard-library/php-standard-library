@@ -14,6 +14,9 @@ namespace Psl\Message\Exception;
  */
 final class InvalidMailboxException extends InvalidArgumentException
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(string $message)
     {
         parent::__construct($message);
@@ -21,6 +24,8 @@ final class InvalidMailboxException extends InvalidArgumentException
 
     /**
      * The local-part (before @) is empty.
+     *
+     * @pure
      */
     public static function forEmptyLocalPart(): self
     {
@@ -29,6 +34,8 @@ final class InvalidMailboxException extends InvalidArgumentException
 
     /**
      * The domain (after @) is empty.
+     *
+     * @pure
      */
     public static function forEmptyDomain(): self
     {
@@ -37,6 +44,8 @@ final class InvalidMailboxException extends InvalidArgumentException
 
     /**
      * The local-part contains invalid characters.
+     *
+     * @pure
      */
     public static function forInvalidLocalPart(string $input): self
     {
@@ -45,6 +54,8 @@ final class InvalidMailboxException extends InvalidArgumentException
 
     /**
      * The domain contains invalid characters.
+     *
+     * @pure
      */
     public static function forInvalidDomain(string $input): self
     {
@@ -53,6 +64,8 @@ final class InvalidMailboxException extends InvalidArgumentException
 
     /**
      * The display name contains a header delimiter.
+     *
+     * @pure
      */
     public static function forInvalidDisplayName(): self
     {
@@ -61,6 +74,8 @@ final class InvalidMailboxException extends InvalidArgumentException
 
     /**
      * The comment contains a header delimiter.
+     *
+     * @pure
      */
     public static function forInvalidComment(): self
     {

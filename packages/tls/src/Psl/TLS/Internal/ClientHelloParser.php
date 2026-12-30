@@ -171,6 +171,8 @@ final class ClientHelloParser
      *
      * @return null|array{server_name: ?non-empty-string, alpn_protocols: ?list<non-empty-string>} Null when more
      *                                                                                               bytes are needed.
+     *
+     * @pure
      */
     public static function parse(string $data, bool $truncated = false): null|array
     {
@@ -208,6 +210,8 @@ final class ClientHelloParser
      * joined too.
      *
      * @throws HandshakeFailedException If a record header is invalid, or a record of another type comes first.
+     *
+     * @pure
      */
     private static function joinFragments(string $data): string
     {
@@ -258,6 +262,8 @@ final class ClientHelloParser
      * @throws HandshakeFailedException If a field is invalid, or does not fit in the declared length.
      *
      * @return array{server_name: ?non-empty-string, alpn_protocols: ?list<non-empty-string>}
+     *
+     * @pure
      */
     private static function parseBody(string $body, int $length): array
     {
@@ -364,6 +370,8 @@ final class ClientHelloParser
      * @throws HandshakeFailedException If the server name list is invalid.
      *
      * @return null|non-empty-string
+     *
+     * @pure
      */
     private static function parseServerName(string $data, int $offset, int $end): null|string
     {
@@ -405,6 +413,8 @@ final class ClientHelloParser
      * @throws HandshakeFailedException If the protocol name list is invalid.
      *
      * @return list<non-empty-string>
+     *
+     * @pure
      */
     private static function parseAlpnProtocols(string $data, int $offset, int $end): array
     {
@@ -440,6 +450,8 @@ final class ClientHelloParser
      * @throws HandshakeFailedException If the whole body was received.
      *
      * @return array{server_name: null, alpn_protocols: null}
+     *
+     * @pure
      */
     private static function cutShort(int $available, int $length): array
     {
@@ -454,6 +466,8 @@ final class ClientHelloParser
      * The result for a ClientHello that names no server and no protocol, or whose extensions were not received.
      *
      * @return array{server_name: null, alpn_protocols: null}
+     *
+     * @pure
      */
     private static function nothing(): array
     {
@@ -464,6 +478,8 @@ final class ClientHelloParser
      * The body length a handshake message header declares.
      *
      * @param string $handshake Bytes that start with a whole handshake message header.
+     *
+     * @pure
      */
     private static function messageLength(string $handshake): int
     {
@@ -472,6 +488,8 @@ final class ClientHelloParser
 
     /**
      * Read a big-endian 16-bit integer.
+     *
+     * @pure
      */
     private static function uint16(string $data, int $offset): int
     {
@@ -483,6 +501,8 @@ final class ClientHelloParser
 
     /**
      * Read a big-endian 32-bit integer.
+     *
+     * @pure
      */
     private static function uint32(string $data, int $offset): int
     {
@@ -494,6 +514,8 @@ final class ClientHelloParser
 
     /**
      * The exception for bytes that are not a valid ClientHello.
+     *
+     * @pure
      */
     private static function malformed(string $reason): HandshakeFailedException
     {

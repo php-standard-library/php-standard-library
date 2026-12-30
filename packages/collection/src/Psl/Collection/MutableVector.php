@@ -132,6 +132,8 @@ final class MutableVector implements MutableVectorInterface
      * Retrieve an external iterator.
      *
      * @return Iterator<int, T>
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getIterator(): Iterator

@@ -35,6 +35,8 @@ final readonly class Part implements PartInterface
     /**
      * @param Headers $headers The MIME headers for this part.
      * @param IO\ReadHandleInterface $body The readable stream over the part body content.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         Headers $headers,
@@ -52,6 +54,8 @@ final readonly class Part implements PartInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function body(): IO\ReadHandleInterface
     {

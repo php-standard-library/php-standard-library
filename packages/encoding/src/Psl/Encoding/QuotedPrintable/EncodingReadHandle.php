@@ -33,6 +33,8 @@ final class EncodingReadHandle implements IO\BufferedReadHandleInterface
     /**
      * @param positive-int $maxLineLength Maximum encoded line length (default 76 per RFC 2045).
      * @param non-empty-string $lineEnding Line ending sequence (default "\r\n" per RFC 2045).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly IO\ReadHandleInterface $handle,
@@ -42,6 +44,9 @@ final class EncodingReadHandle implements IO\BufferedReadHandleInterface
         $this->encoder = new Internal\StreamEncoder($maxLineLength, $lineEnding);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function reachedEndOfDataSource(): bool
     {
         return $this->eof && $this->buffer === '';

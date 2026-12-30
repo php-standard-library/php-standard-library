@@ -31,6 +31,8 @@ final class Paragraph implements WidgetInterface
 
     /**
      * @param list<Line> $lines
+     *
+     * @psalm-mutation-free
      */
     private function __construct(array $lines)
     {
@@ -39,6 +41,8 @@ final class Paragraph implements WidgetInterface
 
     /**
      * @param list<Line> $lines
+     *
+     * @pure
      */
     public static function new(array $lines): self
     {

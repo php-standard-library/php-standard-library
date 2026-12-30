@@ -17,12 +17,17 @@ final readonly class StaticWindowSizeProvider implements WindowSizeProviderInter
     /**
      * @param positive-int $width Number of columns.
      * @param positive-int $height Number of rows.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private int $width,
         private int $height,
     ) {}
 
+    /**
+     * @psalm-mutation-free
+     */
     public function get(): array
     {
         return [$this->width, $this->height];

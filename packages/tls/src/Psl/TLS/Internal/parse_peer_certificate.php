@@ -14,6 +14,8 @@ use function openssl_x509_parse;
 /**
  * Convert an OpenSSLCertificate into a PeerCertificate value object.
  *
+ * @pure
+ *
  * @internal
  *
  * @codeCoverageIgnore

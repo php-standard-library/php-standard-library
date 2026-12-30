@@ -31,6 +31,8 @@ final class HostConverter
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-3.1
      *
      * @throws Punycode\Exception\EncodingException If Punycode decoding fails.
+     *
+     * @pure
      */
     public static function convertToUnicode(HostInterface $host): HostInterface
     {
@@ -55,6 +57,8 @@ final class HostConverter
      *
      * @throws Punycode\Exception\EncodingException If Punycode encoding fails.
      * @throws InvalidIRIException If the host contains invalid IDNA labels.
+     *
+     * @pure
      */
     public static function convertToAscii(HostInterface $host): HostInterface
     {

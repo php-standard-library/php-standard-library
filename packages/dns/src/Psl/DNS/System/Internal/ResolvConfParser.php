@@ -39,6 +39,8 @@ final class ResolvConfParser
 
     /**
      * @param string $content Raw content of /etc/resolv.conf.
+     *
+     * @pure
      */
     public static function parse(string $content): Settings
     {
@@ -82,6 +84,8 @@ final class ResolvConfParser
 
     /**
      * Parse a nameserver value, optionally including a port separated by '#'.
+     *
+     * @pure
      */
     private static function parseNameserver(string $value): null|Nameserver
     {
@@ -114,6 +118,8 @@ final class ResolvConfParser
 
     /**
      * @return list<string>
+     *
+     * @pure
      */
     private static function parseSearchDomains(string $value): array
     {

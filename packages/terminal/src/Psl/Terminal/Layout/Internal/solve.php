@@ -20,6 +20,8 @@ use function count;
  *
  * @return list<Rect>
  *
+ * @pure
+ *
  * @internal
  */
 function solve(Rect $rect, array $constraints, bool $vertical): array

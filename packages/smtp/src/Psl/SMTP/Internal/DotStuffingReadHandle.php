@@ -32,6 +32,9 @@ final class DotStuffingReadHandle implements IO\ReadHandleInterface
     private bool $innerExhausted = false;
     private bool $finished = false;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly IO\ReadHandleInterface $inner,
     ) {}
@@ -109,6 +112,9 @@ final class DotStuffingReadHandle implements IO\ReadHandleInterface
         return $result;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function reachedEndOfDataSource(): bool
     {
         return $this->finished;

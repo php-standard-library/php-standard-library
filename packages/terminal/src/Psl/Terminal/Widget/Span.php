@@ -20,6 +20,8 @@ final readonly class Span
 {
     /**
      * @param list<ControlSequenceIntroducer> $style
+     *
+     * @psalm-mutation-free
      */
     private function __construct(
         public string $content,
@@ -28,6 +30,8 @@ final readonly class Span
 
     /**
      * Create a styled span.
+     *
+     * @pure
      */
     public static function styled(string $content, ControlSequenceIntroducer ...$style): self
     {
@@ -36,6 +40,8 @@ final readonly class Span
 
     /**
      * Create an unstyled span.
+     *
+     * @pure
      */
     public static function raw(string $content): self
     {
@@ -44,6 +50,8 @@ final readonly class Span
 
     /**
      * Create a new span with different content but the same styles.
+     *
+     * @psalm-mutation-free
      */
     public function withContent(string $content): self
     {
@@ -52,6 +60,8 @@ final readonly class Span
 
     /**
      * Returns the display width of this span.
+     *
+     * @psalm-mutation-free
      */
     public function width(): int
     {

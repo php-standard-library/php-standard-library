@@ -25,6 +25,8 @@ final readonly class SettingsReceived implements EventInterface
 {
     /**
      * @param array<int, int> $settings Map of setting identifiers to values. Empty for ACK.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public array $settings,

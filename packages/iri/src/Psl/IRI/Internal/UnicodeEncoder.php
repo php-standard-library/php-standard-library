@@ -32,6 +32,8 @@ final class UnicodeEncoder
      * and existing valid percent-encoding sequences.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-3.1
+     *
+     * @pure
      */
     public static function encodeToURI(string $input): string
     {
@@ -59,6 +61,8 @@ final class UnicodeEncoder
      * Preserves percent-encoding of ASCII characters (e.g. %20 stays as %20).
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-3.1
+     *
+     * @pure
      */
     public static function decodeFromURI(string $input): string
     {

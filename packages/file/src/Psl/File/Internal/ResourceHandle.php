@@ -46,6 +46,8 @@ final class ResourceHandle extends IO\Internal\ResourceHandle implements
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getPath(): string

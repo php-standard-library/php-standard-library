@@ -12,6 +12,8 @@ use SensitiveParameter;
  *
  * @throws Exception\DecryptionException If decryption fails.
  *
+ * @pure
+ *
  * @api
  */
 function open(

@@ -184,6 +184,9 @@ final readonly class IterableType extends Type\Type
         });
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

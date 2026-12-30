@@ -16,6 +16,8 @@ use function substr;
  *
  * Returns the MIME type string, or null if the content is too short or the FourCC is unrecognized.
  *
+ * @pure
+ *
  * @internal
  */
 function sniff_riff(string $content): null|string

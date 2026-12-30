@@ -22,6 +22,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @pure
      */
     #[Override]
     public static function default(): static
@@ -29,6 +31,9 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
         return new self();
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private string $bytes = '',
         private Endianness $endianness = Endianness::Big,
@@ -36,6 +41,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function u8(int $value): static
@@ -45,6 +52,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function u16(int $value, null|Endianness $endianness = null): static
@@ -57,6 +66,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function u32(int $value, null|Endianness $endianness = null): static
@@ -69,6 +80,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function u64(int $value, null|Endianness $endianness = null): static
@@ -81,6 +94,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function i8(int $value): static
@@ -90,6 +105,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function i16(int $value, null|Endianness $endianness = null): static
@@ -102,6 +119,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function i32(int $value, null|Endianness $endianness = null): static
@@ -114,6 +133,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function i64(int $value, null|Endianness $endianness = null): static
@@ -126,6 +147,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function f32(float $value, null|Endianness $endianness = null): static
@@ -138,6 +161,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function f64(float $value, null|Endianness $endianness = null): static
@@ -150,6 +175,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function bytes(string $value): static
@@ -159,6 +186,8 @@ final readonly class Writer implements BufferedWriterInterface, DefaultInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toString(): string

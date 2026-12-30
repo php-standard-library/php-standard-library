@@ -18,6 +18,9 @@ use const STR_PAD_LEFT;
  */
 final class InvalidIRIException extends InvalidArgumentException
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(string $message)
     {
         parent::__construct($message);
@@ -27,6 +30,8 @@ final class InvalidIRIException extends InvalidArgumentException
      * Create an exception for an invalid Unicode code point in an IRI.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-2.2
+     *
+     * @pure
      */
     public static function forInvalidUnicodeCharacter(int $codepoint): self
     {
@@ -40,6 +45,8 @@ final class InvalidIRIException extends InvalidArgumentException
      * Create an exception for private-use characters outside the query component.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-2.2
+     *
+     * @pure
      */
     public static function forPrivateUseOutsideQuery(): self
     {
@@ -50,6 +57,8 @@ final class InvalidIRIException extends InvalidArgumentException
      * Create an exception for an invalid IDNA label.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc5891
+     *
+     * @pure
      */
     public static function forInvalidIDNALabel(string $label): self
     {
@@ -60,6 +69,8 @@ final class InvalidIRIException extends InvalidArgumentException
      * Create an exception for a port that is not an integer between 0 and 65535.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-3.2.3
+     *
+     * @pure
      */
     public static function forInvalidPort(string $port): self
     {

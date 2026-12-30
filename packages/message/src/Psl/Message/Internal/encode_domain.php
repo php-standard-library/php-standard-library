@@ -18,6 +18,8 @@ use function strlen;
  * @internal
  *
  * @throws InvalidMailboxException If an encoded domain label exceeds 63 bytes.
+ *
+ * @pure
  */
 function encode_domain(string $domain): string
 {

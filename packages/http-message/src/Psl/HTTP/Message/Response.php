@@ -87,6 +87,8 @@ final readonly class Response extends Message
      * @param FieldMap $headers The response header fields. Defaults to an empty field map.
      * @param null|IO\ReadHandleInterface $body The response body as a streaming read handle, or null for bodyless responses (1xx, 204, 304, or responses to HEAD requests).
      * @param null|Async\Awaitable<FieldMap> $trailers An awaitable resolving to trailing header fields, or null when no trailers are expected.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         int $status,
@@ -110,6 +112,8 @@ final readonly class Response extends Message
      * @param int<100, 999> $status The HTTP status code for the new response (e.g., 200, 404, 500).
      *
      * @return self A new response instance with the specified status code.
+     *
+     * @psalm-mutation-free
      */
     public function withStatus(int $status): self
     {
@@ -126,6 +130,8 @@ final readonly class Response extends Message
      * @param ProtocolVersion $protocolVersion The desired HTTP protocol version for the new response.
      *
      * @return self A new response instance with the specified protocol version.
+     *
+     * @psalm-mutation-free
      */
     public function withProtocolVersion(ProtocolVersion $protocolVersion): self
     {
@@ -143,6 +149,8 @@ final readonly class Response extends Message
      * @param FieldMap $headers The complete set of header fields for the new response.
      *
      * @return self A new response instance with the specified headers.
+     *
+     * @psalm-mutation-free
      */
     public function withHeaders(FieldMap $headers): self
     {
@@ -161,6 +169,8 @@ final readonly class Response extends Message
      * @param string $value The header field value.
      *
      * @return self A new response instance with the specified header set.
+     *
+     * @psalm-mutation-free
      */
     public function withHeader(string $name, string $value): self
     {
@@ -179,6 +189,8 @@ final readonly class Response extends Message
      * @param string $value The additional header field value to append.
      *
      * @return self A new response instance with the additional header value appended.
+     *
+     * @psalm-mutation-free
      */
     public function withAddedHeader(string $name, string $value): self
     {
@@ -196,6 +208,8 @@ final readonly class Response extends Message
      * @param non-empty-string $name The header field name to remove. Matched case-insensitively per RFC 9110 Section 5.1.
      *
      * @return self A new response instance with the specified header removed.
+     *
+     * @psalm-mutation-free
      */
     public function withoutHeader(string $name): self
     {
@@ -212,6 +226,8 @@ final readonly class Response extends Message
      * @param null|IO\ReadHandleInterface $body The response body as a streaming read handle, or null to create a bodyless response.
      *
      * @return self A new response instance with the specified body.
+     *
+     * @psalm-mutation-free
      */
     public function withBody(null|IO\ReadHandleInterface $body): self
     {
@@ -230,6 +246,8 @@ final readonly class Response extends Message
      * @param null|Async\Awaitable<FieldMap> $trailers An awaitable resolving to trailing header fields, or null when no trailers are expected.
      *
      * @return self A new response instance with the specified trailers.
+     *
+     * @psalm-mutation-free
      */
     public function withTrailers(null|Async\Awaitable $trailers): self
     {

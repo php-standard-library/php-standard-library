@@ -20,6 +20,8 @@ final class MediaTypeParsingException extends ParsingException
 {
     /**
      * Create an exception for a media type string that cannot be parsed.
+     *
+     * @pure
      */
     public static function forInvalidMediaType(string $input): self
     {

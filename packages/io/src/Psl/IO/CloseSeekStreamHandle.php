@@ -47,6 +47,8 @@ final class CloseSeekStreamHandle implements StreamHandleInterface, SeekHandleIn
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -67,6 +69,8 @@ final class CloseSeekStreamHandle implements StreamHandleInterface, SeekHandleIn
      * @return resource|object|null
      *
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

@@ -23,6 +23,8 @@ interface HostInterface extends Stringable
      * Return the canonical string representation of the host.
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string;
 
@@ -30,6 +32,8 @@ interface HostInterface extends Stringable
      * Return the canonical string representation of the host.
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string;
 }

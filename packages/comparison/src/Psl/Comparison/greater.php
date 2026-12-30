@@ -10,6 +10,8 @@ namespace Psl\Comparison;
  * @param T $a
  * @param T $b
  *
+ * @pure
+ *
  * @api
  */
 function greater(mixed $a, mixed $b): bool

@@ -63,6 +63,9 @@ final readonly class AlwaysAssertType extends Type\Type
         return $this->inner->assert($value);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

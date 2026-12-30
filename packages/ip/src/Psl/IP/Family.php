@@ -22,6 +22,8 @@ enum Family: int
      * @throws InvalidArgumentException If the IANA family number is not recognized.
      *
      * @psalm-assert 1|2 $value
+     *
+     * @pure
      */
     public static function fromIanaFamily(int $value): self
     {
@@ -38,6 +40,8 @@ enum Family: int
      * Get the IANA address family number (1 for IPv4, 2 for IPv6).
      *
      * @return 1|2
+     *
+     * @psalm-mutation-free
      */
     public function ianaFamily(): int
     {

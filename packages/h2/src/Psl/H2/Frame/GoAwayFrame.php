@@ -37,6 +37,8 @@ final readonly class GoAwayFrame implements FrameInterface
      * @param int<0, max> $lastStreamId The highest peer-initiated stream ID that was processed.
      * @param int<0, max> $errorCode The error code indicating the reason for shutdown.
      * @param string $debugData Optional diagnostic data (opaque to the protocol).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $lastStreamId,
@@ -51,6 +53,8 @@ final readonly class GoAwayFrame implements FrameInterface
      * Parse a raw frame into a GoAwayFrame, extracting the last stream ID, error code, and optional debug data.
      *
      * @throws ProtocolException If the payload is less than 8 bytes.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -71,6 +75,8 @@ final readonly class GoAwayFrame implements FrameInterface
 
     /**
      * Serialize this GOAWAY frame into a RawFrame with the last stream ID, error code, and optional debug data.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

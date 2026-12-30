@@ -15,12 +15,17 @@ use Psl\File\LockType;
  */
 abstract readonly class AbstractHandleWrapper implements File\HandleInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private ResourceHandle $handle,
     ) {}
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getPath(): string
@@ -83,6 +88,8 @@ abstract readonly class AbstractHandleWrapper implements File\HandleInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -103,6 +110,8 @@ abstract readonly class AbstractHandleWrapper implements File\HandleInterface
      * @return resource|object|null
      *
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

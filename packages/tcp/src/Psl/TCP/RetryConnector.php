@@ -48,6 +48,8 @@ final readonly class RetryConnector implements ConnectorInterface
      * @param int<1, 10> $maxAttempts Maximum number of connection attempts.
      * @param Duration|null $backoff Base delay before first retry. Defaults to 100ms.
      * @param int<1, max> $backoffMultiplier Exponential multiplier for each subsequent retry.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private ConnectorInterface $connector,
@@ -150,6 +152,8 @@ final readonly class RetryConnector implements ConnectorInterface
      * Compute the delay before the retry that follows the given failed attempt.
      *
      * @param positive-int $attempt
+     *
+     * @psalm-mutation-free
      */
     private function getDelay(int $attempt): Duration
     {

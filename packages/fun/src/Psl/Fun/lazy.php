@@ -15,6 +15,8 @@ use Closure;
  *
  * @return (Closure(): T)
  *
+ * @pure
+ *
  * @api
  */
 function lazy(Closure $initializer): Closure

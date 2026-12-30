@@ -16,6 +16,9 @@ use function sodium_crypto_sign_detached;
  */
 final readonly class Signer implements SignerInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         #[SensitiveParameter]
         private SecretKey $secretKey,
@@ -23,6 +26,8 @@ final readonly class Signer implements SignerInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function sign(#[SensitiveParameter] string $message): Signature
     {

@@ -28,6 +28,9 @@ final class MessageReadHandle implements IO\ReadHandleInterface
      */
     public private(set) null|IO\Exception\RuntimeException|Network\Exception\RuntimeException $failure = null;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly IO\ReadHandleInterface $inner,
     ) {}

@@ -189,6 +189,8 @@ final class UnboundedChannelState implements ChannelInterface
      * @param list<Waiter> $waiters
      *
      * @return list<Waiter>
+     *
+     * @pure
      */
     private static function insertInLine(array $waiters, Waiter $waiter): array
     {

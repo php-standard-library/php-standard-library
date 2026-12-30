@@ -134,6 +134,9 @@ final class CsiKeyMap
      */
     private const string KITTY_RELEASE = '3';
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**
@@ -148,6 +151,8 @@ final class CsiKeyMap
      * presses, like the auto-repeat of a legacy terminal.
      *
      * @see https://sw.kovidgoyal.net/kitty/keyboard-protocol/
+     *
+     * @pure
      */
     public static function map(string $params, string $final): null|Event\Key
     {
@@ -201,6 +206,8 @@ final class CsiKeyMap
      *
      * Covers F1-F4, the cursor keys in application cursor mode (DECCKM), the
      * keypad in application keypad mode (DECKPAM), and rxvt's Ctrl+arrow keys.
+     *
+     * @pure
      */
     public static function mapSs3(string $final): null|Event\Key
     {
@@ -254,6 +261,8 @@ final class CsiKeyMap
 
     /**
      * Map the last byte of the Linux console's F1-F5 keys (`ESC [ [ letter`) to a Key event.
+     *
+     * @pure
      */
     public static function mapLinuxConsoleFunctionKey(string $letter): null|Event\Key
     {
@@ -269,6 +278,9 @@ final class CsiKeyMap
         return $name === null ? null : Event\Key::named($name);
     }
 
+    /**
+     * @pure
+     */
     private static function mapKittyKey(int $code, string $prefix): null|Event\Key
     {
         $name = self::KITTY_NAMED_KEYS[$code] ?? null;
@@ -302,6 +314,8 @@ final class CsiKeyMap
      * Private Use Area block the kitty protocol reserves for functional keys
      * (U+E000-U+F8FF), so unmapped functional keys (media, lock and modifier
      * keys) are dropped instead of being reported as characters.
+     *
+     * @pure
      */
     private static function textKeyChar(int $code): null|string
     {
@@ -322,6 +336,8 @@ final class CsiKeyMap
      * hyper (16) and meta (32). xterm sends the 8 bit for its Meta modifier.
      * The Caps Lock (64) and Num Lock (128) bits are ignored, since they do
      * not change which key combination was pressed.
+     *
+     * @pure
      */
     private static function modifierPrefix(int $modifier): string
     {

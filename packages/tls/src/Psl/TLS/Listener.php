@@ -149,6 +149,8 @@ final class Listener implements ListenerInterface
      *
      * @throws Network\Exception\InvalidArgumentException If $maxPendingHandshakes is below 1, which would let
      *                                                    {@see accept()} wait forever.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly Network\ListenerInterface $listener,
@@ -242,6 +244,8 @@ final class Listener implements ListenerInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getLocalAddress(): Network\Address
@@ -251,6 +255,8 @@ final class Listener implements ListenerInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool

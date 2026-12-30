@@ -30,6 +30,8 @@ final readonly class PriorityFrame implements FrameInterface
      * @param int<0, max> $streamDependency The stream this one depends on.
      * @param int<1, 256> $weight The weight for priority (1-256).
      * @param bool $exclusive Whether this is an exclusive dependency.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,
@@ -45,6 +47,8 @@ final readonly class PriorityFrame implements FrameInterface
      *
      * @throws StreamException If the payload is too short or has an invalid fixed size.
      * @throws FrameDecodingException If the stream ID is zero or the payload is not exactly 5 bytes.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -69,6 +73,8 @@ final readonly class PriorityFrame implements FrameInterface
 
     /**
      * Serialize this PRIORITY frame into a RawFrame with a 5-byte payload encoding the dependency and weight.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

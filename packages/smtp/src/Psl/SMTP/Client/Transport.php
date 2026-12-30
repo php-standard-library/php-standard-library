@@ -73,6 +73,8 @@ final class Transport implements TransportInterface
      * Create a transport that sends through the configured server, authenticating with $authenticator if given.
      *
      * No connection is made until the first send.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly TransportConfiguration $configuration,
@@ -152,6 +154,8 @@ final class Transport implements TransportInterface
     /**
      * Create a pool of connections to the configured server, connecting through TLS when the configuration asks for
      * implicit TLS.
+     *
+     * @psalm-mutation-free
      */
     private function createPool(): TCP\SocketPool
     {
@@ -441,6 +445,8 @@ final class Transport implements TransportInterface
 
     /**
      * Build the MAIL FROM command with SMTP extension parameters.
+     *
+     * @psalm-mutation-free
      */
     private function buildMailFromCommand(
         Connection $connection,
@@ -501,6 +507,8 @@ final class Transport implements TransportInterface
 
     /**
      * Build an RCPT TO command with optional DSN NOTIFY parameter.
+     *
+     * @psalm-mutation-free
      */
     private function buildRcptToCommand(Message\Address\Mailbox $recipient, SendConfiguration $config): Command
     {
@@ -516,6 +524,8 @@ final class Transport implements TransportInterface
 
     /**
      * Encode the domain part of an email address with Punycode (IDN) if needed.
+     *
+     * @psalm-mutation-free
      */
     private function encodeAddress(string $address): string
     {
@@ -590,6 +600,9 @@ final class Transport implements TransportInterface
         }
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     private function isInitialized(Network\StreamInterface $stream): bool
     {
         return ($this->initialized[$stream] ?? false) === true;

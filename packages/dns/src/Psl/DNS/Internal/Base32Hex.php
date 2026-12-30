@@ -31,6 +31,8 @@ final class Base32Hex
 
     /**
      * Encode binary data to base32hex string.
+     *
+     * @pure
      */
     public static function encode(string $binary): string
     {
@@ -66,6 +68,8 @@ final class Base32Hex
      * Decode a base32hex string to binary data.
      *
      * @throws InvalidArgumentException If an invalid base32hex character is encountered.
+     *
+     * @pure
      */
     public static function decode(string $encoded): string
     {
@@ -102,6 +106,8 @@ final class Base32Hex
      * Decode a single base32hex character to its integer value.
      *
      * @throws InvalidArgumentException If an invalid base32hex character is encountered.
+     *
+     * @pure
      */
     private static function decodeChar(string $char): int
     {

@@ -36,6 +36,8 @@ final class TemplateParser
      * @throws InvalidTemplateException If the template syntax is invalid.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc6570#section-2
+     *
+     * @pure
      */
     public static function parse(string $template): array
     {
@@ -84,6 +86,8 @@ final class TemplateParser
      * @throws InvalidTemplateException If the expression syntax is invalid.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc6570#section-2.2
+     *
+     * @pure
      */
     private static function parseExpression(string $expression): array
     {

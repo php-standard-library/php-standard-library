@@ -100,6 +100,8 @@ final class Related implements MultiPartInterface
      *
      * The root part appears first per RFC 2387 SS3.2, and inline parts follow
      * in the order they were added.
+     *
+     * @psalm-mutation-free
      */
     public function body(): IO\ReadHandleInterface
     {

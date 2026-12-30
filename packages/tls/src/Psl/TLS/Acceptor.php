@@ -27,6 +27,9 @@ use Psl\TLS\Exception\HandshakeFailedException;
  */
 final readonly class Acceptor
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private ServerConfiguration $serverConfiguration,
     ) {}

@@ -13,6 +13,9 @@ use function sprintf;
  */
 final class OverflowException extends Exception\OverflowException implements ExceptionInterface
 {
+    /**
+     * @pure
+     */
     public static function whileIterating(int $lowerBound): static
     {
         return new static(sprintf(

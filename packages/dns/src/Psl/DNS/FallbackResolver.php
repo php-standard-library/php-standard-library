@@ -21,6 +21,8 @@ final readonly class FallbackResolver implements ResolverInterface
 
     /**
      * @param non-empty-list<ResolverInterface> $resolvers Resolvers to try in order.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private array $resolvers,

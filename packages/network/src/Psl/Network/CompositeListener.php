@@ -103,6 +103,8 @@ final class CompositeListener implements ListenerInterface
 
     /**
      * @param non-empty-list<ListenerInterface> $listeners
+     *
+     * @psalm-mutation-free
      */
     public function __construct(array $listeners)
     {
@@ -162,6 +164,8 @@ final class CompositeListener implements ListenerInterface
 
     /**
      * Returns the local address of the first inner listener.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getLocalAddress(): Address
@@ -173,6 +177,8 @@ final class CompositeListener implements ListenerInterface
      * Returns the local addresses of all inner listeners.
      *
      * @return non-empty-list<Address>
+     *
+     * @psalm-mutation-free
      */
     public function getLocalAddresses(): array
     {
@@ -182,6 +188,9 @@ final class CompositeListener implements ListenerInterface
         );
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function isClosed(): bool
     {

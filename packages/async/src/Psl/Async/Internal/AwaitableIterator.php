@@ -39,6 +39,9 @@ final class AwaitableIterator
      */
     private null|Awaitable $complete = null;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct()
     {
         $this->queue = new AwaitableIteratorQueue();

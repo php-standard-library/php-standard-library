@@ -75,6 +75,8 @@ final readonly class Data implements PartInterface
      * @param null|ContentId $contentId Optional Content-ID header value for inline referencing.
      *
      * @throws InvalidMediaTypeComponentException If the media type components are invalid.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         IO\ReadHandleInterface $handle,
@@ -111,6 +113,8 @@ final readonly class Data implements PartInterface
      * {@see ContentId} for referencing from multipart/related root parts.
      *
      * @throws InvalidMediaTypeComponentException If the media type components are invalid.
+     *
+     * @psalm-mutation-free
      */
     public function asInline(ContentId $id): self
     {
@@ -125,6 +129,8 @@ final readonly class Data implements PartInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function body(): IO\ReadHandleInterface
     {

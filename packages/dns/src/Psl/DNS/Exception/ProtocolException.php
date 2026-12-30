@@ -24,6 +24,9 @@ final class ProtocolException extends RuntimeException
      */
     public readonly null|string|int $actual;
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(
         string $message,
         null|string|int $expected = null,
@@ -37,6 +40,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception for a DNS response that could not be decoded.
+     *
+     * @pure
      */
     public static function forDecodingFailure(string $detail, Throwable $previous): self
     {
@@ -45,6 +50,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when a DNS query packet was received instead of a response.
+     *
+     * @pure
      */
     public static function forQueryPacket(): self
     {
@@ -53,6 +60,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when a DNS response is shorter than the 12-byte header.
+     *
+     * @pure
      */
     public static function forTooShort(int $length): self
     {
@@ -61,6 +70,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception for an unrecognized DNS response code.
+     *
+     * @pure
      */
     public static function forUnknownResponseCode(int $code): self
     {
@@ -69,6 +80,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception for an unknown ECS address family in a DNS response.
+     *
+     * @pure
      */
     public static function forUnknownECSAddressFamily(): self
     {
@@ -77,6 +90,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when the response transaction ID does not match the query.
+     *
+     * @pure
      */
     public static function forTransactionIDMismatch(int $expected, int $actual): self
     {
@@ -89,6 +104,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when the response question does not match the query.
+     *
+     * @pure
      */
     public static function forQuestionMismatch(): self
     {
@@ -97,6 +114,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when a DNS response arrives from an unexpected source address.
+     *
+     * @pure
      */
     public static function forUnexpectedSource(string $expected, string $actual): self
     {
@@ -109,6 +128,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when a DNS compression pointer loop is detected.
+     *
+     * @pure
      */
     public static function forPointerLoop(): self
     {
@@ -117,6 +138,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception for a forward-pointing DNS compression pointer.
+     *
+     * @pure
      */
     public static function forForwardPointer(int $offset): self
     {
@@ -125,6 +148,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when a DNS label exceeds the 63-octet maximum.
+     *
+     * @pure
      */
     public static function forLabelTooLong(int $length): self
     {
@@ -133,6 +158,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when a compressed DNS name exceeds the 253-character limit.
+     *
+     * @pure
      */
     public static function forCompressionNameTooLong(): self
     {
@@ -141,6 +168,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when the consumed record data does not match RDLENGTH.
+     *
+     * @pure
      */
     public static function forRDLengthMismatch(int $consumed, int $expected): self
     {
@@ -149,6 +178,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when RRSIG record data is too short.
+     *
+     * @pure
      */
     public static function forRRSIGTooShort(int $length): self
     {
@@ -157,6 +188,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when the RRSIG signer name overflows the record data.
+     *
+     * @pure
      */
     public static function forRRSIGSignerOverflow(): self
     {
@@ -165,6 +198,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when the NSEC next domain name overflows the record data.
+     *
+     * @pure
      */
     public static function forNSECNextDomainOverflow(): self
     {
@@ -173,6 +208,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when NSEC3 record data overflows.
+     *
+     * @pure
      */
     public static function forNSEC3DataOverflow(): self
     {
@@ -181,6 +218,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when an SVCB/HTTPS parameter header is truncated.
+     *
+     * @pure
      */
     public static function forSVCBParamTruncated(): self
     {
@@ -189,6 +228,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when an SVCB/HTTPS parameter value overflows.
+     *
+     * @pure
      */
     public static function forSVCBParamOverflow(): self
     {
@@ -197,6 +238,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when a DNS UDP response has the truncated flag set.
+     *
+     * @pure
      */
     public static function forUDPResponse(): self
     {
@@ -205,6 +248,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when the DNSKEY record count exceeds safety limits.
+     *
+     * @pure
      */
     public static function forExcessiveDNSKEYCount(int $count): self
     {
@@ -213,6 +258,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when the RRSIG record count exceeds safety limits.
+     *
+     * @pure
      */
     public static function forExcessiveRRSIGCount(int $count): self
     {
@@ -221,6 +268,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when the NSEC3 iteration count exceeds the allowed maximum.
+     *
+     * @pure
      */
     public static function forExcessiveNSEC3Iterations(int $iterations, int $limit): self
     {
@@ -229,6 +278,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception when the total record count exceeds the allowed limit.
+     *
+     * @pure
      */
     public static function forExcessiveRecordCount(int $count, int $limit): self
     {
@@ -237,6 +288,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create an exception for a record outside the Internet class.
+     *
+     * @pure
      */
     public static function forUnsupportedClass(int $class): self
     {

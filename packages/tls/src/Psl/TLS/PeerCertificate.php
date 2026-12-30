@@ -18,6 +18,8 @@ use Psl\DateTime;
 final readonly class PeerCertificate
 {
     /**
+     * @psalm-mutation-free
+     *
      * @internal
      */
     public function __construct(

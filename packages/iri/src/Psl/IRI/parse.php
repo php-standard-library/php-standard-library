@@ -16,6 +16,8 @@ use Psl\IRI\Internal\IRIParser;
  *
  * @throws Exception\InvalidIRIException If the input contains characters an IRI cannot hold, such as control characters and spaces.
  *
+ * @pure
+ *
  * @api
  */
 function parse(string $input): IRI

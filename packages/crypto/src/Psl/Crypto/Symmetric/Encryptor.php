@@ -19,6 +19,9 @@ use function substr;
  */
 final readonly class Encryptor implements EncryptorInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         #[SensitiveParameter]
         private Key $key,
@@ -42,6 +45,8 @@ final readonly class Encryptor implements EncryptorInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function open(#[SensitiveParameter] string $ciphertext, string $additionalData = ''): string
     {

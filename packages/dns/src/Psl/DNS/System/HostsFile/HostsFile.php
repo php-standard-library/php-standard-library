@@ -21,6 +21,8 @@ final readonly class HostsFile
     /**
      * @param array<string, list<Address>> $entries
      *  Map of lowercased hostname to list of IP addresses.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public array $entries,
@@ -48,6 +50,8 @@ final readonly class HostsFile
      * @param string $hostname The hostname to look up (case-insensitive).
      *
      * @return list<Address>
+     *
+     * @psalm-mutation-free
      */
     public function lookup(string $hostname): array
     {

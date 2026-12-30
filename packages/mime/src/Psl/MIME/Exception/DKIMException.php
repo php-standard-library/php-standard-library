@@ -24,6 +24,8 @@ final class DKIMException extends RuntimeException
 {
     /**
      * Create an exception for a private key that cannot be loaded.
+     *
+     * @pure
      */
     public static function forInvalidKey(string $reason): self
     {
@@ -32,6 +34,8 @@ final class DKIMException extends RuntimeException
 
     /**
      * Create an exception for a signature computation failure.
+     *
+     * @pure
      */
     public static function forSigningFailure(string $reason): self
     {

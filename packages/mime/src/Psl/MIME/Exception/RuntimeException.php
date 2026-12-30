@@ -27,6 +27,9 @@ use Throwable;
  */
 class RuntimeException extends Exception\RuntimeException implements ExceptionInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     final protected function __construct(string $message, null|Throwable $previous = null)
     {
         parent::__construct($message, 0, $previous);
@@ -34,6 +37,8 @@ class RuntimeException extends Exception\RuntimeException implements ExceptionIn
 
     /**
      * Create a new instance with the given error message.
+     *
+     * @pure
      *
      * @internal
      */

@@ -50,6 +50,8 @@ final readonly class BackedEnumValueType extends Type\Type
      *
      * @throws RuntimeException If reflection fails.
      * @throws InvariantViolationException If the given value is not enum-string<BackedEnum>.
+     *
+     * @psalm-mutation-free
      */
     private function hasStringBackingType(string $enum): bool
     {
@@ -76,6 +78,8 @@ final readonly class BackedEnumValueType extends Type\Type
 
     /**
      * @psalm-assert-if-true value-of<T> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -114,6 +118,8 @@ final readonly class BackedEnumValueType extends Type\Type
      * @return value-of<T>
      *
      * @psalm-assert value-of<T> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): string|int
@@ -125,6 +131,9 @@ final readonly class BackedEnumValueType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

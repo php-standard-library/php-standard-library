@@ -38,6 +38,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
      * The media ranges sorted by preference, highest first.
      *
      * @param list<MediaRange> $ranges Sorted by preference (highest first).
+     *
+     * @psalm-mutation-free
      */
     private function __construct(
         public array $ranges,
@@ -53,6 +55,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
      *
      * @throws Exception\ParsingException If any range is malformed.
      * @throws Exception\InvalidMediaTypeComponentException If any component is invalid.
+     *
+     * @pure
      */
     public static function parse(string $input): self
     {
@@ -78,6 +82,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
      * Create a preference list from individual {@see MediaRange} instances.
      *
      * The ranges are automatically sorted by weight, specificity, and parameter count.
+     *
+     * @pure
      */
     public static function from(MediaRange ...$ranges): self
     {
@@ -92,6 +98,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
      * Returns the matching range with the highest weight. If multiple ranges have the
      * same weight, the most specific one wins (exact > type/* > *\/*).
      * Returns null if no range matches.
+     *
+     * @psalm-mutation-free
      */
     public function bestFor(MediaType $mediaType): null|MediaRange
     {
@@ -125,6 +133,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
      * type with the highest score, or null if no acceptable match exists.
      *
      * @param list<MediaType> $available The media types the server can produce.
+     *
+     * @psalm-mutation-free
      */
     public function negotiate(array $available): null|MediaType
     {
@@ -159,6 +169,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
      * Return the number of media ranges in this preference list.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function count(): int
     {
@@ -169,6 +181,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
      * Iterate over the media ranges in preference order.
      *
      * @return ArrayIterator<int, MediaRange>
+     *
+     * @psalm-mutation-free
      */
     public function getIterator(): ArrayIterator
     {
@@ -177,6 +191,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
 
     /**
      * Serialize all ranges back into an Accept header value string.
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -187,6 +203,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
      * Serialize all ranges back into an Accept header value string.
      *
      * @see self::toString()
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {
@@ -195,6 +213,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
 
     /**
      * Find the most specific range that matches a media type.
+     *
+     * @psalm-mutation-free
      */
     private function mostSpecificMatch(MediaType $mediaType): null|MediaRange
     {
@@ -216,6 +236,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
      * Split an Accept header value on commas, respecting quoted strings.
      *
      * @return list<string>
+     *
+     * @pure
      */
     private static function splitRanges(string $input): array
     {
@@ -257,6 +279,8 @@ final readonly class MediaPreferences implements Countable, IteratorAggregate, S
      * @param list<MediaRange> $ranges
      *
      * @return list<MediaRange>
+     *
+     * @pure
      */
     private static function sort(array $ranges): array
     {

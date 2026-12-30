@@ -90,6 +90,8 @@ trait ConnectionTrait
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isConnected(): bool
@@ -108,6 +110,8 @@ trait ConnectionTrait
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function lastPeerStreamId(): int
@@ -117,6 +121,8 @@ trait ConnectionTrait
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStreamState(int $streamId): StreamState
@@ -126,6 +132,8 @@ trait ConnectionTrait
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function activeStreamCount(): int
@@ -135,6 +143,8 @@ trait ConnectionTrait
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function availableSendWindow(int $streamId): int
@@ -419,6 +429,8 @@ trait ConnectionTrait
      *
      * @throws ConnectionException If the connection is closed.
      * @throws StreamException If the stream can no longer send.
+     *
+     * @psalm-mutation-free
      */
     private function hasSendWindow(int $streamId, int $bytes): bool
     {

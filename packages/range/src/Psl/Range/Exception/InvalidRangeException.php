@@ -13,6 +13,9 @@ use function sprintf;
  */
 final class InvalidRangeException extends Exception\InvalidArgumentException implements ExceptionInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         string $message,
         private readonly int $lowerBound,
@@ -21,6 +24,9 @@ final class InvalidRangeException extends Exception\InvalidArgumentException imp
         parent::__construct($message);
     }
 
+    /**
+     * @pure
+     */
     public static function lowerBoundIsGreaterThanUpperBound(int $lowerBound, int $upperBound): self
     {
         return new self(
@@ -32,6 +38,8 @@ final class InvalidRangeException extends Exception\InvalidArgumentException imp
 
     /**
      * Returns the lower bound.
+     *
+     * @psalm-mutation-free
      */
     public function getLowerBound(): int
     {
@@ -40,6 +48,8 @@ final class InvalidRangeException extends Exception\InvalidArgumentException imp
 
     /**
      * Returns the upper bound.
+     *
+     * @psalm-mutation-free
      */
     public function getUpperBound(): int
     {

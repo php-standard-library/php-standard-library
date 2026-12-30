@@ -56,6 +56,9 @@ final class Connection implements ConnectionInterface
      */
     public private(set) null|int $maxSize = null;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private Network\StreamInterface $stream,
     ) {
@@ -148,6 +151,8 @@ final class Connection implements ConnectionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function supportsCapability(string|Capability $capability): bool
     {
@@ -158,6 +163,8 @@ final class Connection implements ConnectionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function getCapabilityValue(string|Capability $capability): null|string
     {
@@ -275,6 +282,8 @@ final class Connection implements ConnectionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function isClosed(): bool
     {
@@ -283,6 +292,8 @@ final class Connection implements ConnectionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function getLocalAddress(): Network\Address
     {
@@ -291,6 +302,8 @@ final class Connection implements ConnectionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function getPeerAddress(): Network\Address
     {
@@ -315,6 +328,8 @@ final class Connection implements ConnectionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function getStream(): mixed
     {

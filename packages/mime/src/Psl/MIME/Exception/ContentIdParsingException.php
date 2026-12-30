@@ -19,6 +19,8 @@ final class ContentIdParsingException extends ParsingException
 {
     /**
      * Create an exception for an invalid Content-ID value.
+     *
+     * @pure
      */
     public static function forInvalidContentId(string $input): self
     {

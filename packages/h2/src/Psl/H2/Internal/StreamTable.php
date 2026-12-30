@@ -55,6 +55,9 @@ final class StreamTable
      */
     private int $initialReceiveWindow;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         int $maxConcurrent = PHP_INT_MAX,
         int $initialSendWindow = DEFAULT_INITIAL_WINDOW_SIZE,
@@ -70,6 +73,8 @@ final class StreamTable
 
     /**
      * Look up a stream entry by its ID, or return null if not found.
+     *
+     * @psalm-mutation-free
      */
     public function get(int $streamId): null|StreamEntry
     {
@@ -92,6 +97,8 @@ final class StreamTable
 
     /**
      * @throws FlowControlException If max concurrent streams exceeded.
+     *
+     * @psalm-mutation-free
      */
     public function checkCanOpen(int $streamId): void
     {
@@ -234,6 +241,8 @@ final class StreamTable
      * Return the number of currently active streams.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function activeCount(): int
     {
@@ -242,6 +251,8 @@ final class StreamTable
 
     /**
      * Whether we can accept a new peer-initiated stream.
+     *
+     * @psalm-mutation-free
      */
     public function canAcceptPeerStream(): bool
     {

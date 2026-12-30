@@ -42,6 +42,8 @@ final class Child implements ChildInterface
 
     /**
      * @param resource $process
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private mixed $process,
@@ -70,6 +72,9 @@ final class Child implements ChildInterface
         return $status['running'];
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getStdin(): IO\WriteHandleInterface&IO\CloseHandleInterface&IO\StreamHandleInterface
     {
@@ -82,6 +87,9 @@ final class Child implements ChildInterface
         return $this->stdin;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getStdout(): IO\ReadHandleInterface&IO\CloseHandleInterface&IO\StreamHandleInterface
     {
@@ -94,6 +102,9 @@ final class Child implements ChildInterface
         return $this->stdout;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getStderr(): IO\ReadHandleInterface&IO\CloseHandleInterface&IO\StreamHandleInterface
     {

@@ -13,6 +13,8 @@ use Psl\Exception\InvariantViolationException;
  *
  * @return TypeInterface<int>
  *
+ * @pure
+ *
  * @api
  */
 function int_range(int $min, int $max): TypeInterface

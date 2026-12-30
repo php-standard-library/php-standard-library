@@ -7,6 +7,8 @@ namespace Psl\Socks\Internal;
 /**
  * Map a SOCKS5 reply code to a human-readable error message.
  *
+ * @pure
+ *
  * @internal
  *
  * @codeCoverageIgnore

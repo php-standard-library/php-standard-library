@@ -15,6 +15,8 @@ final class HeaderListSizeException extends OverflowException
      * Private constructor; use named factory methods instead.
      *
      * @param string $message The exception message.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(string $message)
     {
@@ -28,6 +30,8 @@ final class HeaderListSizeException extends OverflowException
      * @param int $limit The configured maximum limit.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forExceededLimit(int $size, int $limit): self
     {

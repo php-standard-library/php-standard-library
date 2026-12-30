@@ -39,6 +39,8 @@ final readonly class TCPResolver implements ResolverInterface
      * @param int<0, 65535> $port The nameserver port.
      * @param bool $dnssec Whether to set the DNSSEC OK (DO) flag in queries.
      * @param TCP\ConnectorInterface $connector The connector used to establish TCP connections.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private string $host,

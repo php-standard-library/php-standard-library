@@ -16,6 +16,8 @@ final readonly class MixedType extends Type
 {
     /**
      * @psalm-assert-if-true mixed $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -25,6 +27,8 @@ final readonly class MixedType extends Type
 
     /**
      * @psalm-assert mixed $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function coerce(mixed $value): mixed
@@ -34,6 +38,8 @@ final readonly class MixedType extends Type
 
     /**
      * @psalm-assert mixed $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): mixed
@@ -41,6 +47,9 @@ final readonly class MixedType extends Type
         return $value;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

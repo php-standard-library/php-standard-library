@@ -47,6 +47,8 @@ final class Semaphore
     /**
      * @param positive-int $concurrencyLimit
      * @param (Closure(Tin): Tout) $operation
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly int $concurrencyLimit,
@@ -141,6 +143,8 @@ final class Semaphore
      * Get the concurrency limit of the semaphore.
      *
      * @return positive-int
+     *
+     * @psalm-mutation-free
      */
     public function getConcurrencyLimit(): int
     {
@@ -151,6 +155,8 @@ final class Semaphore
      * Get the number of operations pending execution.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function getPendingOperations(): int
     {
@@ -161,6 +167,8 @@ final class Semaphore
      * Check if there's any operations pending execution.
      *
      * If this method returns `true`, it means the semaphore is full, future calls to `waitFor` will wait.
+     *
+     * @psalm-mutation-free
      */
     public function hasPendingOperations(): bool
     {
@@ -173,6 +181,8 @@ final class Semaphore
      * The returned number will always be lower, or equal to the concurrency limit.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function getOngoingOperations(): int
     {
@@ -184,6 +194,8 @@ final class Semaphore
      *
      * If this method returns `true`, it does not mean future calls to `waitFor` will wait, since a semaphore can have multiple ongoing operations
      * at the same time.
+     *
+     * @psalm-mutation-free
      */
     public function hasOngoingOperations(): bool
     {

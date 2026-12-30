@@ -62,6 +62,8 @@ final readonly class H2ClientConfiguration
      *  The flow-control layer may dynamically increase the window up to this limit based on observed throughput and RTT. Defaults to 16,777,216 bytes (16 MiB).
      *
      * @link https://datatracker.ietf.org/doc/html/rfc9113#section-6.5.2 Defined Settings Parameters
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $initialWindowSize = 1_048_576,
@@ -79,6 +81,8 @@ final readonly class H2ClientConfiguration
      * @param positive-int $initialWindowSize
      *
      * @link https://datatracker.ietf.org/doc/html/rfc9113#section-6.5.2 SETTINGS_INITIAL_WINDOW_SIZE
+     *
+     * @psalm-mutation-free
      */
     public function withInitialWindowSize(int $initialWindowSize): self
     {
@@ -99,6 +103,8 @@ final readonly class H2ClientConfiguration
      * @param positive-int $maxFrameSize
      *
      * @link https://datatracker.ietf.org/doc/html/rfc9113#section-6.5.2 SETTINGS_MAX_FRAME_SIZE
+     *
+     * @psalm-mutation-free
      */
     public function withMaxFrameSize(int $maxFrameSize): self
     {
@@ -119,6 +125,8 @@ final readonly class H2ClientConfiguration
      * @link https://datatracker.ietf.org/doc/html/rfc9113#section-6.5.2 SETTINGS_MAX_HEADER_LIST_SIZE
      *
      * @param positive-int $maxHeaderListSize
+     *
+     * @psalm-mutation-free
      */
     public function withMaxHeaderListSize(int $maxHeaderListSize): self
     {
@@ -140,6 +148,8 @@ final readonly class H2ClientConfiguration
      * accumulated size of raw header block fragments before HPACK decompression.
      *
      * @param positive-int $maxHeaderBlockSize
+     *
+     * @psalm-mutation-free
      */
     public function withMaxHeaderBlockSize(int $maxHeaderBlockSize): self
     {
@@ -160,6 +170,8 @@ final readonly class H2ClientConfiguration
      * @param positive-int $maxConcurrentStreams
      *
      * @link https://datatracker.ietf.org/doc/html/rfc9113#section-6.5.2 SETTINGS_MAX_CONCURRENT_STREAMS
+     *
+     * @psalm-mutation-free
      */
     public function withMaxConcurrentStreams(int $maxConcurrentStreams): self
     {
@@ -180,6 +192,8 @@ final readonly class H2ClientConfiguration
      * @param positive-int $maxConcurrentPushes Maximum number of PUSH_PROMISE streams accepted per request.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc9113#section-8.4 Server Push
+     *
+     * @psalm-mutation-free
      */
     public function withMaxConcurrentPushes(int $maxConcurrentPushes): self
     {
@@ -200,6 +214,8 @@ final readonly class H2ClientConfiguration
      * @link https://datatracker.ietf.org/doc/html/rfc9113#section-5.2 Flow Control
      *
      * @param positive-int $maxReceiveWindowSize
+     *
+     * @psalm-mutation-free
      */
     public function withMaxReceiveWindowSize(int $maxReceiveWindowSize): self
     {

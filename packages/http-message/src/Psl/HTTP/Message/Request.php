@@ -137,6 +137,8 @@ final readonly class Request extends Message
      * @param FieldMap $headers The request header fields. Defaults to an empty field map.
      * @param null|IO\ReadHandleInterface $body The request body as a streaming read handle, or null for bodyless requests (GET, HEAD, DELETE, etc.).
      * @param null|Async\Awaitable<FieldMap> $trailers An awaitable resolving to trailing header fields, or null when no trailers are expected.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         string $method,
@@ -175,6 +177,8 @@ final readonly class Request extends Message
      * @param non-empty-uppercase-string $method The HTTP method for the new request (e.g., "GET", "POST"). Must be uppercase per convention.
      *
      * @return self A new request instance with the specified method.
+     *
+     * @psalm-mutation-free
      */
     public function withMethod(string $method): self
     {
@@ -199,6 +203,8 @@ final readonly class Request extends Message
      * @param null|URL $url The new target URL, or null to clear the URL while preserving the existing request target.
      *
      * @return self A new request instance with the specified URL and a re-derived request target.
+     *
+     * @psalm-mutation-free
      */
     public function withUrl(null|URL $url): self
     {
@@ -225,6 +231,8 @@ final readonly class Request extends Message
      * @param non-empty-string $requestTarget The explicit request target string (e.g., "/path?query", "*", or "host:port").
      *
      * @return self A new request instance with the specified request target.
+     *
+     * @psalm-mutation-free
      */
     public function withRequestTarget(string $requestTarget): self
     {
@@ -250,6 +258,8 @@ final readonly class Request extends Message
      * @param ProtocolVersion $protocolVersion The desired HTTP protocol version for the new request.
      *
      * @return self A new request instance with the specified protocol version.
+     *
+     * @psalm-mutation-free
      */
     public function withProtocolVersion(ProtocolVersion $protocolVersion): self
     {
@@ -275,6 +285,8 @@ final readonly class Request extends Message
      * @param FieldMap $headers The complete set of header fields for the new request.
      *
      * @return self A new request instance with the specified headers.
+     *
+     * @psalm-mutation-free
      */
     public function withHeaders(FieldMap $headers): self
     {
@@ -301,6 +313,8 @@ final readonly class Request extends Message
      * @param string $value The header field value.
      *
      * @return self A new request instance with the specified header set.
+     *
+     * @psalm-mutation-free
      */
     public function withHeader(string $name, string $value): self
     {
@@ -319,6 +333,8 @@ final readonly class Request extends Message
      * @param string $value The additional header field value to append.
      *
      * @return self A new request instance with the additional header value appended.
+     *
+     * @psalm-mutation-free
      */
     public function withAddedHeader(string $name, string $value): self
     {
@@ -336,6 +352,8 @@ final readonly class Request extends Message
      * @param non-empty-string $name The header field name to remove. Matched case-insensitively per RFC 9110 Section 5.1.
      *
      * @return self A new request instance with the specified header removed.
+     *
+     * @psalm-mutation-free
      */
     public function withoutHeader(string $name): self
     {
@@ -353,6 +371,8 @@ final readonly class Request extends Message
      * @param null|IO\ReadHandleInterface $body The request body as a streaming read handle, or null to create a bodyless request.
      *
      * @return self A new request instance with the specified body.
+     *
+     * @psalm-mutation-free
      */
     public function withBody(null|IO\ReadHandleInterface $body): self
     {
@@ -378,6 +398,8 @@ final readonly class Request extends Message
      * @param null|Async\Awaitable<FieldMap> $trailers An awaitable resolving to trailing header fields, or null when no trailers are expected.
      *
      * @return self A new request instance with the specified trailers.
+     *
+     * @psalm-mutation-free
      */
     public function withTrailers(null|Async\Awaitable $trailers): self
     {

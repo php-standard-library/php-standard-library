@@ -21,6 +21,9 @@ use const PHP_OS_FAMILY;
  */
 final class TerminalSize
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**

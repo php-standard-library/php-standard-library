@@ -51,6 +51,8 @@ final class BoundedReadHandle implements ReadHandleInterface, CloseHandleInterfa
      * @param ReadHandleInterface $handle The underlying handle to read from.
      * @param int $limit The maximum total number of bytes allowed. If the underlying
      *  handle contains more data, an {@see Exception\LimitExceededException} is thrown.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly ReadHandleInterface $handle,
@@ -147,6 +149,8 @@ final class BoundedReadHandle implements ReadHandleInterface, CloseHandleInterfa
 
     /**
      * Whether the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -228,6 +232,8 @@ final class BoundedReadHandle implements ReadHandleInterface, CloseHandleInterfa
 
     /**
      * @throws Exception\AlreadyClosedException If the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     private function assertHandleIsOpen(): void
     {

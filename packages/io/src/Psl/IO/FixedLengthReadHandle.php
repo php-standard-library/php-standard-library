@@ -52,6 +52,8 @@ final class FixedLengthReadHandle implements ReadHandleInterface, CloseHandleInt
      *
      * @param ReadHandleInterface $handle The underlying handle to read from.
      * @param non-negative-int $length The exact number of bytes expected from the underlying handle.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly ReadHandleInterface $handle,
@@ -74,6 +76,8 @@ final class FixedLengthReadHandle implements ReadHandleInterface, CloseHandleInt
      * rather than silently reporting EOF here.
      *
      * @throws Exception\AlreadyClosedException If the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function reachedEndOfDataSource(): bool
@@ -177,6 +181,8 @@ final class FixedLengthReadHandle implements ReadHandleInterface, CloseHandleInt
 
     /**
      * Whether the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -221,6 +227,8 @@ final class FixedLengthReadHandle implements ReadHandleInterface, CloseHandleInt
 
     /**
      * @throws Exception\AlreadyClosedException If the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     private function assertHandleIsOpen(): void
     {

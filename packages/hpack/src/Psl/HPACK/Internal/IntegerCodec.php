@@ -28,6 +28,8 @@ final class IntegerCodec
      * @param int $prefixByte Existing bits in the first byte (high bits above prefix).
      *
      * @return non-empty-string
+     *
+     * @pure
      */
     public static function encode(int $value, int $prefixBits, int $prefixByte = 0): string
     {
@@ -60,6 +62,8 @@ final class IntegerCodec
      * @throws IntegerOverflowException
      *
      * @return array{int<0, max>, int<0, max>} [decoded value, new offset]
+     *
+     * @pure
      */
     public static function decode(string $data, int $offset, int $prefixBits, null|int $length = null): array
     {

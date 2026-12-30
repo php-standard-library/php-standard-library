@@ -52,6 +52,8 @@ final class Decoder
      *                                       Each header contributes name length + value length + 32 bytes overhead.
      *
      * @throws InvalidSizeException If $maxTableSize or $maxHeaderListSize is negative.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(int $maxTableSize = 4_096, int $maxHeaderListSize = 16_384)
     {
@@ -222,6 +224,8 @@ final class Decoder
      * @throws InvalidTableIndexException If the index is zero or out of range.
      *
      * @return array{non-empty-lowercase-string, string}
+     *
+     * @psalm-mutation-free
      */
     private function lookupIndex(int $index): array
     {
@@ -254,6 +258,8 @@ final class Decoder
      *
      * @throws DecodingException
      * @throws IntegerOverflowException
+     *
+     * @psalm-mutation-free
      */
     private function decodeString(string $data, int $offset, int $dataLength): array
     {

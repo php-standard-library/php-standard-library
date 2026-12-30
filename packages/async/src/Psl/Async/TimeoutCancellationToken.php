@@ -90,6 +90,8 @@ final class TimeoutCancellationToken implements CancellationTokenInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     public function isCancelled(): bool
     {
@@ -98,6 +100,8 @@ final class TimeoutCancellationToken implements CancellationTokenInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     public function throwIfCancelled(): void
     {

@@ -76,6 +76,8 @@ final readonly class ClientConfiguration
      * @param null|Duration $expectContinueTimeout How long an `Expect: 100-continue` request waits for an interim response
      *  before sending the body anyway. {@see null} uses the default of one second. A final response received within the wait
      *  suppresses the body and disables connection reuse.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $maxResponseHeaderSize = 8_192,
@@ -95,6 +97,8 @@ final readonly class ClientConfiguration
      * Return a new configuration with the given maximum response header size.
      *
      * @param positive-int $maxResponseHeaderSize Maximum total size of response headers in bytes.
+     *
+     * @psalm-mutation-free
      */
     public function withMaxResponseHeaderSize(int $maxResponseHeaderSize): self
     {
@@ -117,6 +121,8 @@ final readonly class ClientConfiguration
      * Return a new configuration with the given maximum response body size.
      *
      * @param positive-int $maxResponseBodySize Maximum response body size in bytes.
+     *
+     * @psalm-mutation-free
      */
     public function withMaxResponseBodySize(int $maxResponseBodySize): self
     {
@@ -137,6 +143,8 @@ final readonly class ClientConfiguration
 
     /**
      * Return a new configuration with the given base URL for resolving relative request targets.
+     *
+     * @psalm-mutation-free
      */
     public function withBaseUrl(null|URL $baseUrl): self
     {
@@ -157,6 +165,8 @@ final readonly class ClientConfiguration
 
     /**
      * Return a new configuration with the given TLS settings for HTTPS connections.
+     *
+     * @psalm-mutation-free
      */
     public function withTlsConfiguration(TLS\ClientConfiguration $tlsConfiguration): self
     {
@@ -177,6 +187,8 @@ final readonly class ClientConfiguration
 
     /**
      * Return a new configuration with the given HTTP/2 session parameters.
+     *
+     * @psalm-mutation-free
      */
     public function withH2ClientConfiguration(H2ClientConfiguration $h2ClientConfiguration): self
     {
@@ -199,6 +211,8 @@ final readonly class ClientConfiguration
      * Return a new configuration with the given protocol version preferences.
      *
      * @param list<ProtocolVersion> $protocolVersions Supported protocol versions in preference order (most preferred first).
+     *
+     * @psalm-mutation-free
      */
     public function withProtocolVersions(array $protocolVersions): self
     {
@@ -221,6 +235,8 @@ final readonly class ClientConfiguration
      * Return a new configuration with the given Unix domain socket path.
      *
      * @param null|non-empty-string $unixSocket Unix socket path to connect through, or {@see null} to use TCP.
+     *
+     * @psalm-mutation-free
      */
     public function withUnixSocket(null|string $unixSocket): self
     {
@@ -241,6 +257,8 @@ final readonly class ClientConfiguration
 
     /**
      * Return a new configuration with the given SOCKS5 proxy for TCP-level tunneling.
+     *
+     * @psalm-mutation-free
      */
     public function withSocksConfiguration(null|Socks\Configuration $proxy): self
     {
@@ -261,6 +279,8 @@ final readonly class ClientConfiguration
 
     /**
      * Return a new configuration with the given HTTP proxy configuration.
+     *
+     * @psalm-mutation-free
      */
     public function withProxyConfiguration(null|ProxyConfiguration $proxyConfiguration): self
     {
@@ -301,6 +321,8 @@ final readonly class ClientConfiguration
      * - If neither side defines a callback, the result is {@see null}.
      *
      * @param SendConfiguration $overrides Per-request overrides to merge. Non-null fields replace the corresponding fields in this configuration.
+     *
+     * @psalm-mutation-free
      */
     public function withOverrides(SendConfiguration $overrides): self
     {

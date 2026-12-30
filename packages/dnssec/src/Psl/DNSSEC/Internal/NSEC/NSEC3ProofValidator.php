@@ -38,6 +38,8 @@ final class NSEC3ProofValidator
      * @throws InvalidProofException If the NSEC3 iteration count exceeds safety limits.
      * @throws InvalidArgumentException If the zone name cannot be encoded.
      * @throws InvalidProofException If the NSEC3 hash computation fails.
+     *
+     * @pure
      */
     public static function validateNxdomain(string $queryName, array $nsec3Records): void
     {
@@ -110,6 +112,8 @@ final class NSEC3ProofValidator
      * @throws InvalidProofException If the NSEC3 iteration count exceeds safety limits.
      * @throws InvalidArgumentException If the zone name cannot be encoded.
      * @throws InvalidProofException If the NSEC3 hash computation fails.
+     *
+     * @pure
      */
     public static function validateNodata(string $queryName, RecordType $queryKind, array $nsec3Records): void
     {
@@ -157,6 +161,8 @@ final class NSEC3ProofValidator
      *
      * @throws InvalidProofException If the next closer name is not covered.
      * @throws InvalidArgumentException If the name cannot be encoded.
+     *
+     * @pure
      */
     public static function validateWildcard(string $nextCloser, array $nsec3Records): bool
     {
@@ -215,6 +221,8 @@ final class NSEC3ProofValidator
      * @throws InvalidProofException If the NSEC3 iteration count exceeds safety limits.
      * @throws InvalidArgumentException If the zone name cannot be encoded.
      * @throws InvalidProofException If the NSEC3 hash computation fails.
+     *
+     * @pure
      */
     public static function validateDsNonExistence(string $queryName, array $nsec3Records): bool
     {
@@ -291,6 +299,8 @@ final class NSEC3ProofValidator
      * Check if any NSEC3 record covers a hash value.
      *
      * @param list<NSEC3Record> $nsec3Records
+     *
+     * @pure
      */
     private static function anyCovering(array $nsec3Records, string $hash): bool
     {
@@ -301,6 +311,8 @@ final class NSEC3ProofValidator
      * Find the NSEC3 record that covers a hash value.
      *
      * @param list<NSEC3Record> $nsec3Records
+     *
+     * @pure
      */
     private static function findCovering(array $nsec3Records, string $hash): null|NSEC3Record
     {
@@ -318,6 +330,8 @@ final class NSEC3ProofValidator
      *
      * The hash falls in the open interval (ownerHash, nextHashedOwnerName).
      * Handles wrap-around for the last NSEC3 in the zone.
+     *
+     * @pure
      */
     private static function coversHash(NSEC3Record $nsec3, string $hash): bool
     {
@@ -338,6 +352,8 @@ final class NSEC3ProofValidator
 
     /**
      * Extract the hashed owner name from the first label of an NSEC3 record's name.
+     *
+     * @pure
      */
     private static function extractOwnerHash(NSEC3Record $nsec3): string
     {

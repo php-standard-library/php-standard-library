@@ -14,6 +14,8 @@ final class InvalidMediaTypeComponentException extends InvalidArgumentException
 {
     /**
      * Create an exception for an invalid top-level media type (e.g., containing illegal characters).
+     *
+     * @pure
      */
     public static function forType(string $type): self
     {
@@ -22,6 +24,8 @@ final class InvalidMediaTypeComponentException extends InvalidArgumentException
 
     /**
      * Create an exception for an invalid media subtype (e.g., containing illegal characters).
+     *
+     * @pure
      */
     public static function forSubtype(string $subtype): self
     {
@@ -30,6 +34,8 @@ final class InvalidMediaTypeComponentException extends InvalidArgumentException
 
     /**
      * Create an exception for an invalid MIME parameter name (e.g., containing whitespace or special characters).
+     *
+     * @pure
      */
     public static function forParameterName(string $name): self
     {
@@ -40,6 +46,8 @@ final class InvalidMediaTypeComponentException extends InvalidArgumentException
      * Create an exception for a quality weight outside the valid range.
      *
      * @param float $weight The invalid weight; must be between 0.0 and 1.0 inclusive.
+     *
+     * @pure
      */
     public static function forWeight(float $weight): self
     {

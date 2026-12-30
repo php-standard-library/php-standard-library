@@ -126,6 +126,8 @@ final class SeekReadWriteStreamHandle implements
      * @return resource|object|null
      *
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

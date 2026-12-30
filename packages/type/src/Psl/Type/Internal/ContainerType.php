@@ -163,6 +163,9 @@ final readonly class ContainerType extends Type\Type
         return $values;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

@@ -45,6 +45,8 @@ final readonly class AddressList implements Countable, IteratorAggregate, String
 
     /**
      * @param list<Mailbox|Group> $addresses
+     *
+     * @psalm-mutation-free
      */
     public function __construct(array $addresses)
     {
@@ -53,6 +55,8 @@ final readonly class AddressList implements Countable, IteratorAggregate, String
 
     /**
      * Create an AddressList from one or more addresses.
+     *
+     * @pure
      */
     public static function of(Mailbox|Group ...$addresses): self
     {
@@ -67,6 +71,8 @@ final readonly class AddressList implements Countable, IteratorAggregate, String
      * With $lenient, skip malformed entries in received headers.
      *
      * @throws ParsingException If the input cannot be parsed.
+     *
+     * @pure
      */
     public static function parse(string $input, bool $lenient = false): self
     {
@@ -103,6 +109,8 @@ final readonly class AddressList implements Countable, IteratorAggregate, String
 
     /**
      * Return a new list with the given address lists merged.
+     *
+     * @pure
      */
     public static function merge(self ...$lists): self
     {
@@ -121,6 +129,8 @@ final readonly class AddressList implements Countable, IteratorAggregate, String
      *
      * Comparison is case-insensitive on the full address. Within groups,
      * matching mailboxes are removed; empty groups are dropped entirely.
+     *
+     * @psalm-mutation-free
      */
     public function exclude(Mailbox $mailbox): self
     {
@@ -151,6 +161,8 @@ final readonly class AddressList implements Countable, IteratorAggregate, String
      * Get all mailboxes, flattening groups.
      *
      * @return list<Mailbox>
+     *
+     * @psalm-mutation-free
      */
     public function mailboxes(): array
     {
@@ -172,6 +184,8 @@ final readonly class AddressList implements Countable, IteratorAggregate, String
      * Return the number of top-level addresses (mailboxes and groups) in the list.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function count(): int
     {
@@ -180,6 +194,8 @@ final readonly class AddressList implements Countable, IteratorAggregate, String
 
     /**
      * @return ArrayIterator<int, Mailbox|Group>
+     *
+     * @psalm-mutation-free
      */
     public function getIterator(): ArrayIterator
     {
@@ -188,6 +204,8 @@ final readonly class AddressList implements Countable, IteratorAggregate, String
 
     /**
      * Serialize for use in headers.
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -198,6 +216,8 @@ final readonly class AddressList implements Countable, IteratorAggregate, String
 
     /**
      * @see toString()
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {
@@ -210,6 +230,8 @@ final readonly class AddressList implements Countable, IteratorAggregate, String
      * Commas inside quoted strings, comments, angle brackets or groups do not split addresses.
      *
      * @return list<string>
+     *
+     * @pure
      */
     private static function splitAddresses(string $input): array
     {

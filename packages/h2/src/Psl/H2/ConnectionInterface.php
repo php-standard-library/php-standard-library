@@ -41,11 +41,15 @@ interface ConnectionInterface
      * Return the highest stream ID received from the remote peer.
      *
      * @return int<0, max> The last peer-initiated stream ID, or 0 if none received.
+     *
+     * @psalm-mutation-free
      */
     public function lastPeerStreamId(): int;
 
     /**
      * Whether the connection is still active (no GOAWAY sent or received).
+     *
+     * @psalm-mutation-free
      */
     public function isConnected(): bool;
 
@@ -55,6 +59,8 @@ interface ConnectionInterface
      * @param positive-int $streamId The stream to query.
      *
      * @return StreamState The current state of the stream.
+     *
+     * @psalm-mutation-free
      */
     public function getStreamState(int $streamId): StreamState;
 
@@ -62,6 +68,8 @@ interface ConnectionInterface
      * Get the number of streams currently in an active state (open or half-closed).
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function activeStreamCount(): int;
 
@@ -71,6 +79,8 @@ interface ConnectionInterface
      * @param int<0, max> $streamId The stream to check. Pass 0 for the connection-level window.
      *
      * @return int Available bytes in the send window.
+     *
+     * @psalm-mutation-free
      */
     public function availableSendWindow(int $streamId): int;
 

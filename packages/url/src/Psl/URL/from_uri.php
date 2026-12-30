@@ -18,6 +18,8 @@ use Psl\URL\Exception\InvalidURLException;
  *
  * @throws InvalidURLException If the URI does not meet URL constraints.
  *
+ * @pure
+ *
  * @api
  */
 function from_uri(URI $uri): URL

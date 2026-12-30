@@ -25,6 +25,8 @@ final readonly class FloatType extends Type\Type
 {
     /**
      * @psalm-assert-if-true float $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -66,6 +68,8 @@ final readonly class FloatType extends Type\Type
      * @psalm-assert float $value
      *
      * @throws AssertException
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): float
@@ -77,6 +81,9 @@ final readonly class FloatType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

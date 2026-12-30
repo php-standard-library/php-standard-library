@@ -35,6 +35,8 @@ final readonly class InstanceOfType extends Type
 
     /**
      * @psalm-assert-if-true T $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -46,6 +48,8 @@ final readonly class InstanceOfType extends Type
      * @throws CoercionException
      *
      * @return T
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function coerce(mixed $value): object
@@ -63,6 +67,8 @@ final readonly class InstanceOfType extends Type
      * @return T
      *
      * @psalm-assert T $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): object
@@ -74,6 +80,9 @@ final readonly class InstanceOfType extends Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

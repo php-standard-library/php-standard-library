@@ -18,6 +18,8 @@ use function str_starts_with;
  *
  * @link https://www.rfc-editor.org/rfc/rfc3986#section-5.2
  *
+ * @pure
+ *
  * @internal
  */
 function resolve_url(string $reference, URL\URL $baseUrl): URL\URL

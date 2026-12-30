@@ -36,6 +36,8 @@ final readonly class HeadersFrame implements FrameInterface
      * @param null|int<0, max> $streamDependency The dependent stream (present when PRIORITY flag is set).
      * @param null|int<1, 256> $weight The weight for priority (1-256, present when PRIORITY flag is set).
      * @param bool $exclusive Whether this is an exclusive dependency.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,
@@ -54,6 +56,8 @@ final readonly class HeadersFrame implements FrameInterface
      *
      * @throws ProtocolException If the payload is too short or has an invalid fixed size.
      * @throws FrameDecodingException If the frame payload is malformed or missing required fields.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -124,6 +128,8 @@ final readonly class HeadersFrame implements FrameInterface
      *
      * Padding is not added during serialization. When stream dependency is present, the PRIORITY flag
      * is set and the dependency/weight fields are prepended to the payload.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

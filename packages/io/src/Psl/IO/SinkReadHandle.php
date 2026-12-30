@@ -29,6 +29,8 @@ final class SinkReadHandle implements ReadHandleInterface, CloseHandleInterface
      * Always returns {@see true}. This handle has no data source.
      *
      * @throws Exception\AlreadyClosedException If the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function reachedEndOfDataSource(): bool
@@ -72,6 +74,8 @@ final class SinkReadHandle implements ReadHandleInterface, CloseHandleInterface
 
     /**
      * Whether the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -100,6 +104,8 @@ final class SinkReadHandle implements ReadHandleInterface, CloseHandleInterface
 
     /**
      * @throws Exception\AlreadyClosedException If the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     private function assertHandleIsOpen(): void
     {

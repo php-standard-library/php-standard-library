@@ -40,6 +40,8 @@ final readonly class HTTPSResolver implements ResolverInterface
      * @param non-empty-string $url The DoH endpoint URL (e.g., "https://1.1.1.1/dns-query").
      * @param null|Client\ClientInterface $client HTTP client instance; a default client is created if null.
      * @param bool $dnssec Whether to set the DNSSEC OK (DO) flag in queries.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         string $url,

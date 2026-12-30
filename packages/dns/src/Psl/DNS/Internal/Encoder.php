@@ -75,6 +75,8 @@ final class Encoder
      * Non-ASCII labels are converted to Punycode (ACE form) per RFC 5891.
      *
      * @throws InvalidArgumentException If the domain name cannot be encoded to wire format.
+     *
+     * @pure
      */
     public static function encodeName(string $name): string
     {

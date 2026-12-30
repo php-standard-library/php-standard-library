@@ -17,6 +17,8 @@ use function implode;
  *
  * @return array<string, mixed>
  *
+ * @pure
+ *
  * @internal
  *
  * @codeCoverageIgnore

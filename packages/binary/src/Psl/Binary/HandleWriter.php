@@ -19,6 +19,9 @@ final readonly class HandleWriter implements WriterInterface
 {
     use WriterConvenienceMethodsTrait;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private IO\WriteHandleInterface $handle,
         private Endianness $endianness = Endianness::Big,

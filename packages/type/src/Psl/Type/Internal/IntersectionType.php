@@ -37,6 +37,8 @@ final readonly class IntersectionType extends Type
 
     /**
      * @psalm-assert-if-true Tl&Tr $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -98,6 +100,9 @@ final readonly class IntersectionType extends Type
         }
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

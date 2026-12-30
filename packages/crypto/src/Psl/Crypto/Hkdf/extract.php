@@ -18,6 +18,8 @@ use function strlen;
  *
  * @return non-empty-string
  *
+ * @pure
+ *
  * @api
  */
 function extract(

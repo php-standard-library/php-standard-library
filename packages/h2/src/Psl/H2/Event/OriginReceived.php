@@ -19,6 +19,8 @@ final readonly class OriginReceived implements EventInterface
 {
     /**
      * @param list<non-empty-string> $origins The origins the server is authoritative for.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public array $origins,

@@ -24,6 +24,8 @@ final class CNAMERecord implements RecordInterface
      * @param string $name The alias domain name this record belongs to.
      * @param Duration $duration The time-to-live for this record.
      * @param string $target The canonical domain name this alias points to.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

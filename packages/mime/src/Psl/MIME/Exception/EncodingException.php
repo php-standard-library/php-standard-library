@@ -18,6 +18,8 @@ final class EncodingException extends RuntimeException
     /**
      * Create an exception when the input data is structurally invalid for the declared encoding
      * (e.g., illegal characters in a base64 stream).
+     *
+     * @pure
      */
     public static function forInvalidDecodingInput(string $message): self
     {
@@ -26,6 +28,8 @@ final class EncodingException extends RuntimeException
 
     /**
      * Create an exception wrapping a lower-level failure that occurred during decoding.
+     *
+     * @pure
      */
     public static function forDecodingFailure(Throwable $previous): self
     {
@@ -34,6 +38,8 @@ final class EncodingException extends RuntimeException
 
     /**
      * Create an exception wrapping a lower-level I/O failure during streamed encoding or decoding.
+     *
+     * @pure
      */
     public static function forStreamFailure(Throwable $previous): self
     {

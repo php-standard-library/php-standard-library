@@ -72,6 +72,8 @@ final class LOCRecord implements RecordInterface
      * @param int $sizeRaw The raw wire size byte.
      * @param int $horizontalPrecisionRaw The raw wire horizontal precision byte.
      * @param int $verticalPrecisionRaw The raw wire vertical precision byte.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,
@@ -90,6 +92,8 @@ final class LOCRecord implements RecordInterface
      *
      * The byte encodes a value in centimeters as mantissa * 10^exponent,
      * where mantissa is the upper nibble and exponent is the lower nibble.
+     *
+     * @pure
      */
     private static function decodeLocSize(int $byte): float
     {

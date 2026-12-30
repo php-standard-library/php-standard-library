@@ -92,6 +92,8 @@ final readonly class SendConfiguration
      *  to this duration, so the connection attempt is cancelled if it exceeds the limit. The overall request cancellation
      *  token still applies independently. {@see null} means no connection-specific timeout (only the request-level
      *  cancellation token governs the connection phase).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public null|int $maxResponseHeaderSize = null,
@@ -109,6 +111,8 @@ final readonly class SendConfiguration
      * Return a new send configuration with the given maximum response header size.
      *
      * @param null|positive-int $maxResponseHeaderSize Maximum response header size in bytes, or {@see null} to inherit.
+     *
+     * @psalm-mutation-free
      */
     public function withMaxResponseHeaderSize(null|int $maxResponseHeaderSize): self
     {
@@ -129,6 +133,8 @@ final readonly class SendConfiguration
      * Return a new send configuration with the given maximum response body size.
      *
      * @param null|positive-int $maxResponseBodySize Maximum response body size in bytes, or {@see null} to inherit.
+     *
+     * @psalm-mutation-free
      */
     public function withMaxResponseBodySize(null|int $maxResponseBodySize): self
     {
@@ -149,6 +155,8 @@ final readonly class SendConfiguration
      * Return a new send configuration with the given base URL.
      *
      * @param null|URL $baseUrl Base URL for relative request target resolution, or {@see null} to inherit.
+     *
+     * @psalm-mutation-free
      */
     public function withBaseUrl(null|URL $baseUrl): self
     {
@@ -169,6 +177,8 @@ final readonly class SendConfiguration
      * Return a new send configuration with the given TLS settings.
      *
      * @param null|TLS\ClientConfiguration $tlsConfiguration TLS settings for this request, or {@see null} to inherit.
+     *
+     * @psalm-mutation-free
      */
     public function withTlsConfiguration(null|TLS\ClientConfiguration $tlsConfiguration): self
     {
@@ -189,6 +199,8 @@ final readonly class SendConfiguration
      * Return a new send configuration with the given protocol version preferences.
      *
      * @param null|list<ProtocolVersion> $protocolVersions Protocol versions in preference order, or {@see null} to inherit.
+     *
+     * @psalm-mutation-free
      */
     public function withProtocolVersions(null|array $protocolVersions): self
     {
@@ -207,6 +219,8 @@ final readonly class SendConfiguration
 
     /**
      * Return a new send configuration with the given HTTP proxy configuration.
+     *
+     * @psalm-mutation-free
      */
     public function withProxyConfiguration(null|ProxyConfiguration $proxyConfiguration): self
     {
@@ -227,6 +241,8 @@ final readonly class SendConfiguration
      * Return a new send configuration with the given informational response callback.
      *
      * @param null|(Closure(Response): void) $onInformationalResponse Callback for 1xx responses, or {@see null} to disable.
+     *
+     * @psalm-mutation-free
      */
     public function withOnInformationalResponse(null|Closure $onInformationalResponse): self
     {
@@ -247,6 +263,8 @@ final readonly class SendConfiguration
      * Return a new send configuration with the given connection callback.
      *
      * @param null|(Closure(ConnectionMetadata): void) $onConnection Callback for connection acquisition, or {@see null} to disable.
+     *
+     * @psalm-mutation-free
      */
     public function withOnConnection(null|Closure $onConnection): self
     {
@@ -267,6 +285,8 @@ final readonly class SendConfiguration
      * Return a new send configuration with the given connection timeout.
      *
      * @param null|Duration $connectionTimeout Maximum duration for establishing the connection, or {@see null} for no connection-specific timeout.
+     *
+     * @psalm-mutation-free
      */
     public function withConnectionTimeout(null|Duration $connectionTimeout): self
     {

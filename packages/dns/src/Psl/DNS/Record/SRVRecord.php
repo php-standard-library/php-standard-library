@@ -27,6 +27,8 @@ final class SRVRecord implements RecordInterface
      * @param int $weight A relative weight for records with the same priority.
      * @param int $port The TCP or UDP port on which the service is available.
      * @param string $target The hostname of the machine providing the service.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

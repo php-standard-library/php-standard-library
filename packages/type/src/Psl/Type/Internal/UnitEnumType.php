@@ -30,6 +30,9 @@ final readonly class UnitEnumType extends Type\Type
         private string $enum,
     ) {}
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function matches(mixed $value): bool
     {
@@ -40,6 +43,8 @@ final readonly class UnitEnumType extends Type\Type
      * @throws CoercionException
      *
      * @return T
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function coerce(mixed $value): UnitEnum
@@ -57,6 +62,8 @@ final readonly class UnitEnumType extends Type\Type
      * @return T
      *
      * @psalm-assert T $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): UnitEnum
@@ -68,6 +75,9 @@ final readonly class UnitEnumType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

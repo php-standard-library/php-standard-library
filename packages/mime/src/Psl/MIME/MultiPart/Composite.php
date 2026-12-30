@@ -81,6 +81,8 @@ final class Composite implements MultiPartInterface
     /**
      * Return a readable stream that serializes the main part followed by all attachments,
      * separated by the MIME boundary delimiter.
+     *
+     * @psalm-mutation-free
      */
     public function body(): IO\ReadHandleInterface
     {

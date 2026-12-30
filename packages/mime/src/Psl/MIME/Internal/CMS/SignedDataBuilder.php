@@ -144,6 +144,8 @@ final class SignedDataBuilder
      * @param string $signature The raw RSA signature bytes.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc5652#section-5.3
+     *
+     * @pure
      */
     private static function buildSignerInfo(string $issuerAndSerial, string $signedAttrs, string $signature): string
     {
@@ -174,6 +176,8 @@ final class SignedDataBuilder
      * @throws CMSException If the certificate structure cannot be parsed.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc5652#section-10.2.4
+     *
+     * @pure
      */
     private static function extractIssuerAndSerial(string $certDer): string
     {

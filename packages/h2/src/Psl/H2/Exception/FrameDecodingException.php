@@ -15,6 +15,9 @@ namespace Psl\H2\Exception;
  */
 final class FrameDecodingException extends RuntimeException
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(string $message)
     {
         parent::__construct($message);
@@ -25,6 +28,8 @@ final class FrameDecodingException extends RuntimeException
      * associated with a specific stream is received on stream 0.
      *
      * @param int $frameType The numeric frame type identifier.
+     *
+     * @pure
      */
     public static function forStreamIdRequired(int $frameType): self
     {
@@ -37,6 +42,8 @@ final class FrameDecodingException extends RuntimeException
      *
      * @param int $expected The number of bytes required for a complete frame.
      * @param int $actual The number of bytes available in the buffer.
+     *
+     * @pure
      */
     public static function forInsufficientData(int $expected, int $actual): self
     {
@@ -49,6 +56,8 @@ final class FrameDecodingException extends RuntimeException
      *
      * @param string $frameType The human-readable name of the frame type (e.g. "HEADERS", "SETTINGS").
      * @param string $reason A description of why the payload is invalid.
+     *
+     * @pure
      */
     public static function forInvalidPayload(string $frameType, string $reason): self
     {
@@ -61,6 +70,8 @@ final class FrameDecodingException extends RuntimeException
      *
      * @param int $paddingLength The declared padding length.
      * @param int $payloadLength The total payload length of the frame.
+     *
+     * @pure
      */
     public static function forInvalidPaddingLength(int $paddingLength, int $payloadLength): self
     {
@@ -72,6 +83,8 @@ final class FrameDecodingException extends RuntimeException
      * exactly 8 bytes of opaque data as required by RFC 9113, Section 6.7.
      *
      * @param int $length The actual payload length received.
+     *
+     * @pure
      */
     public static function forInvalidPingLength(int $length): self
     {
@@ -85,6 +98,8 @@ final class FrameDecodingException extends RuntimeException
      * A zero increment is a protocol error per RFC 9113, Section 6.9.
      *
      * @param int $increment The invalid window size increment received.
+     *
+     * @pure
      */
     public static function forInvalidWindowUpdateIncrement(int $increment): self
     {

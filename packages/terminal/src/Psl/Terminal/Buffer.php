@@ -35,6 +35,8 @@ final class Buffer
     /**
      * @param positive-int $width
      * @param positive-int $height
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private int $width,
@@ -43,11 +45,17 @@ final class Buffer
         $this->cells = self::createGrid($width, $height);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function getWidth(): int
     {
         return $this->width;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function getHeight(): int
     {
         return $this->height;
@@ -55,6 +63,8 @@ final class Buffer
 
     /**
      * Get the cell at the given position, or null if out of bounds.
+     *
+     * @psalm-mutation-free
      */
     public function get(int $x, int $y): null|Cell
     {
@@ -221,6 +231,8 @@ final class Buffer
      * @param positive-int $height
      *
      * @return array<non-negative-int, array<non-negative-int, Cell>>
+     *
+     * @pure
      */
     private static function createGrid(int $width, int $height): array
     {
@@ -236,6 +248,8 @@ final class Buffer
      * @param array<non-negative-int, array<non-negative-int, Cell>> $source
      *
      * @return array<non-negative-int, array<non-negative-int, Cell>>
+     *
+     * @pure
      */
     private static function copyGrid(array $source, int $width, int $height): array
     {

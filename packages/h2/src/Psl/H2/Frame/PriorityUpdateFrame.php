@@ -40,6 +40,8 @@ final readonly class PriorityUpdateFrame implements FrameInterface
     /**
      * @param int<1, max> $prioritizedStreamId The stream whose priority is being updated.
      * @param string $fieldValue The Structured Fields serialized priority value (e.g. "u=0", "u=7, i").
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $prioritizedStreamId,
@@ -51,6 +53,8 @@ final readonly class PriorityUpdateFrame implements FrameInterface
 
     /**
      * @throws FrameDecodingException If the payload is too short or malformed.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -75,6 +79,8 @@ final readonly class PriorityUpdateFrame implements FrameInterface
      * Serialize to a RawFrame for wire encoding.
      *
      * Payload: 4-byte prioritized stream ID (31-bit) + field value bytes.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

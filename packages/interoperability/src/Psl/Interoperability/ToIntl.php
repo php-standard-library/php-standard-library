@@ -13,6 +13,8 @@ interface ToIntl
 {
     /**
      * @return T
+     *
+     * @psalm-mutation-free
      */
     public function toIntl(): mixed;
 }

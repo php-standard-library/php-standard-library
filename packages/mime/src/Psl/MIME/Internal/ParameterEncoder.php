@@ -37,6 +37,8 @@ final class ParameterEncoder
      * Returns one or more name/value pairs ready for serialization into a media type string.
      *
      * @return list<array{string, string}>
+     *
+     * @pure
      */
     public static function encode(string $name, string $value): array
     {
@@ -62,6 +64,8 @@ final class ParameterEncoder
      * percent-encoded triplets across section boundaries.
      *
      * @return list<array{string, string}>
+     *
+     * @pure
      */
     private static function splitContinuations(string $name, string $prefix, string $encoded): array
     {
@@ -97,6 +101,8 @@ final class ParameterEncoder
 
     /**
      * Slice an encoded string without breaking percent-encoded sequences.
+     *
+     * @pure
      */
     private static function sliceEncodedSafe(string $encoded, int $offset, int $maxLength): string
     {
@@ -115,6 +121,8 @@ final class ParameterEncoder
 
     /**
      * Check if a value only contains ASCII-safe characters that don't need encoding.
+     *
+     * @pure
      */
     private static function isAsciiSafe(string $value): bool
     {
@@ -132,6 +140,8 @@ final class ParameterEncoder
      * Percent-encode a value per RFC 2231.
      *
      * Encodes all characters except unreserved characters (ALPHA, DIGIT, and a few symbols).
+     *
+     * @pure
      */
     private static function percentEncode(string $value): string
     {

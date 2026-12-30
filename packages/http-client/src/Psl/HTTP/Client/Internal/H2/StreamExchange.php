@@ -81,6 +81,9 @@ use function trim;
  */
 final class StreamExchange
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**
@@ -282,6 +285,8 @@ final class StreamExchange
 
     /**
      * @return list<Header>
+     *
+     * @pure
      */
     private static function filterHeaders(FieldMap $fields, null|FieldMap $requestHeaders = null): array
     {

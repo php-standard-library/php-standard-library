@@ -34,6 +34,8 @@ final class CookieOption implements OptionInterface
     /**
      * @param non-empty-string $clientCookie 8-byte client cookie (raw bytes).
      * @param string $serverCookie 8-32 byte server cookie (raw bytes); empty in initial queries.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $clientCookie,
@@ -58,6 +60,8 @@ final class CookieOption implements OptionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function toWireFormat(): string
     {

@@ -40,6 +40,9 @@ final readonly class SCRAMSHA256Authenticator implements AuthenticatorInterface
 {
     public string $mechanism;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private string $username,
         #[SensitiveParameter]
@@ -128,6 +131,8 @@ final readonly class SCRAMSHA256Authenticator implements AuthenticatorInterface
 
     /**
      * Escape username per RFC 5802 SS5.1: "=" becomes "=3D", "," becomes "=2C".
+     *
+     * @pure
      */
     private static function escapeUsername(string $username): string
     {
@@ -142,6 +147,8 @@ final readonly class SCRAMSHA256Authenticator implements AuthenticatorInterface
      * @return array{nonce: string, salt: string, iterations: positive-int}
      *
      * @throws AuthenticationException If the server response is malformed.
+     *
+     * @pure
      */
     private static function parseServerFirst(string $message, string $clientNonce): array
     {
@@ -178,6 +185,8 @@ final readonly class SCRAMSHA256Authenticator implements AuthenticatorInterface
 
     /**
      * Verify the server-final-message contains the expected server signature.
+     *
+     * @pure
      */
     private static function verifyServerFinal(string $message, string $expectedSignature): bool
     {

@@ -34,6 +34,8 @@ final class SignatureVerifier
      *
      * @throws InvalidArgumentException If the key format is unsupported or invalid.
      * @throws \Psl\Crypto\Exception\InvalidArgumentException If the public key or signature length is invalid.
+     *
+     * @pure
      */
     public static function verify(Algorithm $algorithm, string $signature, string $data, string $publicKey): bool
     {
@@ -55,6 +57,8 @@ final class SignatureVerifier
 
     /**
      * Verify an Ed448 signature using openssl_verify().
+     *
+     * @pure
      */
     private static function verifyEd448(string $signature, string $data, string $publicKey): bool
     {
@@ -66,6 +70,8 @@ final class SignatureVerifier
 
     /**
      * @throws \Psl\Crypto\Exception\InvalidArgumentException If the public key or signature length is invalid.
+     *
+     * @pure
      */
     private static function verifyEd25519(string $signature, string $data, string $publicKey): bool
     {
@@ -78,6 +84,8 @@ final class SignatureVerifier
 
     /**
      * @throws InvalidArgumentException If the key is too short.
+     *
+     * @pure
      */
     private static function verifyRsa(string $signature, string $data, string $publicKey, int $opensslAlgorithm): bool
     {
@@ -88,6 +96,8 @@ final class SignatureVerifier
 
     /**
      * @param non-negative-int $coordinateSize
+     *
+     * @pure
      */
     private static function verifyEcdsa(
         string $signature,

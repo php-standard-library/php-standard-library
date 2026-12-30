@@ -23,6 +23,8 @@ use function unpack;
  *
  * @link https://datatracker.ietf.org/doc/html/rfc9113#section-4.1
  *
+ * @pure
+ *
  * @api
  */
 function decode(string $data, int $offset = 0): array

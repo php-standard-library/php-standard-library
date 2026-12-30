@@ -16,6 +16,8 @@ interface TypeInterface
 {
     /**
      * @psalm-assert-if-true T $value
+     *
+     * @psalm-mutation-free
      */
     public function matches(mixed $value): bool;
 
@@ -37,11 +39,15 @@ interface TypeInterface
 
     /**
      * Return whether this type is optional.
+     *
+     * @psalm-mutation-free
      */
     public function isOptional(): bool;
 
     /**
      * Returns a string representation of the type.
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string;
 }

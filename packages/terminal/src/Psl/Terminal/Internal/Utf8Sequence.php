@@ -14,6 +14,9 @@ use function strlen;
  */
 final class Utf8Sequence
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**
@@ -32,6 +35,8 @@ final class Utf8Sequence
      *    that follow it up to, but not including, the first byte that is not
      *    valid at its position. That byte may start the next character or
      *    sequence.
+     *
+     * @pure
      */
     public static function measure(string $bytes): int
     {

@@ -16,8 +16,14 @@ use function explode;
  */
 final class SgrMouseParser
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
+    /**
+     * @pure
+     */
     public static function parse(string $params, bool $isRelease): null|Event\Mouse
     {
         $parts = explode(';', $params);
@@ -41,6 +47,9 @@ final class SgrMouseParser
         return new Event\Mouse($kind, $col, $row, $button, new Event\MouseModifiers($btn & 0b1_1100));
     }
 
+    /**
+     * @pure
+     */
     private static function kindFromButton(int $btn, bool $isRelease): Event\MouseKind
     {
         if ($isRelease) {
@@ -64,6 +73,9 @@ final class SgrMouseParser
         return Event\MouseKind::Press;
     }
 
+    /**
+     * @pure
+     */
     private static function buttonFromBits(int $btn, Event\MouseKind $kind): Event\MouseButton
     {
         if (

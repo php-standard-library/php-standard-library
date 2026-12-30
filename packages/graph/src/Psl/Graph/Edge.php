@@ -17,6 +17,8 @@ final readonly class Edge
     /**
      * @param TNode $to
      * @param TWeight|null $weight
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public mixed $to,

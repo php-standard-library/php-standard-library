@@ -57,6 +57,8 @@ final class Application
     /**
      * @param S $state
      *
+     * @psalm-mutation-free
+     *
      * @mago-expect lint:excessive-parameter-list
      */
     private function __construct(
@@ -127,6 +129,8 @@ final class Application
      * @param Duration|null $tickInterval How often the render tick fires (e.g. Duration::milliseconds(16) for ~60 ticks/s).
      *
      * @return self<T>
+     *
+     * @pure
      */
     public static function custom(
         object $state,

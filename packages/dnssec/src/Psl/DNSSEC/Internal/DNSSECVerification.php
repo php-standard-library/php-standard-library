@@ -23,6 +23,8 @@ final class DNSSECVerification
      * @param list<RecordInterface> $records
      *
      * @return list<RecordInterface>
+     *
+     * @pure
      */
     public static function filterRecords(array $records, RecordType $kind): array
     {

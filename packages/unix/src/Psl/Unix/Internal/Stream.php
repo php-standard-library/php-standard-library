@@ -123,6 +123,8 @@ final class Stream implements Unix\StreamInterface
 
     /**
      * @return resource|object|null
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed
@@ -130,12 +132,18 @@ final class Stream implements Unix\StreamInterface
         return $this->handle->getStream();
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getLocalAddress(): Address
     {
         return $this->localAddress;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getPeerAddress(): Address
     {
@@ -216,6 +224,9 @@ final class Stream implements Unix\StreamInterface
         }
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function isClosed(): bool
     {

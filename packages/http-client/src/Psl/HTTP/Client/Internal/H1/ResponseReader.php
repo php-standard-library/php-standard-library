@@ -54,6 +54,9 @@ final class ResponseReader
 {
     private const int MAX_INFORMATIONAL_RESPONSES = 16;
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**
@@ -318,6 +321,8 @@ final class ResponseReader
      * @return array{null|IO\ReadHandleInterface, null|Async\Awaitable<FieldMap>} Body handle and trailers awaitable.
      *
      * @throws ProtocolException If the transfer encoding is invalid or unsupported.
+     *
+     * @pure
      */
     private static function buildBody(
         IO\Reader $reader,
@@ -363,7 +368,11 @@ final class ResponseReader
         return [$handle, $trailers];
     }
 
-    /** @return non-negative-int */
+    /**
+     * @return non-negative-int
+     *
+     * @pure
+     */
     private static function parseContentLength(string $value): int
     {
         $digits = ltrim($value, '0');
@@ -391,6 +400,8 @@ final class ResponseReader
      * @param ProtocolVersion $version The HTTP protocol version.
      *
      * @return bool True if the connection can be reused.
+     *
+     * @pure
      */
     private static function isKeepAlive(null|string $connectionHeader, ProtocolVersion $version): bool
     {

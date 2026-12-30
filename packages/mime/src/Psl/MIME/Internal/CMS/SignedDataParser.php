@@ -143,6 +143,8 @@ final class SignedDataParser
      * @throws CMSException If the content is present but not an OCTET STRING.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc5652#section-5.2
+     *
+     * @pure
      */
     private static function extractContent(string $encapContentInfo): string
     {
@@ -322,6 +324,8 @@ final class SignedDataParser
      * @param string $oid Raw OID bytes (from a parsed OBJECT IDENTIFIER element).
      *
      * @return null|DigestAlgorithm The matched algorithm, or null if unrecognized.
+     *
+     * @pure
      */
     private static function oidToDigestAlgorithm(string $oid): null|DigestAlgorithm
     {
@@ -338,6 +342,8 @@ final class SignedDataParser
      * Map a {@see DigestAlgorithm} to the corresponding OpenSSL digest name and algorithm constant.
      *
      * @return array{opensslDigestName: string, opensslAlgo: int}
+     *
+     * @pure
      */
     private static function digestAlgorithmToOpenSsl(DigestAlgorithm $algorithm): array
     {
@@ -360,6 +366,8 @@ final class SignedDataParser
      * @return null|DateTimeInterface The parsed signing time, or null if not found or unparseable.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc5652#section-11.3
+     *
+     * @psalm-mutation-free
      */
     private static function extractSigningTime(string $signedAttrsContent): null|DateTimeInterface
     {
@@ -491,6 +499,8 @@ final class SignedDataParser
 
     /**
      * @return list<string> Embedded X.509 certificates in PEM format.
+     *
+     * @pure
      */
     private static function extractCertificatesFromDer(string $certificatesDer): array
     {

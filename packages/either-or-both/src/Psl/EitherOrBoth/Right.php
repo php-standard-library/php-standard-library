@@ -240,6 +240,8 @@ final readonly class Right implements EitherOrBoth
 
     /**
      * @param EitherOrBoth<mixed, TRight> $other
+     *
+     * @psalm-mutation-free
      */
     public function equals(mixed $other): bool
     {

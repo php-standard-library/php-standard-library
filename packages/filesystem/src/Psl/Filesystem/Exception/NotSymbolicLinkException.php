@@ -11,6 +11,9 @@ use function sprintf;
  */
 final class NotSymbolicLinkException extends InvalidArgumentException
 {
+    /**
+     * @pure
+     */
     public static function for(string $path): NotSymbolicLinkException
     {
         return new self(sprintf('Path "%s" does not point to a symbolic link.', $path));

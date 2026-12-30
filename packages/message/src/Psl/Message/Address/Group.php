@@ -48,6 +48,8 @@ final readonly class Group implements Stringable
 
     /**
      * @param list<Mailbox> $mailboxes
+     *
+     * @psalm-mutation-free
      */
     public function __construct(string $displayName, array $mailboxes = [])
     {
@@ -66,6 +68,8 @@ final readonly class Group implements Stringable
      * With $lenient, skip malformed mailboxes in received headers.
      *
      * @throws ParsingException If the input is not a valid group.
+     *
+     * @pure
      */
     public static function parse(string $input, bool $lenient = false): self
     {
@@ -166,6 +170,8 @@ final readonly class Group implements Stringable
 
     /**
      * Serialize the group for use in headers.
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -185,6 +191,8 @@ final readonly class Group implements Stringable
 
     /**
      * @see toString()
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

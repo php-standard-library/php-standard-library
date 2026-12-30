@@ -15,6 +15,8 @@ interface StreamInterface extends TCP\StreamInterface
 {
     /**
      * Returns the TLS connection state for this connection.
+     *
+     * @psalm-mutation-free
      */
     public function getState(): ConnectionState;
 }

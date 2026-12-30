@@ -21,6 +21,8 @@ final readonly class RawFrame
      * @param int<0, 255> $flags Frame-type-specific boolean flags.
      * @param int<0, max> $streamId The stream identifier (0 for connection-level frames).
      * @param string $payload The raw frame payload bytes, before any type-specific parsing.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         /**

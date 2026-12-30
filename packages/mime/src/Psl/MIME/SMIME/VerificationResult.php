@@ -30,6 +30,8 @@ final readonly class VerificationResult
      *                                              digest in the signature, or null if unknown.
      * @param null|DateTimeInterface $signingTime The signing time extracted from the SignedAttributes,
      *                                            or null if the signing-time attribute was not present.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $content,

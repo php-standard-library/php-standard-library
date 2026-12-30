@@ -16,6 +16,9 @@ use function sodium_crypto_sign_verify_detached;
  */
 final readonly class Verifier implements VerifierInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         #[SensitiveParameter]
         private PublicKey $publicKey,
@@ -23,6 +26,8 @@ final readonly class Verifier implements VerifierInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function verify(Signature $signature, #[SensitiveParameter] string $message): bool
     {

@@ -13,6 +13,9 @@ final readonly class LocalRawModeSwitcher implements RawModeSwitcherInterface
 {
     private Internal\RawMode $rawMode;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct()
     {
         $this->rawMode = new Internal\RawMode();

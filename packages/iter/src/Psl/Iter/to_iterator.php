@@ -16,6 +16,8 @@ namespace Psl\Iter;
  *
  * @see Iterator
  *
+ * @pure
+ *
  * @api
  */
 function to_iterator(iterable $iterable): Iterator

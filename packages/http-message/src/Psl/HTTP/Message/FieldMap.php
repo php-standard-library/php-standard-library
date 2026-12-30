@@ -77,6 +77,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * (string). The pairs are stored in the order provided.
      *
      * @param list<list{non-empty-string, string}> $fields Ordered pairs of [name, value]. Each name must be a non-empty string. Values may be empty strings.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly array $fields = [],
@@ -92,6 +94,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * @param list<list{non-empty-string, string}> $fields Ordered pairs of [name, value]. Each name must be a non-empty string.
      *
      * @return self A field map containing the given fields, or the cached empty singleton.
+     *
+     * @pure
      */
     public static function from(array $fields): self
     {
@@ -110,6 +114,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * This implements the {@see DefaultInterface} contract.
      *
      * @return static The empty field map singleton.
+     *
+     * @pure
      */
     public static function default(): static
     {
@@ -128,6 +134,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * @param string $name The field name to look up (e.g., "Content-Type"). Matched case-insensitively.
      *
      * @return null|string The first field value, or null if no field with the given name exists.
+     *
+     * @psalm-mutation-free
      */
     public function get(string $name): null|string
     {
@@ -152,6 +160,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * @param string $name The field name to look up (e.g., "Set-Cookie"). Matched case-insensitively.
      *
      * @return list<string> All values for the field, in insertion order. Empty if the field does not exist.
+     *
+     * @psalm-mutation-free
      */
     public function getAll(string $name): array
     {
@@ -177,6 +187,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * @param string $name The field name to check (e.g., "Content-Type"). Matched case-insensitively.
      *
      * @return bool True if at least one field with the given name exists, false otherwise.
+     *
+     * @psalm-mutation-free
      */
     public function has(string $name): bool
     {
@@ -200,6 +212,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * @param string $value The field value to set.
      *
      * @return self A new field map with the specified field set.
+     *
+     * @psalm-mutation-free
      */
     public function with(string $name, string $value): self
     {
@@ -247,6 +261,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * @param string $value The field value to append.
      *
      * @return self A new field map with the additional entry appended.
+     *
+     * @psalm-mutation-free
      */
     public function withAdded(string $name, string $value): self
     {
@@ -275,6 +291,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * @param non-empty-string $name The field name to remove (e.g., "Authorization"). Matched case-insensitively per RFC 9110 Section 5.1.
      *
      * @return self A new field map with all matching entries removed.
+     *
+     * @psalm-mutation-free
      */
     public function without(string $name): self
     {
@@ -307,6 +325,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * interoperability with other HTTP message abstractions.
      *
      * @return list<list{non-empty-string, string}> All field entries in insertion order.
+     *
+     * @psalm-mutation-free
      */
     public function toArray(): array
     {
@@ -321,6 +341,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * Set-Cookie entries and one Content-Type entry has a count of 3.
      *
      * @return int<0, max> The total number of field entries.
+     *
+     * @psalm-mutation-free
      */
     public function count(): int
     {
@@ -334,6 +356,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * to checking whether {@see count()} returns zero but is more expressive.
      *
      * @return bool True if the field map contains no entries, false otherwise.
+     *
+     * @psalm-mutation-free
      */
     public function isEmpty(): bool
     {
@@ -349,6 +373,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * serialization and for fields whose ordering carries semantic meaning.
      *
      * @return Traversable<int<0, max>, list{non-empty-string, string}> Field entries in insertion order.
+     *
+     * @psalm-mutation-free
      */
     public function getIterator(): Traversable
     {
@@ -362,6 +388,8 @@ final class FieldMap implements Countable, IteratorAggregate, DefaultInterface
      * enabling O(1) lookup by name while preserving insertion order.
      *
      * @return array<string, list<int<0, max>>>
+     *
+     * @psalm-mutation-free
      */
     private function buildIndex(): array
     {

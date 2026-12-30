@@ -19,6 +19,9 @@ use function min;
  */
 final readonly class CachedResponse
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private Response $response,
         private Timestamp $storedAt,
@@ -48,6 +51,9 @@ final readonly class CachedResponse
         );
     }
 
+    /**
+     * @pure
+     */
     private static function copyRecord(Record\RecordInterface $record, Duration $duration): Record\RecordInterface
     {
         return match (true) {

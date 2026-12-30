@@ -29,6 +29,8 @@ final readonly class Decryptor implements DecryptorInterface
      * @param string $privateKey The recipient's private key in PEM format, corresponding to the
      *                           certificate used during encryption.
      * @param null|string $passphrase Passphrase to decrypt the private key, or null if unencrypted.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private string $privateKey,

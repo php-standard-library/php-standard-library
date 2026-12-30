@@ -31,6 +31,8 @@ interface QueueInterface extends Countable, DefaultInterface
      * or returns null if this queue is empty.
      *
      * @return null|T
+     *
+     * @psalm-mutation-free
      */
     public function peek(): mixed;
 
@@ -55,6 +57,8 @@ interface QueueInterface extends Countable, DefaultInterface
      * Count the nodes in the queue.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function count(): int;

@@ -30,6 +30,8 @@ final class BoundedSender implements SenderInterface
 
     /**
      * @param BoundedChannelState<T> $state
+     *
+     * @psalm-mutation-free
      */
     public function __construct(BoundedChannelState $state)
     {

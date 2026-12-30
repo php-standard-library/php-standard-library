@@ -13,6 +13,8 @@ interface CloseHandleInterface extends HandleInterface
 {
     /**
      * Check whether the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     public function isClosed(): bool;
 

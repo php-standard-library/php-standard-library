@@ -20,6 +20,8 @@ use function substr;
  * @internal
  *
  * @throws Network\Exception\RuntimeException If the address contains an invalid port.
+ *
+ * @pure
  */
 function parse_address(string $address): Network\Address
 {

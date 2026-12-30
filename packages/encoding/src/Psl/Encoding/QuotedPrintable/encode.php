@@ -16,6 +16,8 @@ use function str_replace;
  *
  * @link https://datatracker.ietf.org/doc/html/rfc2045#section-6.7
  *
+ * @pure
+ *
  * @api
  */
 function encode(string $data, int $maxLineLength = 76, string $lineEnding = "\r\n"): string

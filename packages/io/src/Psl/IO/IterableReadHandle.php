@@ -76,6 +76,8 @@ final class IterableReadHandle implements ReadHandleInterface, CloseHandleInterf
      * or still has remaining elements.
      *
      * @throws Exception\AlreadyClosedException If the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function reachedEndOfDataSource(): bool
@@ -145,6 +147,8 @@ final class IterableReadHandle implements ReadHandleInterface, CloseHandleInterf
 
     /**
      * Whether the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -227,6 +231,8 @@ final class IterableReadHandle implements ReadHandleInterface, CloseHandleInterf
 
     /**
      * @throws Exception\AlreadyClosedException If the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     private function assertHandleIsOpen(): void
     {

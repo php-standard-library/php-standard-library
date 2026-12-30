@@ -26,6 +26,8 @@ final class ProtocolException extends RuntimeException
      * @param string $message Human-readable description of the violation.
      * @param ErrorCode $errorCode The error code to report to the peer.
      * @param null|Throwable $previous Optional cause of this exception.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(
         string $message,
@@ -41,6 +43,8 @@ final class ProtocolException extends RuntimeException
      *
      * @param string $detail Description of the error condition.
      * @param null|Throwable $previous Optional cause of this exception.
+     *
+     * @pure
      */
     public static function forConnectionError(string $detail, null|Throwable $previous = null): self
     {
@@ -49,6 +53,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Reject a peer that causes too many stream resets (RFC 9113 §10.5).
+     *
+     * @pure
      */
     public static function forExcessiveResets(): self
     {
@@ -57,6 +63,8 @@ final class ProtocolException extends RuntimeException
 
     /**
      * Create a connection error when HPACK cannot decode a field block (RFC 9113 §4.3).
+     *
+     * @pure
      */
     public static function forCompressionError(Throwable $previous): self
     {
@@ -68,6 +76,8 @@ final class ProtocolException extends RuntimeException
      *
      * @param int $expected The expected payload size in bytes.
      * @param int $actual The actual payload size received.
+     *
+     * @pure
      */
     public static function forFrameSizeError(int $expected, int $actual): self
     {
@@ -82,6 +92,8 @@ final class ProtocolException extends RuntimeException
      *
      * @param int $streamId The invalid stream ID.
      * @param string $context Description of why the stream ID is invalid.
+     *
+     * @pure
      */
     public static function forInvalidStreamId(int $streamId, string $context): self
     {
@@ -93,6 +105,8 @@ final class ProtocolException extends RuntimeException
      *
      * @param string $setting The name of the setting.
      * @param int $value The out-of-range value received.
+     *
+     * @pure
      */
     public static function forSettingsValueOutOfRange(string $setting, int $value): self
     {
@@ -104,6 +118,8 @@ final class ProtocolException extends RuntimeException
      *
      * @param int $expectedStream The stream ID that was expecting a CONTINUATION frame.
      * @param int $receivedType The frame type that was received instead.
+     *
+     * @pure
      */
     public static function forHeaderBlockInterrupted(int $expectedStream, int $receivedType): self
     {

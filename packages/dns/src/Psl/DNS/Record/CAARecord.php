@@ -26,6 +26,8 @@ final class CAARecord implements RecordInterface
      * @param int $flags The CAA flags byte (bit 0 = issuer critical).
      * @param string $tag The property tag (e.g. "issue", "issuewild", "iodef").
      * @param string $value The property value (e.g. the CA's domain name).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

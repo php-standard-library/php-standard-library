@@ -16,6 +16,8 @@ use function strlen;
  * Per RFC 2047 §5, each encoded-word must contain whole characters, so the text is
  * split on character boundaries of the given charset, never inside a multi-byte character.
  *
+ * @pure
+ *
  * @internal
  */
 function encode_q_words(string $text, string $prefix, string $suffix, int $maxPayload, Encoding $charset): string

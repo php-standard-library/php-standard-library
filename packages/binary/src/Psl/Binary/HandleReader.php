@@ -19,6 +19,9 @@ final readonly class HandleReader implements ReaderInterface
 {
     use ReaderConvenienceMethodsTrait;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private IO\ReadHandleInterface $handle,
         private Endianness $endianness = Endianness::Big,

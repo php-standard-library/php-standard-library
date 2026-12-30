@@ -31,6 +31,8 @@ final class ClientConnection implements ClientConnectionInterface
      *
      * @param IO\ReadHandleInterface&IO\WriteHandleInterface $handle The underlying transport stream.
      * @param null|IO\Reader $reader Optional pre-existing reader for the handle (e.g. when upgrading from HTTP/1.1).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly IO\ReadHandleInterface&IO\WriteHandleInterface $handle,

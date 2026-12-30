@@ -161,6 +161,9 @@ final class ConnectedSocket implements Network\SocketInterface, IO\StreamHandleI
         return $this->read($maxBytes, true, $cancellation);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getLocalAddress(): Network\Address
     {
@@ -169,6 +172,8 @@ final class ConnectedSocket implements Network\SocketInterface, IO\StreamHandleI
 
     /**
      * Get the peer address this socket is connected to.
+     *
+     * @psalm-mutation-free
      */
     public function getPeerAddress(): Network\Address
     {
@@ -177,6 +182,8 @@ final class ConnectedSocket implements Network\SocketInterface, IO\StreamHandleI
 
     /**
      * @return resource|object|null
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed
@@ -191,6 +198,9 @@ final class ConnectedSocket implements Network\SocketInterface, IO\StreamHandleI
     }
 
     // @codeCoverageIgnoreStart
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function isClosed(): bool
     {
@@ -305,6 +315,8 @@ final class ConnectedSocket implements Network\SocketInterface, IO\StreamHandleI
      * @return resource
      *
      * @throws IO\Exception\AlreadyClosedException If the socket has already been closed.
+     *
+     * @psalm-mutation-free
      */
     private function getResource(): mixed
     {

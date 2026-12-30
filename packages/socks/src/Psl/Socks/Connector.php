@@ -28,6 +28,9 @@ use Psl\TCP;
  */
 final readonly class Connector implements TCP\ConnectorInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private TCP\ConnectorInterface $connector,
         private Configuration $configuration,

@@ -39,6 +39,8 @@ final readonly class Block
      * @param non-empty-string $cidr CIDR notation, e.g. "192.168.1.0/24" or "2001:db8::/32".
      *
      * @throws Exception\InvalidArgumentException If the CIDR notation is invalid.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(string $cidr)
     {
@@ -93,6 +95,8 @@ final readonly class Block
      * Check whether the given IP address falls within this CIDR block and has the same address family.
      *
      * @param non-empty-string|Address $ip IPv4 or IPv6 address to check.
+     *
+     * @psalm-mutation-free
      */
     public function contains(string|Address $ip): bool
     {

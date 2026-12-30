@@ -27,6 +27,8 @@ final readonly class TransportConfiguration implements DefaultInterface
      * @param bool $chunking Whether to use BDAT chunking (RFC 3030) when supported by the server.
      * @param int<1, max> $chunkSize The size in bytes of each BDAT chunk.
      * @param bool $allowPartialSuccess Whether to deliver to accepted recipients when some are rejected.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $host = 'localhost',
@@ -41,6 +43,9 @@ final readonly class TransportConfiguration implements DefaultInterface
         public TLS\ClientConfiguration $tlsClientConfiguration = new TLS\ClientConfiguration(),
     ) {}
 
+    /**
+     * @pure
+     */
     #[Override]
     public static function default(): static
     {
@@ -49,6 +54,8 @@ final readonly class TransportConfiguration implements DefaultInterface
 
     /**
      * @param non-empty-string $host
+     *
+     * @psalm-mutation-free
      */
     public function withHost(string $host): self
     {
@@ -68,6 +75,8 @@ final readonly class TransportConfiguration implements DefaultInterface
 
     /**
      * @param int<0, 65535>|null $port
+     *
+     * @psalm-mutation-free
      */
     public function withPort(null|int $port): self
     {
@@ -85,6 +94,9 @@ final readonly class TransportConfiguration implements DefaultInterface
         );
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function withSecurity(Security $security): self
     {
         return new self(
@@ -103,6 +115,8 @@ final readonly class TransportConfiguration implements DefaultInterface
 
     /**
      * @param non-empty-string $localHostname
+     *
+     * @psalm-mutation-free
      */
     public function withLocalHostname(string $localHostname): self
     {
@@ -120,6 +134,9 @@ final readonly class TransportConfiguration implements DefaultInterface
         );
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function withPipelining(bool $pipelining): self
     {
         return new self(
@@ -136,6 +153,9 @@ final readonly class TransportConfiguration implements DefaultInterface
         );
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function withChunking(bool $chunking): self
     {
         return new self(
@@ -154,6 +174,8 @@ final readonly class TransportConfiguration implements DefaultInterface
 
     /**
      * @param int<1, max> $chunkSize
+     *
+     * @psalm-mutation-free
      */
     public function withChunkSize(int $chunkSize): self
     {
@@ -171,6 +193,9 @@ final readonly class TransportConfiguration implements DefaultInterface
         );
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function withAllowPartialSuccess(bool $allowPartialSuccess): self
     {
         return new self(
@@ -187,6 +212,9 @@ final readonly class TransportConfiguration implements DefaultInterface
         );
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function withConnectConfiguration(TCP\ConnectConfiguration $connectConfiguration): self
     {
         return new self(
@@ -203,6 +231,9 @@ final readonly class TransportConfiguration implements DefaultInterface
         );
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function withTlsClientConfiguration(TLS\ClientConfiguration $tlsClientConfiguration): self
     {
         return new self(

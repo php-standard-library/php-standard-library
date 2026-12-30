@@ -19,6 +19,8 @@ final readonly class PriorityUpdateReceived implements EventInterface
     /**
      * @param int<1, max> $streamId The stream whose priority was updated.
      * @param string $fieldValue The Structured Fields serialized priority value (e.g. "u=0", "u=7, i").
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,

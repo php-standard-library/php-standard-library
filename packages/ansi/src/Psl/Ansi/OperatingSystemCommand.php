@@ -11,6 +11,9 @@ namespace Psl\Ansi;
  */
 final readonly class OperatingSystemCommand implements CommandInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         public OperatingSystemCommandKind $kind,
         public string $data,

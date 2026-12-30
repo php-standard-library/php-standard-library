@@ -154,6 +154,8 @@ final class MutableSet implements MutableSetInterface
      * Retrieve an external iterator.
      *
      * @return Iterator<T, T>
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getIterator(): Iterator

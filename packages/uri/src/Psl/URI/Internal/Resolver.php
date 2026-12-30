@@ -24,6 +24,8 @@ final class Resolver
      * Resolve a relative reference against a base URI per RFC 3986 Section 5.2.2.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-5.2.2
+     *
+     * @pure
      */
     public static function resolve(URI $base, URI $reference): URI
     {
@@ -62,6 +64,8 @@ final class Resolver
      * Merge a relative path with the base URI per RFC 3986 Section 5.2.3.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-5.2.3
+     *
+     * @pure
      */
     private static function merge(URI $base, string $relativePath): string
     {
@@ -83,6 +87,8 @@ final class Resolver
      * @param null|non-empty-string $scheme
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-5.3
+     *
+     * @pure
      */
     private static function buildURI(
         null|string $scheme,

@@ -27,6 +27,8 @@ final readonly class SendConfiguration
      * @param null|Priority $priority Message transfer priority (RFC 6710).
      * @param null|DeliverBy $deliverBy Delivery deadline (RFC 2852).
      * @param null|Duration|DateTimeInterface $futureRelease Deferred delivery: Duration for HOLDFOR, DateTimeInterface for HOLDUNTIL (RFC 4865).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public null|string $dsnReturn = null,
@@ -42,6 +44,8 @@ final readonly class SendConfiguration
      * Return a new instance with the given DSN RET parameter.
      *
      * @param null|string $dsnReturn 'FULL' or 'HDRS' (RFC 3461), or null to disable.
+     *
+     * @psalm-mutation-free
      */
     public function withDsnReturn(null|string $dsnReturn): self
     {
@@ -60,6 +64,8 @@ final readonly class SendConfiguration
      * Return a new instance with the given DSN ENVID parameter.
      *
      * @param null|string $dsnEnvelopeId The envelope identifier (RFC 3461), or null to disable.
+     *
+     * @psalm-mutation-free
      */
     public function withDsnEnvelopeId(null|string $dsnEnvelopeId): self
     {
@@ -78,6 +84,8 @@ final readonly class SendConfiguration
      * Return a new instance with the given DSN NOTIFY parameter.
      *
      * @param null|string $dsnNotify 'NEVER' or combo of 'SUCCESS','FAILURE','DELAY' (RFC 3461), or null to disable.
+     *
+     * @psalm-mutation-free
      */
     public function withDsnNotify(null|string $dsnNotify): self
     {
@@ -94,6 +102,8 @@ final readonly class SendConfiguration
 
     /**
      * Return a new instance with the given REQUIRETLS setting.
+     *
+     * @psalm-mutation-free
      */
     public function withRequireTls(bool $requireTls): self
     {
@@ -110,6 +120,8 @@ final readonly class SendConfiguration
 
     /**
      * Return a new instance with the given message transfer priority.
+     *
+     * @psalm-mutation-free
      */
     public function withPriority(null|Priority $priority): self
     {
@@ -126,6 +138,8 @@ final readonly class SendConfiguration
 
     /**
      * Return a new instance with the given delivery deadline.
+     *
+     * @psalm-mutation-free
      */
     public function withDeliverBy(null|DeliverBy $deliverBy): self
     {
@@ -144,6 +158,8 @@ final readonly class SendConfiguration
      * Return a new instance with the given deferred delivery setting.
      *
      * @param null|Duration|DateTimeInterface $futureRelease Duration for HOLDFOR, DateTimeInterface for HOLDUNTIL (RFC 4865), or null to disable.
+     *
+     * @psalm-mutation-free
      */
     public function withFutureRelease(null|Duration|DateTimeInterface $futureRelease): self
     {

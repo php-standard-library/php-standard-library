@@ -40,6 +40,8 @@ final readonly class CachedTrustChainResolver implements TrustChainResolverInter
     /**
      * @param TrustChainResolverInterface $inner The underlying resolver to cache results from.
      * @param StoreInterface $cache The cache store for persisting trust chain results.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private TrustChainResolverInterface $inner,
@@ -85,6 +87,8 @@ final readonly class CachedTrustChainResolver implements TrustChainResolverInter
      * Extract the minimum TTL from the validated DNSKEY records in the result.
      *
      * Returns null if the result contains no keys or if the minimum TTL is zero or negative.
+     *
+     * @pure
      */
     private static function extractKeysTtl(TrustChainResult $result): null|Duration
     {

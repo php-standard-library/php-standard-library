@@ -53,6 +53,8 @@ final class BDPEstimator
     /**
      * @param int $initialWindowSize Initial flow control window size (used as floor).
      * @param int $maxReceiveWindowSize Maximum allowed window size (cap).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly int $initialWindowSize,
@@ -73,6 +75,8 @@ final class BDPEstimator
      * flow-control stalls under concurrent load.
      *
      * @return int<0, max> The increment to send, or 0 if no bump is needed.
+     *
+     * @psalm-mutation-free
      */
     public function getInitialConnectionWindowIncrement(): int
     {

@@ -15,6 +15,8 @@ final class EncodingException extends RuntimeException
      * Private constructor; use named factory methods instead.
      *
      * @param string $message The exception message.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(string $message)
     {
@@ -28,6 +30,8 @@ final class EncodingException extends RuntimeException
      * @param int $max The maximum allowed table size.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forTableSizeExceeded(int $size, int $max): self
     {

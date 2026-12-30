@@ -21,6 +21,8 @@ use Psl\URI\Internal\Parser;
  *
  * @link https://datatracker.ietf.org/doc/html/rfc3986
  *
+ * @pure
+ *
  * @api
  */
 function parse(string $input): URI

@@ -40,6 +40,8 @@ final readonly class Envelope
      * @param non-empty-list<Mailbox> $recipients
      *
      * @throws Exception\InvalidArgumentException If recipients is empty.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(null|Mailbox $sender, array $recipients)
     {
@@ -61,6 +63,8 @@ final readonly class Envelope
      * (groups are flattened).
      *
      * @throws Exception\RuntimeException If no recipients can be derived.
+     *
+     * @pure
      */
     public static function fromMessage(MessageInterface $message): self
     {

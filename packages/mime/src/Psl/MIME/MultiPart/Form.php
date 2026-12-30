@@ -172,6 +172,8 @@ final class Form implements MultiPartInterface
     /**
      * Return a readable stream that serializes all form fields and file parts,
      * separated by the MIME boundary delimiter.
+     *
+     * @psalm-mutation-free
      */
     public function body(): IO\ReadHandleInterface
     {
@@ -184,6 +186,8 @@ final class Form implements MultiPartInterface
      * end the quoted string nor the header line.
      *
      * @link https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#multipart-form-data
+     *
+     * @pure
      */
     private static function escapeParameterValue(string $value): string
     {
@@ -196,6 +200,8 @@ final class Form implements MultiPartInterface
 
     /**
      * Return the "filename" parameter of the part's Content-Disposition, if it has a parseable one.
+     *
+     * @pure
      */
     private static function filename(PartInterface $part): null|string
     {

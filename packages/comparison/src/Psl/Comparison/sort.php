@@ -14,6 +14,8 @@ namespace Psl\Comparison;
  *
  * Vec\sort($list, Comparable\sort(...))
  *
+ * @pure
+ *
  * @api
  */
 function sort(mixed $a, mixed $b): int

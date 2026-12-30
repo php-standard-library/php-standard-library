@@ -20,6 +20,8 @@ use function strlen;
  *
  * @link https://datatracker.ietf.org/doc/html/rfc2047
  *
+ * @pure
+ *
  * @api
  */
 function encode(string $text, Encoding $charset = Encoding::Utf8): string

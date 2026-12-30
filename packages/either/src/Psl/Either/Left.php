@@ -120,6 +120,8 @@ final readonly class Left implements Either
 
     /**
      * @return TLeft
+     *
+     * @psalm-mutation-free
      */
     public function getLeftOrElse(Closure $closure): mixed
     {
@@ -292,6 +294,8 @@ final readonly class Left implements Either
      * @param Either<TLeft, mixed> $other
      *
      * @throws Exception\RightException
+     *
+     * @psalm-mutation-free
      */
     public function compare(mixed $other): Comparison\Order
     {
@@ -304,6 +308,8 @@ final readonly class Left implements Either
 
     /**
      * @param Either<TLeft, mixed> $other
+     *
+     * @psalm-mutation-free
      */
     public function equals(mixed $other): bool
     {

@@ -16,6 +16,9 @@ namespace Psl\H2\Exception;
  */
 final class FlowControlException extends RuntimeException
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(string $message)
     {
         parent::__construct($message);
@@ -30,6 +33,8 @@ final class FlowControlException extends RuntimeException
      * @param int $streamId The stream whose window is exhausted (0 for the connection window).
      * @param int $available The number of bytes remaining in the window.
      * @param int $requested The number of bytes the sender attempted to write.
+     *
+     * @pure
      */
     public static function forWindowExhausted(int $streamId, int $available, int $requested): self
     {
@@ -55,6 +60,8 @@ final class FlowControlException extends RuntimeException
      * @param int $streamId The affected stream (0 for the connection window).
      * @param int $currentSize The current window size in bytes.
      * @param int $increment The WINDOW_UPDATE increment that caused the overflow.
+     *
+     * @pure
      */
     public static function forWindowOverflow(int $streamId, int $currentSize, int $increment): self
     {
@@ -78,6 +85,8 @@ final class FlowControlException extends RuntimeException
      * initiating a new one.
      *
      * @param int $max The maximum number of concurrent streams allowed by the peer.
+     *
+     * @pure
      */
     public static function forMaxConcurrentStreamsExceeded(int $max): self
     {

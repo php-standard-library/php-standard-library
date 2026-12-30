@@ -16,6 +16,8 @@ final class ConnectionException extends RuntimeException
      * Create a connection exception when the HTTP/2 connection has
      * been closed (either gracefully via GOAWAY or due to a transport
      * error) and no further streams or frames can be sent or received.
+     *
+     * @pure
      */
     public static function forConnectionClosed(): self
     {

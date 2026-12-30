@@ -16,6 +16,8 @@ use function sodium_memzero;
  *
  * @throws Exception\DecryptionException If decryption fails.
  *
+ * @pure
+ *
  * @api
  */
 function open(

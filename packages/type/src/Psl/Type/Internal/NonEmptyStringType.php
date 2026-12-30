@@ -22,6 +22,8 @@ final readonly class NonEmptyStringType extends Type\Type
 {
     /**
      * @psalm-assert-if-true non-empty-string $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -61,6 +63,8 @@ final readonly class NonEmptyStringType extends Type\Type
      * @return non-empty-string
      *
      * @psalm-assert non-empty-string $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): string
@@ -72,6 +76,9 @@ final readonly class NonEmptyStringType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

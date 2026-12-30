@@ -39,6 +39,8 @@ final readonly class UDPResolver implements ResolverInterface
      * @param int<0, 65535> $port The nameserver port.
      * @param bool $dnssec Whether to set the DNSSEC OK (DO) flag in queries.
      * @param int $udpPayloadSize The maximum UDP payload size advertised via EDNS0.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private string $host,

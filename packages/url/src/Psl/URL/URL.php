@@ -30,6 +30,8 @@ final readonly class URL implements Stringable
      * @param string $path The path component, empty string or starts with '/'.
      * @param null|string $query The query component, or null if absent.
      * @param null|string $fragment The fragment component, or null if absent.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $scheme,
@@ -43,6 +45,8 @@ final readonly class URL implements Stringable
      * Convert this URL to a URI.
      *
      * @link https://www.rfc-editor.org/rfc/rfc3986#section-5.3 RFC 3986 Section 5.3 - Component Recomposition
+     *
+     * @psalm-mutation-free
      */
     public function toURI(): URI
     {
@@ -57,6 +61,8 @@ final readonly class URL implements Stringable
      * @link https://www.rfc-editor.org/rfc/rfc3986#section-5.3 RFC 3986 Section 5.3 - Component Recomposition
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -78,6 +84,8 @@ final readonly class URL implements Stringable
      * Return the string representation of this URL.
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

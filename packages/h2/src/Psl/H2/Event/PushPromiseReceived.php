@@ -32,6 +32,8 @@ final readonly class PushPromiseReceived implements EventInterface
      * @param int<1, max> $streamId The stream on which the PUSH_PROMISE was sent.
      * @param int<1, max> $promisedStreamId The stream identifier reserved for the pushed response.
      * @param list<Header> $headers The decoded request headers for the promised resource.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,

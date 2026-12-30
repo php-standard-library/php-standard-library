@@ -17,6 +17,8 @@ use Generator;
  *
  * @return Iterator<Tk, Tv>
  *
+ * @pure
+ *
  * @api
  */
 function rewindable(Generator $generator): Iterator

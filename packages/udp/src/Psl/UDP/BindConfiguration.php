@@ -18,6 +18,8 @@ final readonly class BindConfiguration implements DefaultInterface
      * @param bool $reuseAddress Allow reuse of local addresses.
      * @param bool $reusePort Allow multiple sockets to bind to the same port.
      * @param bool $broadcast Enable sending broadcast datagrams.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public bool $reuseAddress = false,
@@ -25,6 +27,9 @@ final readonly class BindConfiguration implements DefaultInterface
         public bool $broadcast = false,
     ) {}
 
+    /**
+     * @pure
+     */
     #[Override]
     public static function default(): static
     {

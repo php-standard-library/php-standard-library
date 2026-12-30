@@ -20,6 +20,8 @@ final readonly class AltSvcReceived implements EventInterface
      * @param int<0, max> $streamId The stream this applies to (0 for explicit origin).
      * @param string $origin The origin this alternative service applies to (non-empty when streamId is 0).
      * @param string $fieldValue The Alt-Svc field value (e.g. 'h3=":443"; ma=2592000').
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,

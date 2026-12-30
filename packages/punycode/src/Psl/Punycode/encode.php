@@ -13,6 +13,8 @@ use Psl\Punycode\Internal\Codec;
  *
  * @throws Exception\EncodingException If encoding overflows or the input is invalid.
  *
+ * @pure
+ *
  * @api
  */
 function encode(string $input): string

@@ -11,6 +11,9 @@ use function sprintf;
  */
 final class NotWritableException extends InvalidArgumentException
 {
+    /**
+     * @pure
+     */
     public static function for(string $file): NotWritableException
     {
         return new self(sprintf('File "%s" is not writable.', $file));

@@ -182,6 +182,8 @@ final class MutableMap implements MutableMapInterface
      * Retrieve an external iterator.
      *
      * @return Iterator<Tk, Tv>
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getIterator(): Iterator

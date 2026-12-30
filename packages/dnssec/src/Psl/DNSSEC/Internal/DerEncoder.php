@@ -33,6 +33,8 @@ final class DerEncoder
      * - Remaining bytes: modulus
      *
      * @throws SignatureFailedException If the key is too short, or its exponent or modulus is empty.
+     *
+     * @pure
      */
     public static function rsaPublicKeyToPem(string $rawKey): string
     {
@@ -87,6 +89,8 @@ final class DerEncoder
      *
      * The raw key is the 57-byte public key. We wrap it in SubjectPublicKeyInfo
      * with the Ed448 OID (1.3.101.113).
+     *
+     * @pure
      */
     public static function ed448PublicKeyToPem(string $rawKey): string
     {
@@ -111,6 +115,8 @@ final class DerEncoder
      * @param int $coordinateSize The size of each coordinate in bytes (32 for P-256, 48 for P-384).
      *
      * @throws SignatureFailedException If the coordinate size is unsupported.
+     *
+     * @pure
      */
     public static function ecPublicKeyToPem(string $rawKey, int $coordinateSize): string
     {
@@ -142,6 +148,8 @@ final class DerEncoder
      * @param non-negative-int $coordinateSize The size of each coordinate in bytes (32 for P-256, 48 for P-384).
      *
      * @throws SignatureFailedException If the signature is too short.
+     *
+     * @pure
      */
     public static function ecdsaSignatureToDer(string $rawSig, int $coordinateSize): string
     {
@@ -158,6 +166,8 @@ final class DerEncoder
     /**
      * Encode an integer in DER format, adding a leading zero byte if the
      * high bit is set to ensure the integer is treated as positive.
+     *
+     * @pure
      */
     private static function derInteger(string $bytes): string
     {
@@ -180,6 +190,8 @@ final class DerEncoder
 
     /**
      * Wrap content in a DER SEQUENCE.
+     *
+     * @pure
      */
     private static function derSequence(string $content): string
     {
@@ -188,6 +200,8 @@ final class DerEncoder
 
     /**
      * Encode a DER tag with length.
+     *
+     * @pure
      */
     private static function derTag(int $tag, string $content): string
     {
@@ -206,6 +220,8 @@ final class DerEncoder
 
     /**
      * Wrap DER-encoded SubjectPublicKeyInfo in PEM format.
+     *
+     * @pure
      */
     private static function pemWrap(string $der): string
     {

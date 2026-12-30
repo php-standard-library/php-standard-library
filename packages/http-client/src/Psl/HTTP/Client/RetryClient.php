@@ -102,6 +102,8 @@ final readonly class RetryClient implements ClientInterface
      * @param int<1, 10> $maxAttempts Maximum total number of attempts, including the initial request. Defaults to 3 (1 initial + 2 retries).
      * @param null|Duration $backoff Base delay before the first retry. Subsequent retries multiply this by the backoff multiplier. Defaults to 100ms when {@see null}.
      * @param int<1, max> $backoffMultiplier Exponential multiplier applied to the backoff duration after each failed attempt. Defaults to 2 (doubling).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private ClientInterface $inner,
@@ -198,6 +200,8 @@ final readonly class RetryClient implements ClientInterface
      * saturates at `PHP_INT_MAX` milliseconds.
      *
      * @return int<0, max>
+     *
+     * @pure
      */
     private static function saturatingMilliseconds(float $milliseconds): int
     {

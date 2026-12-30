@@ -31,6 +31,8 @@ final readonly class ResourceType extends Type\Type
      * @throws CoercionException
      *
      * @return resource
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function coerce(mixed $value): mixed
@@ -55,6 +57,8 @@ final readonly class ResourceType extends Type\Type
      * @return resource
      *
      * @psalm-assert resource $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): mixed
@@ -73,6 +77,9 @@ final readonly class ResourceType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

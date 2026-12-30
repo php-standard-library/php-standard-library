@@ -29,6 +29,8 @@ final class DNSKEYRecord implements RecordInterface
      * @param int       $protocol  The protocol field (must be 3 for DNSSEC).
      * @param Algorithm $algorithm The algorithm for this key.
      * @param string    $publicKey The raw binary public key data.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

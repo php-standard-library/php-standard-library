@@ -11,6 +11,8 @@ namespace Psl\Internal;
  *
  * @return array<non-empty-string, non-empty-string>
  *
+ * @pure
+ *
  * @mago-expect lint:no-literal-password - Not really a password.
  */
 function package_namespace_map(): array

@@ -37,6 +37,8 @@ final readonly class DictType extends Type\Type
 
     /**
      * @psalm-assert-if-true array<Tk, Tv> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -147,6 +149,9 @@ final readonly class DictType extends Type\Type
         return $result;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

@@ -113,6 +113,8 @@ final class WaitGroup
      * Get the current counter value.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function getCount(): int
     {

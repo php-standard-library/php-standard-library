@@ -29,6 +29,8 @@ final readonly class NullableType extends Type\Type
 
     /**
      * @psalm-assert-if-true T|null $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -68,6 +70,9 @@ final readonly class NullableType extends Type\Type
         return $this->inner->assert($value);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

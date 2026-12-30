@@ -31,6 +31,8 @@ final readonly class Encryptor implements EncryptorInterface
      *                                            Each certificate's public key will be used to wrap the
      *                                            content encryption key.
      * @param CipherAlgorithm $cipher The symmetric cipher algorithm used to encrypt the content.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private array $recipientCertificates,

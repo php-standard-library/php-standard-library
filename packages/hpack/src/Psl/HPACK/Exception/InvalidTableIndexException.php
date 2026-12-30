@@ -15,6 +15,8 @@ final class InvalidTableIndexException extends InvalidArgumentException
      * Private constructor; use named factory methods instead.
      *
      * @param string $message The exception message.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(string $message)
     {
@@ -25,6 +27,8 @@ final class InvalidTableIndexException extends InvalidArgumentException
      * Create an exception for a zero table index, which is not valid in HPACK.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forZeroIndex(): self
     {
@@ -38,6 +42,8 @@ final class InvalidTableIndexException extends InvalidArgumentException
      * @param int $maxIndex The maximum valid index.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forOutOfRange(int $index, int $maxIndex): self
     {

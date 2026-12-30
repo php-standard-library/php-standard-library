@@ -53,6 +53,8 @@ final class BoundedChannelState implements ChannelInterface
 
     /**
      * @param positive-int $capacity
+     *
+     * @psalm-mutation-free
      */
     public function __construct(int $capacity)
     {
@@ -277,6 +279,8 @@ final class BoundedChannelState implements ChannelInterface
      * @param list<Waiter> $waiters
      *
      * @return list<Waiter>
+     *
+     * @pure
      */
     private static function insertInLine(array $waiters, Waiter $waiter): array
     {

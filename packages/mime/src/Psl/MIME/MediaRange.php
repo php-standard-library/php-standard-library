@@ -69,6 +69,8 @@ final readonly class MediaRange implements Stringable
      * @param float $weight Quality value between 0.0 (not acceptable) and 1.0 (most preferred).
      *
      * @throws Exception\InvalidMediaTypeComponentException If the type, subtype, or weight is invalid.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(string $type, string $subtype, null|Parameters $parameters = null, float $weight = 1.0)
     {
@@ -111,6 +113,8 @@ final readonly class MediaRange implements Stringable
      *
      * @throws Exception\ParsingException If the input is malformed.
      * @throws Exception\InvalidMediaTypeComponentException If the type or subtype is invalid.
+     *
+     * @pure
      */
     public static function parse(string $input): self
     {
@@ -147,6 +151,8 @@ final readonly class MediaRange implements Stringable
      * @param float $weight Quality value between 0.0 and 1.0 inclusive.
      *
      * @throws Exception\InvalidMediaTypeComponentException If the weight is out of range.
+     *
+     * @pure
      */
     public static function fromMediaType(MediaType $mediaType, float $weight = 1.0): self
     {
@@ -157,6 +163,8 @@ final readonly class MediaRange implements Stringable
      * Check whether this range matches the given media type.
      *
      * Parameters are ignored during matching.
+     *
+     * @psalm-mutation-free
      */
     public function matches(MediaType $mediaType): bool
     {
@@ -181,6 +189,8 @@ final readonly class MediaRange implements Stringable
      * Higher = more specific: exact (3), type/* (2), *\/* (1).
      *
      * @return int<1, 3>
+     *
+     * @psalm-mutation-free
      */
     public function specificity(): int
     {
@@ -199,6 +209,8 @@ final readonly class MediaRange implements Stringable
      * Get the essence (type/subtype without parameters).
      *
      * @return non-empty-lowercase-string
+     *
+     * @psalm-mutation-free
      */
     public function essence(): string
     {
@@ -212,6 +224,8 @@ final readonly class MediaRange implements Stringable
      * The `q` parameter is appended only when the weight is not 1.0.
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -230,6 +244,8 @@ final readonly class MediaRange implements Stringable
      * @see self::toString()
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {
@@ -240,6 +256,8 @@ final readonly class MediaRange implements Stringable
      * @param Closure(): never $throw
      *
      * @psalm-assert =non-empty-lowercase-string $component
+     *
+     * @pure
      */
     private static function validateComponent(string $component, Closure $throw): void
     {
@@ -263,6 +281,8 @@ final readonly class MediaRange implements Stringable
 
     /**
      * Check whether a string is a valid quality weight value between 0.0 and 1.0.
+     *
+     * @pure
      */
     private static function isValidWeight(string $value): bool
     {
@@ -279,6 +299,8 @@ final readonly class MediaRange implements Stringable
      * Format a quality weight as a decimal string with up to 3 significant digits.
      *
      * Trailing zeros and a trailing decimal point are stripped (e.g. 0.500 becomes "0.5").
+     *
+     * @pure
      */
     private static function formatWeight(float $weight): string
     {

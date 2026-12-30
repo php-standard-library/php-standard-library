@@ -16,6 +16,8 @@ use Psl\URI\URI;
  *
  * @throws \Psl\Punycode\Exception\EncodingException If Punycode decoding fails for an internationalized host.
  *
+ * @pure
+ *
  * @api
  */
 function from_uri(URI $uri): IRI

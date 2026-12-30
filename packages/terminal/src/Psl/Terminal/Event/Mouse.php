@@ -13,6 +13,9 @@ namespace Psl\Terminal\Event;
  */
 final readonly class Mouse
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         public MouseKind $kind,
         public int $column,

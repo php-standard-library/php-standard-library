@@ -32,6 +32,8 @@ use function in_array;
  * @throws ProtocolException If HTTP/3 is requested (not yet supported), the
  *     requested version is not in the configuration, or no versions are configured.
  *
+ * @pure
+ *
  * @internal
  */
 function resolve_protocol_versions(Request $request, ClientConfiguration $configuration): array

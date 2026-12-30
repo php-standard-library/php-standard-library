@@ -25,6 +25,9 @@ use const SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_MESSAGE;
  */
 final readonly class StreamEncryptor implements StreamEncryptorInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         #[SensitiveParameter]
         private Key $key,

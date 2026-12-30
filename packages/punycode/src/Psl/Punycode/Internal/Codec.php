@@ -53,6 +53,8 @@ final class Codec
      * @link https://datatracker.ietf.org/doc/html/rfc3492#section-6.3
      *
      * @throws EncodingException If encoding overflows or the input is invalid.
+     *
+     * @pure
      */
     public static function encode(string $input): string
     {
@@ -128,6 +130,8 @@ final class Codec
      * @link https://datatracker.ietf.org/doc/html/rfc3492#section-6.2
      *
      * @throws EncodingException If the input is malformed or decoding overflows.
+     *
+     * @pure
      */
     public static function decode(string $input): string
     {
@@ -199,6 +203,8 @@ final class Codec
      * Bias adaptation function per RFC 3492 Section 6.1.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3492#section-6.1
+     *
+     * @pure
      */
     private static function adapt(int $delta, int $numpoints, bool $firstTime): int
     {
@@ -216,6 +222,8 @@ final class Codec
 
     /**
      * @link https://datatracker.ietf.org/doc/html/rfc3492#section-6.1
+     *
+     * @pure
      */
     private static function threshold(int $k, int $bias): int
     {
@@ -232,6 +240,8 @@ final class Codec
 
     /**
      * @link https://datatracker.ietf.org/doc/html/rfc3492#section-5
+     *
+     * @pure
      */
     private static function digitToChar(int $digit): string
     {
@@ -244,6 +254,8 @@ final class Codec
 
     /**
      * @link https://datatracker.ietf.org/doc/html/rfc3492#section-5
+     *
+     * @pure
      */
     private static function charToDigit(string $char): null|int
     {
@@ -265,6 +277,8 @@ final class Codec
 
     /**
      * @return list<int>
+     *
+     * @pure
      */
     private static function toCodePoints(string $input): array
     {
@@ -280,6 +294,8 @@ final class Codec
 
     /**
      * @param list<int> $codePoints
+     *
+     * @pure
      */
     private static function fromCodePoints(array $codePoints): string
     {

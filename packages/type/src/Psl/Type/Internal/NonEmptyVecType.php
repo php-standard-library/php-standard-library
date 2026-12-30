@@ -37,6 +37,8 @@ final readonly class NonEmptyVecType extends Type\Type
 
     /**
      * @psalm-assert-if-true non-empty-list<Tv> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -162,6 +164,9 @@ final readonly class NonEmptyVecType extends Type\Type
         return $result;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

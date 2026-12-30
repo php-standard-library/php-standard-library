@@ -17,6 +17,8 @@ final class Lock
     /**
      * @param (Closure(): void) $releaseCallback
      *
+     * @psalm-mutation-free
+     *
      * @internal use {@see HandleInterface::lock()} to create a lock.
      */
     public function __construct(

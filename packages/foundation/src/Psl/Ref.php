@@ -26,6 +26,8 @@ final class Ref
 
     /**
      * @param T $value
+     *
+     * @psalm-mutation-free
      */
     public function __construct(mixed $value)
     {

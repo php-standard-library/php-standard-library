@@ -24,6 +24,8 @@ final readonly class RacingResolver implements ResolverInterface
 
     /**
      * @param non-empty-list<ResolverInterface> $resolvers Resolvers to race concurrently.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private array $resolvers,

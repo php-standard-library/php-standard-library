@@ -31,6 +31,8 @@ final class DERDecoder
      * @return array{int, string, string} [tag, content, remainder]
      *
      * @throws CMSException If the data is truncated or uses an unsupported length encoding.
+     *
+     * @pure
      */
     public static function parse(string $data): array
     {
@@ -94,6 +96,8 @@ final class DERDecoder
      * @return list<array{int, string}> List of [tag, content] pairs.
      *
      * @throws CMSException If any element is malformed.
+     *
+     * @pure
      */
     public static function parseAll(string $data): array
     {
@@ -112,6 +116,8 @@ final class DERDecoder
      * Convenience method for structures where a SEQUENCE is expected at the top level.
      *
      * @throws CMSException If the outermost tag is not 0x30 (SEQUENCE).
+     *
+     * @pure
      */
     public static function parseSequence(string $data): string
     {

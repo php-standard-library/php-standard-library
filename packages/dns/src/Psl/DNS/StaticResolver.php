@@ -32,6 +32,8 @@ final readonly class StaticResolver implements ResolverInterface
     /**
      * @param array<string, array<int, list<RecordInterface>>> $records
      *  Map of domain name -> record kind value -> record list.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(array $records)
     {
@@ -45,6 +47,8 @@ final readonly class StaticResolver implements ResolverInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function query(
         string $name,

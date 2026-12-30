@@ -49,6 +49,8 @@ enum TransferEncoding: string
      * - If all bytes are 7-bit ASCII with no long lines: 7bit
      * - If mostly printable with some high bytes: quoted-printable
      * - Otherwise: base64
+     *
+     * @pure
      */
     public static function detect(string $content): self
     {

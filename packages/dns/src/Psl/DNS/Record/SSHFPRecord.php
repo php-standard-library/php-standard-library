@@ -28,6 +28,8 @@ final class SSHFPRecord implements RecordInterface
      * @param Algorithm       $algorithm       The public key algorithm.
      * @param FingerprintType $fingerprintType The fingerprint hash type.
      * @param string          $fingerprint     The hex-encoded fingerprint of the host key.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

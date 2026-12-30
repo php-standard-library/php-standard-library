@@ -34,6 +34,9 @@ use function strtolower;
  */
 final readonly class Connector implements DefaultInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private ClientConfiguration $clientConfiguration = new ClientConfiguration(),
     ) {}
@@ -107,6 +110,8 @@ final readonly class Connector implements DefaultInterface
      * Pins are hexadecimal; letter case and `:` separators are ignored.
      *
      * @param list<non-empty-string> $pins
+     *
+     * @pure
      */
     private static function matchesFingerprint(null|PeerCertificate $peerCertificate, array $pins): bool
     {

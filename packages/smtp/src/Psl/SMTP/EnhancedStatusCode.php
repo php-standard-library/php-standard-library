@@ -23,6 +23,8 @@ final readonly class EnhancedStatusCode implements Stringable
      * @param int<0, 999> $class
      * @param int<0, 999> $subject
      * @param int<0, 999> $detail
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $class,
@@ -32,6 +34,8 @@ final readonly class EnhancedStatusCode implements Stringable
 
     /**
      * 2.XXX.XXX: Report of a positive delivery action.
+     *
+     * @psalm-mutation-free
      */
     public function isSuccess(): bool
     {
@@ -41,6 +45,8 @@ final readonly class EnhancedStatusCode implements Stringable
     /**
      * 4.XXX.XXX: Message as sent is valid, but persistence of some temporary
      * conditions has caused abandonment or delay.
+     *
+     * @psalm-mutation-free
      */
     public function isPersistentTransientFailure(): bool
     {
@@ -49,17 +55,25 @@ final readonly class EnhancedStatusCode implements Stringable
 
     /**
      * 5.XXX.XXX: Not likely to be resolved by resending the message in current form.
+     *
+     * @psalm-mutation-free
      */
     public function isPermanentFailure(): bool
     {
         return $this->class === 5;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function toString(): string
     {
         return $this->class . '.' . $this->subject . '.' . $this->detail;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __toString(): string
     {
         return $this->toString();

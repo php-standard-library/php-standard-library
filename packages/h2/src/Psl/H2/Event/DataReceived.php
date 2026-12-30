@@ -24,6 +24,8 @@ final readonly class DataReceived implements EventInterface
      * @param int<1, max> $streamId The stream this data belongs to.
      * @param string $data The application data payload (may be empty for END_STREAM-only frames).
      * @param bool $endStream Whether the END_STREAM flag was set, indicating the peer has finished sending.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,

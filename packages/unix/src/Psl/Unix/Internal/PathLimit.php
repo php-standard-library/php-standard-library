@@ -43,6 +43,8 @@ final class PathLimit
      * @param non-empty-string $path
      *
      * @return null|positive-int
+     *
+     * @pure
      */
     public static function maximumLength(string $path): null|int
     {
@@ -62,6 +64,8 @@ final class PathLimit
      * abstract namespace, and throw a `ValueError` for a longer one (ext/sockets/sockets.c).
      *
      * @return null|positive-int
+     *
+     * @pure
      */
     public static function maximumSocketsLength(): null|int
     {
@@ -74,6 +78,8 @@ final class PathLimit
      * The size of `sun_path` on this system, or null if PSL does not know it.
      *
      * @return null|self::LINUX_SUN_PATH_SIZE|self::BSD_SUN_PATH_SIZE
+     *
+     * @pure
      */
     private static function size(): null|int
     {

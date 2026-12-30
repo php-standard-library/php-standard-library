@@ -61,6 +61,8 @@ final class ChunkedBodyHandle implements IO\ReadHandleInterface
      * @param IO\Reader $reader Buffered reader wrapping the connection stream.
      * @param Async\Deferred<FieldMap> $trailers Resolved with parsed trailing headers when the body is fully consumed.
      * @param positive-int $maxHeaderSize Maximum chunk size line and total trailer bytes.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly IO\Reader $reader,
@@ -110,6 +112,8 @@ final class ChunkedBodyHandle implements IO\ReadHandleInterface
      * Whether all chunked data has been decoded and consumed.
      *
      * @return bool True after the final zero-length chunk has been processed and all buffered data returned.
+     *
+     * @psalm-mutation-free
      */
     public function reachedEndOfDataSource(): bool
     {

@@ -21,6 +21,8 @@ final class DNSName
 {
     /**
      * Case-insensitive DNS name comparison.
+     *
+     * @pure
      */
     public static function caselessEquals(string $a, string $b): bool
     {
@@ -31,6 +33,8 @@ final class DNSName
      * Canonical DNS name ordering per RFC 4034 Section 6.1.
      *
      * Names are compared label-by-label from the rightmost label.
+     *
+     * @pure
      */
     public static function canonicalOrder(string $a, string $b): int
     {
@@ -58,6 +62,8 @@ final class DNSName
      * Get all ancestor names from most specific to root.
      *
      * @return list<string>
+     *
+     * @pure
      */
     public static function getAncestors(string $name): array
     {
@@ -84,6 +90,8 @@ final class DNSName
 
     /**
      * Get the parent name of a domain.
+     *
+     * @pure
      */
     public static function getParentName(string $name): string
     {

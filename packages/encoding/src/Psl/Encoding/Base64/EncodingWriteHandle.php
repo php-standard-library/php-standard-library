@@ -29,6 +29,9 @@ final class EncodingWriteHandle implements IO\WriteHandleInterface
 
     private readonly PendingOutput $output;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         IO\WriteHandleInterface $handle,
         Variant $variant = Variant::Standard,

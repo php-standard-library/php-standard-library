@@ -49,6 +49,8 @@ final class NSECProofValidator
      * @throws InvalidProofException If the NSEC proof is invalid.
      * @throws InvalidProofException If the NSEC3 proof is invalid.
      * @throws InvalidProofException If the NSEC3 parameters are invalid.
+     *
+     * @pure
      */
     public static function validateNxdomain(string $queryName, array $authorityRecords): void
     {
@@ -80,6 +82,8 @@ final class NSECProofValidator
      * @throws InvalidProofException If the NSEC proof is invalid.
      * @throws InvalidProofException If the NSEC3 proof is invalid.
      * @throws InvalidProofException If the NSEC3 parameters are invalid.
+     *
+     * @pure
      */
     public static function validateNodata(string $queryName, RecordType $queryKind, array $authorityRecords): void
     {
@@ -109,6 +113,8 @@ final class NSECProofValidator
      *
      * @throws InvalidProofException If the next closer name is not covered.
      * @throws InvalidArgumentException If the name cannot be encoded.
+     *
+     * @pure
      */
     public static function validateWildcard(string $queryName, int $labels, array $authorityRecords, string $zone): bool
     {
@@ -168,6 +174,8 @@ final class NSECProofValidator
      * @param list<NSECRecord> $nsecRecords
      *
      * @throws InvalidProofException If the NSEC proof is invalid.
+     *
+     * @pure
      */
     private static function validateNsecNxdomain(string $queryName, array $nsecRecords): void
     {
@@ -209,6 +217,8 @@ final class NSECProofValidator
      * @param list<NSECRecord> $nsecRecords
      *
      * @throws InvalidProofException If the NSEC proof is invalid.
+     *
+     * @pure
      */
     private static function validateNsecNodata(string $queryName, RecordType $queryKind, array $nsecRecords): void
     {
@@ -231,6 +241,8 @@ final class NSECProofValidator
 
     /**
      * Check if an NSEC record covers a name in canonical order.
+     *
+     * @pure
      */
     private static function nsecCoversName(NSECRecord $nsec, string $name): bool
     {
@@ -251,6 +263,8 @@ final class NSECProofValidator
      * Find the closest encloser from NSEC owner/next names.
      *
      * @param list<NSECRecord> $nsecRecords
+     *
+     * @pure
      */
     private static function findNsecClosestEncloser(string $queryName, array $nsecRecords): string
     {
@@ -294,6 +308,8 @@ final class NSECProofValidator
      * @throws InvalidProofException If the NSEC proof is invalid.
      * @throws InvalidProofException If the NSEC3 proof is invalid.
      * @throws InvalidProofException If the NSEC3 parameters are invalid.
+     *
+     * @pure
      */
     public static function validateDsNonExistence(string $queryName, array $authorityRecords): bool
     {
@@ -343,6 +359,8 @@ final class NSECProofValidator
      * @param list<RecordInterface> $records
      *
      * @return list<NSECRecord>
+     *
+     * @pure
      */
     private static function filterNsec(array $records): array
     {
@@ -362,6 +380,8 @@ final class NSECProofValidator
      * @param list<RecordInterface> $records
      *
      * @return list<NSEC3Record>
+     *
+     * @pure
      */
     private static function filterNsec3(array $records): array
     {

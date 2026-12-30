@@ -18,6 +18,8 @@ abstract readonly class Type implements TypeInterface
 {
     /**
      * @psalm-assert-if-true T $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -31,6 +33,9 @@ abstract readonly class Type implements TypeInterface
         }
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function isOptional(): bool
     {

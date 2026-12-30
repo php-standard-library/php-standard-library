@@ -16,6 +16,8 @@ final readonly class Key
 {
     /**
      * @throws Exception\InvalidArgumentException If the key is not {@see AES_128_KEY_BYTES} or {@see AES_256_KEY_BYTES} bytes.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         #[SensitiveParameter]

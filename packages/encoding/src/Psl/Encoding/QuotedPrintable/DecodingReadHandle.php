@@ -30,12 +30,18 @@ final class DecodingReadHandle implements IO\BufferedReadHandleInterface
     private bool $eof = false;
     private readonly Internal\StreamDecoder $decoder;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly IO\ReadHandleInterface $handle,
     ) {
         $this->decoder = new Internal\StreamDecoder();
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function reachedEndOfDataSource(): bool
     {
         return $this->eof && $this->buffer === '';

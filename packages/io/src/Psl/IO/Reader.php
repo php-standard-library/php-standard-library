@@ -26,6 +26,9 @@ final class Reader implements BufferedReadHandleInterface
     private bool $eof = false;
     private string $buffer = '';
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(ReadHandleInterface $handle)
     {
         $this->handle = $handle;
@@ -343,6 +346,9 @@ final class Reader implements BufferedReadHandleInterface
         return substr($buffer, 0, $maxBytes);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function getHandle(): ReadHandleInterface
     {
         return $this->handle;

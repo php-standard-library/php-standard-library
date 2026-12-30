@@ -15,6 +15,9 @@ namespace Psl\Terminal\Event;
  */
 final readonly class Focus
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         public bool $focused,
     ) {}

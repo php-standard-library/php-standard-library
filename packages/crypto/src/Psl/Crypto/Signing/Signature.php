@@ -20,6 +20,8 @@ final readonly class Signature
      * @param non-empty-string $bytes
      *
      * @throws Exception\InvalidArgumentException If the signature is not exactly {@see SIGNATURE_BYTES} bytes.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         #[SensitiveParameter]

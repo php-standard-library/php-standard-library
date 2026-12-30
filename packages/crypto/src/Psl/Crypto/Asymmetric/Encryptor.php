@@ -18,6 +18,9 @@ use function sodium_memzero;
  */
 final readonly class Encryptor implements Crypto\EncryptorInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         #[SensitiveParameter]
         private SecretKey $secretKey,
@@ -35,6 +38,8 @@ final readonly class Encryptor implements Crypto\EncryptorInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function open(#[SensitiveParameter] string $ciphertext): string
     {

@@ -28,6 +28,9 @@ final class StreamDecoder
 {
     private string $remainder = '';
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly Variant $variant,
         private readonly bool $explicitPadding,
@@ -81,6 +84,8 @@ final class StreamDecoder
 
     /**
      * Whether a padded group has been received, meaning that only the end of the input may follow.
+     *
+     * @psalm-mutation-free
      */
     public function isAwaitingEnd(): bool
     {

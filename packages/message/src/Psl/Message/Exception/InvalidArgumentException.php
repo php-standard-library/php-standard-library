@@ -18,6 +18,9 @@ use Throwable;
  */
 class InvalidArgumentException extends Exception\InvalidArgumentException implements ExceptionInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     protected function __construct(string $message, null|Throwable $previous = null)
     {
         parent::__construct($message, 0, $previous);
@@ -27,6 +30,8 @@ class InvalidArgumentException extends Exception\InvalidArgumentException implem
      * Create an exception for when the envelope recipients list is empty.
      *
      * @see Envelope::__construct()
+     *
+     * @pure
      */
     public static function forEmptyRecipients(): self
     {
@@ -35,6 +40,8 @@ class InvalidArgumentException extends Exception\InvalidArgumentException implem
 
     /**
      * A header value contains a line break or null byte.
+     *
+     * @pure
      */
     public static function forInvalidHeaderValue(): self
     {

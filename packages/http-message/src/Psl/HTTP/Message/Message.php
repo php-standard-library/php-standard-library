@@ -142,6 +142,8 @@ abstract readonly class Message
      * @param FieldMap $headers The header fields for this message. Field names are treated case-insensitively per RFC 9110 Section 5.1.
      * @param null|IO\ReadHandleInterface $body The message body as a streaming read handle, or null if the message carries no payload.
      * @param null|Async\Awaitable<FieldMap> $trailers An awaitable that resolves to trailing header fields once they are available, or null when no trailers are expected.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         ProtocolVersion $protocolVersion,

@@ -23,6 +23,8 @@ abstract class Exception extends RuntimeException implements ExceptionInterface
 
     /**
      * @param list<string> $paths
+     *
+     * @psalm-mutation-free
      */
     protected function __construct(string $message, string $actual, array $paths, null|Throwable $previous = null)
     {
@@ -35,17 +37,25 @@ abstract class Exception extends RuntimeException implements ExceptionInterface
 
     /**
      * @return list<string>
+     *
+     * @psalm-mutation-free
      */
     public function getPaths(): array
     {
         return $this->paths;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function getActualType(): string
     {
         return $this->actual;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function getFirstFailingActualType(): string
     {
         return $this->first;

@@ -26,6 +26,8 @@ use function substr;
  *
  * @return non-empty-string
  *
+ * @pure
+ *
  * @api
  */
 function expand(

@@ -36,6 +36,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
 {
     /**
      * @param list<array{non-empty-lowercase-string, string}> $pairs Ordered name-value pairs (names already lowercased).
+     *
+     * @psalm-mutation-free
      */
     private function __construct(
         private array $pairs,
@@ -55,6 +57,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
      * @param string $input The raw parameter string (e.g. '; charset=utf-8; boundary="---"').
      *
      * @throws Exception\ParsingException If the input is malformed.
+     *
+     * @pure
      */
     public static function parse(string $input): self
     {
@@ -74,6 +78,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
      * @param list<array{string, string}> $pairs Name-value pairs to include.
      *
      * @throws InvalidMediaTypeComponentException If a parameter name is empty or contains non-token characters.
+     *
+     * @pure
      */
     public static function fromPairs(array $pairs): self
     {
@@ -90,6 +96,10 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
 
     /**
      * Create an empty Parameters instance.
+     *
+     * @pure
+     *
+     * @mago-expect analysis:impure-static-variable - The $instance is always the same and is considered pure.
      */
     public static function default(): static
     {
@@ -101,6 +111,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
 
     /**
      * Get the value of a parameter by name (case-insensitive).
+     *
+     * @psalm-mutation-free
      */
     public function get(string $name): null|string
     {
@@ -118,6 +130,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
      * Check if a parameter exists (case-insensitive).
      *
      * @psalm-assert-if-true non-empty-lowercase-string $name
+     *
+     * @psalm-mutation-free
      */
     public function has(string $name): bool
     {
@@ -128,6 +142,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
      * Get all parameter pairs.
      *
      * @return list<array{string, string}>
+     *
+     * @psalm-mutation-free
      */
     public function all(): array
     {
@@ -138,6 +154,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
      * Return the number of parameters in this collection.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function count(): int
     {
@@ -148,6 +166,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
      * Iterate over the parameters as name-value pairs.
      *
      * @return ArrayIterator<int, array{string, string}>
+     *
+     * @psalm-mutation-free
      */
     public function getIterator(): ArrayIterator
     {
@@ -160,6 +180,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
      * Each parameter is prefixed with "; " (e.g. "; charset=utf-8"). Values requiring
      * quoting are enclosed in double quotes with backslash escaping.
      * Returns an empty string if there are no parameters.
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -179,6 +201,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
      * Serialize parameters to the format used in media type strings.
      *
      * @see self::toString()
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {
@@ -189,6 +213,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
      * Serialize a parameter value, quoting if necessary.
      *
      * Token characters don't need quoting. Everything else gets quoted-string treatment.
+     *
+     * @pure
      */
     private static function serializeValue(string $value): string
     {
@@ -212,6 +238,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
      * Check whether a string consists entirely of RFC 2045 token characters.
      *
      * Token characters are printable ASCII characters excluding tspecials and whitespace.
+     *
+     * @pure
      */
     private static function isToken(string $value): bool
     {
@@ -236,6 +264,8 @@ final readonly class Parameters implements Countable, IteratorAggregate, Stringa
      * @throws InvalidMediaTypeComponentException
      *
      * @assert =non-empty-lowercase-string $name
+     *
+     * @pure
      */
     private static function validateParameterName(string $name): void
     {

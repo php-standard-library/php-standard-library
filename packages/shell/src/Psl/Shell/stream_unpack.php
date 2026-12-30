@@ -28,6 +28,8 @@ use function unpack as byte_unpack;
  *      );
  *      => Generator(1 => "a", 2 => "b", 1 => "c")
  *
+ * @pure
+ *
  * @api
  */
 function stream_unpack(string $content): Generator

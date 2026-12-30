@@ -56,6 +56,8 @@ final readonly class Success implements ResultInterface
      * @param D $default
      *
      * @return T
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function unwrapOr(mixed $default): mixed
@@ -160,6 +162,8 @@ final readonly class Success implements ResultInterface
      * @param (Closure(RootException): Ts) $failure
      *
      * @return Success<T>
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function catch(Closure $failure): Success

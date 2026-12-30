@@ -22,6 +22,8 @@ final readonly class BoolType extends Type\Type
 {
     /**
      * @psalm-assert-if-true bool $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -31,6 +33,8 @@ final readonly class BoolType extends Type\Type
 
     /**
      * @throws CoercionException
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function coerce(mixed $value): bool
@@ -65,6 +69,8 @@ final readonly class BoolType extends Type\Type
      * @psalm-assert bool $value
      *
      * @throws AssertException
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): bool
@@ -76,6 +82,9 @@ final readonly class BoolType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

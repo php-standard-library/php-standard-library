@@ -85,6 +85,8 @@ final class H2Multiplexer
     /**
      * @param ClientConnectionInterface $connection The H2 client connection to read frames from.
      * @param H2Session $session The session to mark as closed on GOAWAY or fatal error.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly ClientConnectionInterface $connection,

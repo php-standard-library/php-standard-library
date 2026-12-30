@@ -11,6 +11,9 @@ use function sprintf;
  */
 final class NotDirectoryException extends InvalidArgumentException
 {
+    /**
+     * @pure
+     */
     public static function for(string $path): NotDirectoryException
     {
         return new self(sprintf('Path "%s" does not point to a directory.', $path));

@@ -13,6 +13,8 @@ use const PHP_OS_FAMILY;
  *
  * @throws Network\Exception\RuntimeException If the current platform is Windows.
  *
+ * @pure
+ *
  * @internal
  *
  * @codeCoverageIgnore

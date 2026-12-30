@@ -35,11 +35,15 @@ interface FrameInterface
      * @throws FrameDecodingException If the raw frame cannot be decoded into this frame type.
      * @throws ProtocolException If the frame has an invalid payload size.
      * @throws StreamException If a PRIORITY frame has an invalid payload size.
+     *
+     * @pure
      */
     public static function fromRaw(RawFrame $frame): static;
 
     /**
      * Serialize this typed frame back into a RawFrame for wire encoding.
+     *
+     * @psalm-mutation-free
      */
     public function toRaw(): RawFrame;
 }

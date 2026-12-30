@@ -31,6 +31,8 @@ final class KeptEntries
 
     /**
      * Not instantiable: the maps are reached through {@see KeptEntries::of()}.
+     *
+     * @psalm-mutation-free
      */
     private function __construct() {}
 

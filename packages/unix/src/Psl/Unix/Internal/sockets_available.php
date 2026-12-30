@@ -14,6 +14,10 @@ use function function_exists;
  * without it, or fails before it touches a socket. A function that the `disable_functions` setting removes counts as
  * unavailable, since calling it would fail.
  *
+ * @pure
+ *
+ * @mago-expect analysis:impure-static-variable - The $available is always the same and is considered pure.
+ *
  * @internal
  */
 function sockets_available(): bool

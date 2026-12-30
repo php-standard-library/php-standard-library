@@ -11,6 +11,9 @@ use function sprintf;
  */
 final class AlreadyCreatedException extends RuntimeException
 {
+    /**
+     * @pure
+     */
     public static function for(string $path): AlreadyCreatedException
     {
         return new self(sprintf('File "%s" is already created.', $path));

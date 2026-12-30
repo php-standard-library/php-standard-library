@@ -21,6 +21,8 @@ use function substr;
  *    the printable/whitespace range (below 0x08, or between 0x0E-0x1F excluding ESC 0x1B),
  *    the content is classified as binary.
  *
+ * @pure
+ *
  * @internal
  */
 function is_binary(string $content): bool

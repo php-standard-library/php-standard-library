@@ -36,6 +36,8 @@ interface ConnectionInterface extends Network\StreamInterface
 
     /**
      * Check whether the server advertised a given ESMTP capability.
+     *
+     * @psalm-mutation-free
      */
     public function supportsCapability(string|Capability $capability): bool;
 
@@ -44,6 +46,8 @@ interface ConnectionInterface extends Network\StreamInterface
      *
      * For example, if the server advertised "AUTH PLAIN LOGIN", calling
      * getCapabilityValue('AUTH') returns "PLAIN LOGIN".
+     *
+     * @psalm-mutation-free
      */
     public function getCapabilityValue(string|Capability $capability): null|string;
 

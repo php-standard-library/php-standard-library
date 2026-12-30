@@ -171,6 +171,9 @@ final class EventParser
         };
     }
 
+    /**
+     * @pure
+     */
     private static function controlCharKey(int $ord): Event\Key
     {
         $letter = chr($ord + 0x60);

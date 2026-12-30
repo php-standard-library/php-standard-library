@@ -48,6 +48,9 @@ final class PendingOutput
      */
     private int $writing = 0;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly IO\WriteHandleInterface $handle,
     ) {}
@@ -131,6 +134,8 @@ final class PendingOutput
     /**
      * The pending output to pass to the inner handle: the buffer itself when none of it was written yet, which
      * copies nothing, and otherwise at most {@see MAXIMUM_WRITE_CHUNK_SIZE} bytes of it.
+     *
+     * @psalm-mutation-free
      */
     private function pending(): string
     {

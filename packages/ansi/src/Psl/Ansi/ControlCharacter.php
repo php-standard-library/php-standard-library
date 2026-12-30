@@ -13,6 +13,9 @@ namespace Psl\Ansi;
  */
 final readonly class ControlCharacter implements CommandInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private string $character,
     ) {}

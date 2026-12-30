@@ -17,6 +17,8 @@ interface Comparable
      * @param T $other
      *
      * @optionallyThrows IncomparableException - In case you want to bail out on specific comparisons.
+     *
+     * @psalm-mutation-free
      */
     public function compare(mixed $other): Order;
 }

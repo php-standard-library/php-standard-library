@@ -11,6 +11,9 @@ use function sprintf;
  */
 final class NotFoundException extends InvalidArgumentException
 {
+    /**
+     * @pure
+     */
     public static function for(string $file): NotFoundException
     {
         return new self(sprintf('File "%s" is not found.', $file));

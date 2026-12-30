@@ -36,6 +36,8 @@ final class Parser
 
     /**
      * @param string $content Raw content of a hosts file.
+     *
+     * @pure
      */
     public static function parse(string $content): HostsFile
     {

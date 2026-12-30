@@ -60,6 +60,8 @@ final class WriteStreamHandle implements StreamHandleInterface, WriteHandleInter
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

@@ -20,6 +20,8 @@ final class UnsignedResponseException extends RuntimeException
     /**
      * @param string $message The error message.
      * @param string $queryName The domain name for which the unsigned response was received.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(string $message, string $queryName)
     {
@@ -29,6 +31,8 @@ final class UnsignedResponseException extends RuntimeException
 
     /**
      * Create an exception for an unsigned negative (NXDOMAIN/NODATA) response.
+     *
+     * @pure
      */
     public static function forNegativeResponse(string $queryName): self
     {
@@ -37,6 +41,8 @@ final class UnsignedResponseException extends RuntimeException
 
     /**
      * Create an exception when NSEC/NSEC3 proof records are not signed.
+     *
+     * @pure
      */
     public static function forProof(string $queryName): self
     {

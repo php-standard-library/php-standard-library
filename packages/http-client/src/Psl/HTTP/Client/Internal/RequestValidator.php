@@ -28,10 +28,15 @@ use const PHP_INT_MAX;
  */
 final class RequestValidator
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**
      * @throws RequestException If the method is not a token (RFC 9110 Section 9.1).
+     *
+     * @pure
      */
     public static function validateMethod(string $method): void
     {
@@ -46,6 +51,8 @@ final class RequestValidator
      * smuggle a second request (RFC 9112 Section 3.2).
      *
      * @throws RequestException If the target is empty or contains forbidden bytes.
+     *
+     * @pure
      */
     public static function validateRequestTarget(string $target): void
     {
@@ -56,6 +63,8 @@ final class RequestValidator
 
     /**
      * @throws RequestException If the name is not a token.
+     *
+     * @pure
      */
     public static function validateFieldName(string $name): void
     {
@@ -69,6 +78,8 @@ final class RequestValidator
      * control bytes, and no leading or trailing whitespace (RFC 9110 Section 5.5).
      *
      * @throws RequestException If the value contains a forbidden control byte.
+     *
+     * @pure
      */
     public static function validateFieldValue(string $value): void
     {
@@ -81,6 +92,8 @@ final class RequestValidator
      * Validate every field name and value, and reject more than one Host.
      *
      * @throws RequestException If a field is malformed or Host is duplicated.
+     *
+     * @pure
      */
     public static function validateFields(FieldMap $fields): void
     {
@@ -100,6 +113,8 @@ final class RequestValidator
      * @return null|non-negative-int The declared length, or null when absent.
      *
      * @throws RequestException If the value is malformed.
+     *
+     * @pure
      */
     public static function contentLength(FieldMap $fields): null|int
     {

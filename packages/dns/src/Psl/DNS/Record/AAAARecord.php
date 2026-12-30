@@ -25,6 +25,8 @@ final class AAAARecord implements RecordInterface
      * @param string $name The domain name this record belongs to.
      * @param Duration $duration The time-to-live for this record.
      * @param Address $address The IPv6 address.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

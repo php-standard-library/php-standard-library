@@ -28,12 +28,17 @@ final class EncodingReadHandle implements IO\BufferedReadHandleInterface
     private string $buffer = '';
     private bool $eof = false;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly IO\ReadHandleInterface $handle,
     ) {}
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function reachedEndOfDataSource(): bool
     {

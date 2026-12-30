@@ -38,6 +38,9 @@ use function trim;
  */
 final class RequestWriter
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**
@@ -165,6 +168,9 @@ final class RequestWriter
         }
     }
 
+    /**
+     * @pure
+     */
     private static function contentLength(Request $request): null|int
     {
         return RequestValidator::contentLength($request->headers);

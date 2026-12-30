@@ -74,6 +74,8 @@ final readonly class MixedDictType extends Type\Type
      * @return array<array-key, mixed>
      *
      * @psalm-assert array<array-key, mixed> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): array
@@ -85,6 +87,9 @@ final readonly class MixedDictType extends Type\Type
         return $value;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

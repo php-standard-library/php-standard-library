@@ -110,6 +110,8 @@ final class H2Stream
      * @param int $streamId The HTTP/2 stream identifier assigned by the connection.
      * @param null|(Closure(Response): void) $onInformationalResponse Callback invoked for each 1xx response as it arrives.
      * @param int $maxResponseBodySize Maximum received and buffered body bytes; 0 means unlimited, as for HTTP/1.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly int $streamId,
@@ -295,6 +297,8 @@ final class H2Stream
      * Retrieve all 1xx informational responses collected before the final response.
      *
      * @return list<Response> The informational responses in the order they were received.
+     *
+     * @psalm-mutation-free
      */
     public function getInformationalResponses(): array
     {
@@ -390,6 +394,8 @@ final class H2Stream
      * Whether the body is fully consumed (all data received and buffer drained).
      *
      * @return bool True if END_STREAM has been received and no buffered data remains.
+     *
+     * @psalm-mutation-free
      */
     public function isBodyComplete(): bool
     {
@@ -400,6 +406,8 @@ final class H2Stream
      * Retrieve trailing headers, if received.
      *
      * @return null|FieldMap The trailing headers, or null if none have been received yet.
+     *
+     * @psalm-mutation-free
      */
     public function getTrailers(): null|FieldMap
     {
@@ -408,6 +416,8 @@ final class H2Stream
 
     /**
      * Whether this stream has encountered an error.
+     *
+     * @psalm-mutation-free
      */
     public function hasError(): bool
     {
@@ -416,6 +426,8 @@ final class H2Stream
 
     /**
      * The error that caused this stream to fail, or null if healthy.
+     *
+     * @psalm-mutation-free
      */
     public function getError(): null|Throwable
     {
@@ -463,6 +475,8 @@ final class H2Stream
      * Throw the recorded error if this stream is in a failed state.
      *
      * @throws Throwable The recorded error.
+     *
+     * @psalm-mutation-free
      */
     private function throwIfErrored(): void
     {

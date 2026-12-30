@@ -353,6 +353,9 @@ final class Socket implements Network\SocketInterface, IO\StreamHandleInterface
         return $this->read($maxBytes, true, $cancellation);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getLocalAddress(): Network\Address
     {
@@ -361,6 +364,8 @@ final class Socket implements Network\SocketInterface, IO\StreamHandleInterface
 
     /**
      * @return resource|object|null
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed
@@ -372,6 +377,9 @@ final class Socket implements Network\SocketInterface, IO\StreamHandleInterface
         return $this->stream;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function isClosed(): bool
     {
@@ -435,6 +443,8 @@ final class Socket implements Network\SocketInterface, IO\StreamHandleInterface
      * @return resource
      *
      * @throws IO\Exception\AlreadyClosedException If the socket has already been closed.
+     *
+     * @psalm-mutation-free
      */
     private function getResource(): mixed
     {

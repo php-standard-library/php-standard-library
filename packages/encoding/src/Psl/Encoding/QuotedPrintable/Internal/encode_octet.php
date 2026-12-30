@@ -13,6 +13,8 @@ use const STR_PAD_LEFT;
 /**
  * @param int<0, 255> $byte
  *
+ * @pure
+ *
  * @internal
  */
 function encode_octet(int $byte): string

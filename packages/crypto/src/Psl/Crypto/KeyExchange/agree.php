@@ -15,6 +15,8 @@ use function sodium_memzero;
  *
  * Returns the shared secret computed from a local secret key and a remote public key.
  *
+ * @pure
+ *
  * @api
  */
 function agree(#[SensitiveParameter] SecretKey $secretKey, #[SensitiveParameter] PublicKey $publicKey): SharedSecret

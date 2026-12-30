@@ -34,6 +34,9 @@ enum SecondsStyle: int
      */
     case Nanoseconds = 9;
 
+    /**
+     * @pure
+     */
     public static function fromTimestamp(Timestamp $timestamp): SecondsStyle
     {
         $nanoseconds = $timestamp->getNanoseconds();

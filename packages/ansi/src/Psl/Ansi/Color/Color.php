@@ -13,6 +13,9 @@ use Psl\Ansi\Exception;
  */
 final readonly class Color
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(
         private ColorKind $kind,
         private int $value,
@@ -23,6 +26,8 @@ final readonly class Color
 
     /**
      * Creates a basic ANSI color from a foreground code.
+     *
+     * @pure
      */
     public static function basic(int $value): self
     {
@@ -33,6 +38,8 @@ final readonly class Color
      * Creates an ANSI-256 color from a palette index.
      *
      * @throws Exception\InvalidArgumentException If $code is not in the range 0-255.
+     *
+     * @pure
      */
     public static function ansi256(int $code): self
     {
@@ -49,6 +56,8 @@ final readonly class Color
      * Creates an RGB color.
      *
      * @throws Exception\InvalidArgumentException If any component is not in the range 0-255.
+     *
+     * @pure
      */
     public static function rgb(int $red, int $green, int $blue): self
     {
@@ -71,6 +80,9 @@ final readonly class Color
         return new self(ColorKind::Rgb, 0, $red, $green, $blue);
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function getKind(): ColorKind
     {
         return $this->kind;
@@ -80,6 +92,8 @@ final readonly class Color
      * Returns the ANSI color code for Basic colors, or the palette index for ANSI-256 colors.
      *
      * @throws Exception\LogicException If the color is RGB.
+     *
+     * @psalm-mutation-free
      */
     public function getValue(): int
     {
@@ -92,6 +106,8 @@ final readonly class Color
 
     /**
      * @throws Exception\LogicException If the color is not RGB.
+     *
+     * @psalm-mutation-free
      */
     public function getRed(): int
     {
@@ -104,6 +120,8 @@ final readonly class Color
 
     /**
      * @throws Exception\LogicException If the color is not RGB.
+     *
+     * @psalm-mutation-free
      */
     public function getGreen(): int
     {
@@ -116,6 +134,8 @@ final readonly class Color
 
     /**
      * Returns true if this color has the same kind and values as another color.
+     *
+     * @psalm-mutation-free
      */
     public function equals(self $other): bool
     {
@@ -130,6 +150,8 @@ final readonly class Color
 
     /**
      * @throws Exception\LogicException If the color is not RGB.
+     *
+     * @psalm-mutation-free
      */
     public function getBlue(): int
     {

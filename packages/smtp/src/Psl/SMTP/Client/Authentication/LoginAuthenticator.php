@@ -28,6 +28,9 @@ final readonly class LoginAuthenticator implements AuthenticatorInterface
 {
     public string $mechanism;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private string $username,
         #[SensitiveParameter]

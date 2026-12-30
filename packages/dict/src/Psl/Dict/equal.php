@@ -17,6 +17,8 @@ use function count;
  * @param array<Tk, Tv> $first
  * @param array<Tk, Tv> $second
  *
+ * @pure
+ *
  * @api
  */
 function equal(array $first, array $second): bool

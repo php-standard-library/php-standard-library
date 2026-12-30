@@ -20,6 +20,8 @@ final readonly class URI implements Stringable
      * @param null|non-empty-string $scheme
      * @param null|string $query null = absent, "" = ? present but empty.
      * @param null|string $fragment null = absent, "" = # present but empty.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public null|string $scheme,
@@ -34,6 +36,8 @@ final readonly class URI implements Stringable
      * Recompose the URI per RFC 3986 Section 5.3.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-5.3
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -62,6 +66,8 @@ final readonly class URI implements Stringable
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

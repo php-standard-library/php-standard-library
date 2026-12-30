@@ -21,6 +21,8 @@ use function sodium_memzero;
  *
  * @return non-empty-string
  *
+ * @pure
+ *
  * @api
  */
 function derive(

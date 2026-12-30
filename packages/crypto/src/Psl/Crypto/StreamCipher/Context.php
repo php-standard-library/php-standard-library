@@ -39,6 +39,8 @@ final class Context
     /**
      * @throws Exception\InvalidArgumentException If the key length does not match the algorithm requirements.
      * @throws Exception\RuntimeException If the IV length is invalid.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         #[SensitiveParameter]

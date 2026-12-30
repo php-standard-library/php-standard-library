@@ -19,16 +19,25 @@ use Psl\Exception\RuntimeException;
  */
 final class ClosedChannelException extends RuntimeException implements ExceptionInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(string $message)
     {
         parent::__construct($message);
     }
 
+    /**
+     * @pure
+     */
     public static function forSending(): ClosedChannelException
     {
         return new self('Attempted to send a message to a closed channel.');
     }
 
+    /**
+     * @pure
+     */
     public static function forReceiving(): ClosedChannelException
     {
         return new self('Attempted to receive a message from a closed empty channel.');

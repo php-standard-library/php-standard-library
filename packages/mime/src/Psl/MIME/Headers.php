@@ -35,6 +35,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
 {
     /**
      * @param list<array{string, lowercase-string, string}> $pairs Triples of (original-name, lowercased-name, value).
+     *
+     * @psalm-mutation-free
      */
     private function __construct(
         private array $pairs,
@@ -47,6 +49,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
      * are performed case-insensitively.
      *
      * @param list<array{string, string}> $pairs Header name-value pairs.
+     *
+     * @pure
      */
     public static function fromPairs(array $pairs): self
     {
@@ -65,6 +69,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
 
     /**
      * @throws Exception\InvalidArgumentException If a name or value could inject a header.
+     *
+     * @pure
      */
     private static function validate(string $name, string $value): void
     {
@@ -83,6 +89,10 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
      * Create an empty {@see Headers} instance.
      *
      * The instance is cached as a singleton for efficiency.
+     *
+     * @pure
+     *
+     * @mago-expect analysis:impure-static-variable - The $instance is always the same and is considered pure.
      */
     public static function default(): static
     {
@@ -96,6 +106,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
      * Get the first value for a header name (case-insensitive lookup).
      *
      * Returns null if the header is not present.
+     *
+     * @psalm-mutation-free
      */
     public function get(string $name): null|string
     {
@@ -111,6 +123,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
 
     /**
      * Check if a header exists (case-insensitive).
+     *
+     * @psalm-mutation-free
      */
     public function has(string $name): bool
     {
@@ -121,6 +135,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
      * Get all values for a header name (case-insensitive).
      *
      * @return list<string>
+     *
+     * @psalm-mutation-free
      */
     public function all(string $name): array
     {
@@ -139,6 +155,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
 
     /**
      * Return a new Headers instance with the given header appended.
+     *
+     * @psalm-mutation-free
      */
     public function with(string $name, string $value): self
     {
@@ -149,6 +167,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
 
     /**
      * Return a new Headers instance with all occurrences of the given header removed (case-insensitive).
+     *
+     * @psalm-mutation-free
      */
     public function without(string $name): self
     {
@@ -168,6 +188,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
     /**
      * Return a new Headers instance with all occurrences of the given header
      * replaced by a single new value. If the header does not exist, it is appended.
+     *
+     * @psalm-mutation-free
      */
     public function replace(string $name, string $value): self
     {
@@ -178,6 +200,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
      * Get all header pairs with their original casing.
      *
      * @return list<array{string, string}> Pairs of (original-name, value).
+     *
+     * @psalm-mutation-free
      */
     public function pairs(): array
     {
@@ -193,6 +217,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
      * Return the total number of header entries (including duplicate names).
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     public function count(): int
     {
@@ -203,6 +229,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
      * Iterate over header pairs as (original-name, value) arrays.
      *
      * @return ArrayIterator<int, array{string, string}>
+     *
+     * @psalm-mutation-free
      */
     public function getIterator(): ArrayIterator
     {
@@ -214,6 +242,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
      *
      * Each header is rendered as "Name: value\r\n". No line folding is applied;
      * use {@see self::toFoldedString()} for RFC 5322-compliant line folding.
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -238,6 +268,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
      * @throws Exception\InvalidArgumentException If softLimit < 1, hardLimit < 1, or softLimit > hardLimit.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc5322#section-2.2.3
+     *
+     * @psalm-mutation-free
      */
     public function toFoldedString(int $softLimit = 78, int $hardLimit = 998): string
     {
@@ -260,6 +292,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
      *
      * Splits the header value at whitespace boundaries to keep lines within the
      * soft limit, forcibly splitting tokens that exceed the hard limit.
+     *
+     * @pure
      */
     private static function foldHeader(string $name, string $value, int $softLimit, int $hardLimit): string
     {
@@ -326,6 +360,8 @@ final readonly class Headers implements Countable, IteratorAggregate, Stringable
      * Serialize all headers to a string with CRLF line endings.
      *
      * @see self::toString()
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

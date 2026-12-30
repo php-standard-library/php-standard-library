@@ -181,6 +181,8 @@ final class PooledConnector implements ConnectorInterface
      * @param null|TCP\ConnectorInterface $tcpConnector TCP connector; a default is created if null.
      * @param int $maxIdleConnections Maximum total idle H1 connections across all origins.
      * @param int $maxIdleConnectionsPerHost Maximum idle H1 connections per origin.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         null|TCP\ConnectorInterface $tcpConnector = null,
@@ -227,6 +229,8 @@ final class PooledConnector implements ConnectorInterface
      * @param ClientConfiguration $configuration The client configuration that may specify a SOCKS5 proxy.
      *
      * @return TCP\ConnectorInterface The connector to use for TCP connections.
+     *
+     * @psalm-mutation-free
      */
     private function resolveTcpConnector(ClientConfiguration $configuration): TCP\ConnectorInterface
     {
@@ -330,6 +334,8 @@ final class PooledConnector implements ConnectorInterface
      * Keep transport credentials and protocol settings within their own pool.
      *
      * @param list<ProtocolVersion> $versions
+     *
+     * @pure
      */
     private static function poolKey(Origin $origin, array $versions, ClientConfiguration $configuration): string
     {
@@ -700,6 +706,8 @@ final class PooledConnector implements ConnectorInterface
      * @param string $key The pool key (origin string) for the connection.
      *
      * @return (Closure(Network\StreamInterface, ConnectionMetadata): void) A closure that returns the stream to the pool.
+     *
+     * @psalm-mutation-free
      */
     private function h1ReleaseCallback(string $key): Closure
     {

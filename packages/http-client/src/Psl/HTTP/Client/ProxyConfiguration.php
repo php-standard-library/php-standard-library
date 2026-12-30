@@ -109,6 +109,8 @@ final readonly class ProxyConfiguration
      * @param null|non-empty-string $authorization The `Proxy-Authorization` header value, or null for no auth.
      * @param null|non-empty-string $sni The TLS SNI hostname for HTTPS proxies, or null to use the URL host.
      * @param list<non-empty-string> $skipProxyFor Hosts that bypass the proxy.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         URL $url,
@@ -126,6 +128,8 @@ final readonly class ProxyConfiguration
      * Return a new configuration with the given proxy URL.
      *
      * @param URL $url The proxy address.
+     *
+     * @psalm-mutation-free
      */
     public function withUrl(URL $url): self
     {
@@ -136,6 +140,8 @@ final readonly class ProxyConfiguration
      * Return a new configuration with the given authorization header value.
      *
      * @param null|non-empty-string $authorization The `Proxy-Authorization` header value (e.g., `"Basic dXNlcjpwYXNz"`), or null to disable proxy authentication.
+     *
+     * @psalm-mutation-free
      */
     public function withAuthorization(null|string $authorization): self
     {
@@ -146,6 +152,8 @@ final readonly class ProxyConfiguration
      * Return a new configuration with the given TLS SNI hostname.
      *
      * @param null|non-empty-string $sni The hostname for TLS SNI when connecting to the proxy, or null to use the host from the URL.
+     *
+     * @psalm-mutation-free
      */
     public function withSni(null|string $sni): self
     {
@@ -156,6 +164,8 @@ final readonly class ProxyConfiguration
      * Return a new configuration with the given proxy bypass list.
      *
      * @param list<non-empty-string> $skipProxyFor Hosts that bypass the proxy. Supports wildcard ("*"), exact match ("localhost"), and domain suffix (".example.com").
+     *
+     * @psalm-mutation-free
      */
     public function withSkipProxyFor(array $skipProxyFor): self
     {

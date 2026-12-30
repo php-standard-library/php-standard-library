@@ -32,6 +32,8 @@ final readonly class MiddlewareHandler implements HandlerInterface
     /**
      * @param MiddlewareInterface $middleware The middleware to apply.
      * @param HandlerInterface $next The next handler in the chain.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private MiddlewareInterface $middleware,

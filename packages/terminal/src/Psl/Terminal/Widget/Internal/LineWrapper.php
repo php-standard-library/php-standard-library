@@ -21,6 +21,8 @@ final class LineWrapper
      * @param list<Line> $lines
      *
      * @return list<Line>
+     *
+     * @pure
      */
     public static function wrap(array $lines, Wrap $mode, int $maxWidth): array
     {
@@ -52,6 +54,8 @@ final class LineWrapper
 
     /**
      * @param list<Span> $spans
+     *
+     * @pure
      */
     private static function flattenSpans(array $spans): string
     {
@@ -67,6 +71,8 @@ final class LineWrapper
      * @param list<Span> $spans
      *
      * @return list<Line>
+     *
+     * @pure
      */
     private static function wrapByWord(array $spans, string $fullText, int $maxWidth): array
     {
@@ -102,6 +108,8 @@ final class LineWrapper
      * @param list<Span> $spans
      *
      * @return list<Line>
+     *
+     * @pure
      */
     private static function wrapByChar(array $spans, string $fullText, int $maxWidth): array
     {
@@ -131,6 +139,8 @@ final class LineWrapper
      * @param int<0, max> $startPos Codepoint offset in the flattened text.
      * @param int<0, max> $length Number of codepoints to include.
      * @param list<Span> $originalSpans
+     *
+     * @pure
      */
     private static function rebuildLine(int $startPos, int $length, array $originalSpans): Line
     {

@@ -27,6 +27,8 @@ final readonly class ClientConfiguration implements DefaultInterface
      *                                      PROTOCOL_ERROR before buffering them; 0 lifts the limit, which lets a peer that
      *                                      never ends a field block make the connection buffer without bound.
      * @param positive-int $writeBufferThreshold Buffered write data is flushed when it reaches this size in bytes.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public array $settings = [],
@@ -35,6 +37,9 @@ final readonly class ClientConfiguration implements DefaultInterface
         public int $writeBufferThreshold = 65_536,
     ) {}
 
+    /**
+     * @pure
+     */
     #[Override]
     public static function default(): static
     {
@@ -45,6 +50,8 @@ final readonly class ClientConfiguration implements DefaultInterface
      * Return a new configuration with the given settings overrides.
      *
      * @param array<positive-int, non-negative-int> $settings
+     *
+     * @psalm-mutation-free
      */
     public function withSettings(array $settings): self
     {
@@ -53,6 +60,8 @@ final readonly class ClientConfiguration implements DefaultInterface
 
     /**
      * Return a new configuration with the given rate limiter.
+     *
+     * @psalm-mutation-free
      */
     public function withRateLimiter(null|RateLimiter $rateLimiter): self
     {
@@ -64,6 +73,8 @@ final readonly class ClientConfiguration implements DefaultInterface
      *
      * @param int<0, max> $maxHeaderBlockSize The most bytes the fragments of one received field block may add up to,
      *                                      {@see DEFAULT_MAX_HEADER_BLOCK_SIZE} by default; 0 for unlimited.
+     *
+     * @psalm-mutation-free
      */
     public function withMaxHeaderBlockSize(int $maxHeaderBlockSize): self
     {
@@ -74,6 +85,8 @@ final readonly class ClientConfiguration implements DefaultInterface
      * Return a new configuration with the given write buffer flush threshold.
      *
      * @param positive-int $writeBufferThreshold
+     *
+     * @psalm-mutation-free
      */
     public function withWriteBufferThreshold(int $writeBufferThreshold): self
     {

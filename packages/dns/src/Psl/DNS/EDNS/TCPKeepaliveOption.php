@@ -25,6 +25,8 @@ final class TCPKeepaliveOption implements OptionInterface
 
     /**
      * @param null|int<0, 65535> $timeout Idle timeout in 100ms units; null = no timeout (query mode).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly null|int $timeout = null,
@@ -32,6 +34,8 @@ final class TCPKeepaliveOption implements OptionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function toWireFormat(): string
     {

@@ -28,6 +28,8 @@ final class NSEC3PARAMRecord implements RecordInterface
      * @param int $flags The NSEC3PARAM flags.
      * @param int $iterations The number of additional hash iterations.
      * @param string $salt The hex-encoded salt value.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

@@ -19,6 +19,8 @@ use const STR_PAD_LEFT;
  * also safe in structured headers such as display names, where e.g. "," "<" or "(" would otherwise
  * change how the header is parsed. Spaces become "_", everything else is "=XX" encoded.
  *
+ * @pure
+ *
  * @internal
  */
 function q_encode_byte(string $byte): string

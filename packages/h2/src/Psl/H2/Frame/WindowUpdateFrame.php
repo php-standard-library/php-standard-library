@@ -29,6 +29,8 @@ final readonly class WindowUpdateFrame implements FrameInterface
     /**
      * @param int<0, max> $streamId The stream (0 for connection-level).
      * @param int<1, 2147483647> $windowSizeIncrement The number of bytes to add to the window.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,
@@ -42,6 +44,8 @@ final readonly class WindowUpdateFrame implements FrameInterface
      *
      * @throws ProtocolException If the payload is too short or has an invalid fixed size.
      * @throws FrameDecodingException If the payload is not exactly 4 bytes or the increment is zero.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -61,6 +65,8 @@ final readonly class WindowUpdateFrame implements FrameInterface
 
     /**
      * Serialize this WINDOW_UPDATE frame into a RawFrame with a 4-byte payload encoding the window size increment.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

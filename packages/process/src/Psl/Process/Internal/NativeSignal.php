@@ -32,6 +32,8 @@ final class NativeSignal
 {
     /**
      * Returns the platform's number for the given signal.
+     *
+     * @pure
      */
     public static function toNumber(Signal $signal): int
     {
@@ -56,6 +58,8 @@ final class NativeSignal
 
     /**
      * Returns the signal with the given platform number, or null if it is not a known signal.
+     *
+     * @pure
      */
     public static function fromNumber(int $number): null|Signal
     {

@@ -19,6 +19,8 @@ class RuntimeException extends Exception\RuntimeException implements ExceptionIn
     /**
      * @param string $message The error message.
      * @param null|Throwable $previous The previous exception, if any.
+     *
+     * @psalm-mutation-free
      */
     protected function __construct(string $message, null|Throwable $previous = null)
     {

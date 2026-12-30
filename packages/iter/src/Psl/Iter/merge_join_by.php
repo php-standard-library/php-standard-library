@@ -41,6 +41,8 @@ use Psl\EitherOrBoth;
  *
  * @return Iterator<int, EitherOrBoth\EitherOrBoth<L, R>>
  *
+ * @pure
+ *
  * @api
  */
 function merge_join_by(iterable $left, iterable $right, Closure $compare): Iterator

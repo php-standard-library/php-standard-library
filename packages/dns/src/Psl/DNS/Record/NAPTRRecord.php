@@ -30,6 +30,8 @@ final class NAPTRRecord implements RecordInterface
      * @param string $services The service parameters (e.g. "SIP+D2U").
      * @param string $regexp The substitution expression for rewriting the domain.
      * @param string $replacement The next domain name to query (empty if regexp is used).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

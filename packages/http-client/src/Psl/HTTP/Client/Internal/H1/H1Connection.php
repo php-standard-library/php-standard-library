@@ -53,6 +53,8 @@ final class H1Connection implements ConnectionInterface
      * @param null|(Closure(Network\StreamInterface, ConnectionMetadata): void) $onRelease Called with the stream when the connection can be returned to the pool. Null if pooling is not used.
      * @param bool $isForwardProxy Whether this connection targets an HTTP forward proxy. When true, the transport uses absolute-form request-targets (RFC 7230 Section 5.3.2).
      * @param null|non-empty-string $proxyAuthorization Proxy-Authorization header value to send with requests through the forward proxy.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly Network\StreamInterface $stream,

@@ -63,6 +63,8 @@ final class ScutilDnsParser
 {
     /**
      * @param string $output Raw output of `scutil --dns`.
+     *
+     * @pure
      */
     public static function parse(string $output): Settings
     {
@@ -122,6 +124,8 @@ final class ScutilDnsParser
 
     /**
      * Check whether a resolver block is for multicast DNS (mDNS).
+     *
+     * @pure
      */
     private static function isMulticastBlock(string $block): bool
     {
@@ -138,6 +142,8 @@ final class ScutilDnsParser
 
     /**
      * Check whether a resolver block is a scoped (interface-specific) resolver.
+     *
+     * @pure
      */
     private static function isScopedBlock(string $block): bool
     {
@@ -146,6 +152,8 @@ final class ScutilDnsParser
 
     /**
      * @return list<non-empty-string>
+     *
+     * @pure
      */
     private static function extractNameservers(string $block): array
     {
@@ -172,6 +180,8 @@ final class ScutilDnsParser
 
     /**
      * @return list<string>
+     *
+     * @pure
      */
     private static function extractSearchDomains(string $block): array
     {
@@ -191,6 +201,8 @@ final class ScutilDnsParser
 
     /**
      * @return int<0, 65535>
+     *
+     * @pure
      */
     private static function extractPort(string $block): int
     {
@@ -207,6 +219,8 @@ final class ScutilDnsParser
 
     /**
      * Extract the domain scope from a resolver block.
+     *
+     * @pure
      */
     private static function extractDomain(string $block): null|string
     {

@@ -34,6 +34,8 @@ final class Menu implements WidgetInterface
 
     /**
      * @param list<MenuItem> $items
+     *
+     * @psalm-mutation-free
      */
     private function __construct(array $items)
     {
@@ -42,6 +44,8 @@ final class Menu implements WidgetInterface
 
     /**
      * @param list<MenuItem> $items
+     *
+     * @pure
      */
     public static function new(array $items): self
     {

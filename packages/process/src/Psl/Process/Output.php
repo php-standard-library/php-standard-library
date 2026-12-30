@@ -9,6 +9,9 @@ namespace Psl\Process;
  */
 final readonly class Output
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         public ExitStatus $status,
         public string $stdout,

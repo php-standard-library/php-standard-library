@@ -25,6 +25,8 @@ final class KeyTagOption implements OptionInterface
 
     /**
      * @param list<int<0, 65535>> $tags DNSSEC key tags.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly array $tags,
@@ -32,6 +34,8 @@ final class KeyTagOption implements OptionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function toWireFormat(): string
     {

@@ -32,6 +32,9 @@ final readonly class Deferred
      */
     private Awaitable $awaitable;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct()
     {
         $this->state = new Internal\State();

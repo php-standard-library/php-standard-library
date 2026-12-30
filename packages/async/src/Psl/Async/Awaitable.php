@@ -38,6 +38,8 @@ final readonly class Awaitable implements PromiseInterface
     /**
      * @param State<T> $state
      *
+     * @psalm-mutation-free
+     *
      * @internal Use {@see Deferred} to create and resolve an awaitable.
      */
     public function __construct(State $state)
@@ -97,6 +99,8 @@ final readonly class Awaitable implements PromiseInterface
      * @param Tv $result
      *
      * @return Awaitable<Tv>
+     *
+     * @pure
      */
     public static function complete(mixed $result): self
     {

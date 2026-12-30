@@ -20,6 +20,8 @@ final readonly class I16Type extends Type\Type
 {
     /**
      * @psalm-assert-if-true int<-32768, 32767> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -50,6 +52,8 @@ final readonly class I16Type extends Type\Type
      * @throws AssertException
      *
      * @return int<-32768, 32767>
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): int
@@ -61,6 +65,9 @@ final readonly class I16Type extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

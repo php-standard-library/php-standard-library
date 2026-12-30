@@ -17,6 +17,9 @@ use function sprintf;
  */
 class IncomparableException extends InvalidArgumentRootException implements ExceptionInterface
 {
+    /**
+     * @pure
+     */
     public static function fromValues(mixed $a, mixed $b, string $additionalInfo = ''): self
     {
         return new self(sprintf(

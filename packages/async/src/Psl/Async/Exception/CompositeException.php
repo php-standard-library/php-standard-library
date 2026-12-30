@@ -25,6 +25,8 @@ final class CompositeException extends Exception implements ExceptionInterface
     /**
      * @param non-empty-array<array-key, Throwable> $reasons Array of exceptions.
      * @param string|null $message Exception message, defaults to message generated from passed exceptions.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(array $reasons, null|string $message = null)
     {
@@ -35,6 +37,8 @@ final class CompositeException extends Exception implements ExceptionInterface
 
     /**
      * @return non-empty-array<array-key, Throwable>
+     *
+     * @psalm-mutation-free
      */
     public function getReasons(): array
     {
@@ -43,6 +47,8 @@ final class CompositeException extends Exception implements ExceptionInterface
 
     /**
      * @param non-empty-array<array-key, Throwable> $reasons
+     *
+     * @psalm-mutation-free
      */
     private function generateMessage(array $reasons): string
     {

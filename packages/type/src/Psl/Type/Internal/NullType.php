@@ -18,6 +18,8 @@ final readonly class NullType extends Type\Type
 {
     /**
      * @psalm-assert-if-true null $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -27,6 +29,8 @@ final readonly class NullType extends Type\Type
 
     /**
      * @return null
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function coerce(mixed $value): mixed
@@ -42,6 +46,8 @@ final readonly class NullType extends Type\Type
      * @psalm-assert null $value
      *
      * @return null
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): mixed
@@ -53,6 +59,9 @@ final readonly class NullType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

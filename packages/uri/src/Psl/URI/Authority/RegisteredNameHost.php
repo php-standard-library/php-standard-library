@@ -17,6 +17,8 @@ final readonly class RegisteredNameHost implements HostInterface
 {
     /**
      * @param non-empty-string $name
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $name,
@@ -26,6 +28,8 @@ final readonly class RegisteredNameHost implements HostInterface
      * Return the registered name as-is.
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -34,6 +38,8 @@ final readonly class RegisteredNameHost implements HostInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

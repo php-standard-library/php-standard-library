@@ -35,6 +35,8 @@ final class TooManyRedirectsException extends RuntimeException
      *
      * @param int $count The number of redirects that were followed before
      *                    the limit was reached.
+     *
+     * @pure
      */
     public static function create(int $count): self
     {

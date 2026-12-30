@@ -12,6 +12,8 @@ use SensitiveParameter;
  *
  * @throws Exception\RuntimeException If signing fails.
  *
+ * @pure
+ *
  * @api
  */
 function sign(#[SensitiveParameter] string $message, #[SensitiveParameter] SecretKey $secretKey): Signature

@@ -18,6 +18,8 @@ interface BufferedWriterInterface extends WriterInterface, Stringable
 {
     /**
      * Return the accumulated binary string.
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string;
 }

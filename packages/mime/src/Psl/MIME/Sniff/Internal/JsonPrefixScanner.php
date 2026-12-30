@@ -72,6 +72,9 @@ final class JsonPrefixScanner
      */
     private array $stack = [];
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(
         private readonly string $input,
     ) {
@@ -80,6 +83,8 @@ final class JsonPrefixScanner
 
     /**
      * Whether the input is a JSON text, or a prefix of one.
+     *
+     * @pure
      */
     public static function isValidPrefix(string $input): bool
     {
@@ -374,6 +379,9 @@ final class JsonPrefixScanner
         return false;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     private function atEnd(): bool
     {
         return $this->position >= $this->length;
@@ -382,6 +390,8 @@ final class JsonPrefixScanner
     /**
      * Whether the input is valid UTF-8, or valid UTF-8 followed by the start of a multi-byte
      * sequence that is cut off at its end.
+     *
+     * @pure
      */
     private static function isUtf8Prefix(string $input): bool
     {

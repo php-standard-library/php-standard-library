@@ -35,6 +35,9 @@ use function strtolower;
  */
 final class Transport
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**

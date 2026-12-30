@@ -13,6 +13,8 @@ interface ToStdlib
 {
     /**
      * @return T
+     *
+     * @psalm-mutation-free
      */
     public function toStdlib(): mixed;
 }

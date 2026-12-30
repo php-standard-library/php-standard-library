@@ -30,6 +30,8 @@ final class NSEC3Record implements RecordInterface
      * @param string $salt The hex-encoded salt value.
      * @param string $nextHashedOwnerName The base32hex-encoded hash of the next owner name.
      * @param list<RecordType> $types The record types that exist at the hashed owner name.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

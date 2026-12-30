@@ -57,6 +57,8 @@ final readonly class H2Connection implements ConnectionInterface
      * @param H2Session $session The shared HTTP/2 session managing stream concurrency.
      * @param ConnectionMetadata $metadata Connection metadata (local/peer addresses and TLS state).
      * @param null|(Closure(Request, ClientConfiguration, CancellationTokenInterface): ConnectionInterface) $reconnect Closure to obtain a fresh connection from the pool when this session is closed. Null if reconnection is not supported (e.g., non-pooled connections).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private H2Session $session,
@@ -184,6 +186,8 @@ final readonly class H2Connection implements ConnectionInterface
      *
      * Safe/idempotent methods qualify, as does any request carrying an
      * `Idempotency-Key` header (RFC 9110 Section 9.2.2).
+     *
+     * @pure
      */
     private static function isReplayable(Request $request): bool
     {

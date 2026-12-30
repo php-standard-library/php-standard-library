@@ -25,6 +25,8 @@ final class PaddingOption implements OptionInterface
 
     /**
      * @param non-negative-int $length Number of padding bytes.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly int $length,
@@ -32,6 +34,8 @@ final class PaddingOption implements OptionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function toWireFormat(): string
     {

@@ -40,6 +40,8 @@ final readonly class StaticTrustChainResolver implements TrustChainResolverInter
     /**
      * @param array<string, list<DNSKEYRecord>> $keys Map of zone names to validated DNSKEY records.
      * @param list<string> $insecureZones List of zone names that are proven unsigned (insecure).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(array $keys, array $insecureZones = [])
     {
@@ -60,6 +62,8 @@ final readonly class StaticTrustChainResolver implements TrustChainResolverInter
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function resolve(
         string $zone,

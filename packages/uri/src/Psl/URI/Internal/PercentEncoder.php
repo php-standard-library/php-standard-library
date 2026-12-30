@@ -31,6 +31,8 @@ final class PercentEncoder
      * @param string $allowed Characters that should NOT be percent-encoded.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-2.1
+     *
+     * @pure
      */
     public static function encode(string $input, string $allowed = self::UNRESERVED): string
     {
@@ -53,6 +55,8 @@ final class PercentEncoder
      * Decode all percent-encoded octets in a string.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-2.1
+     *
+     * @pure
      */
     public static function decode(string $input): string
     {
@@ -66,6 +70,8 @@ final class PercentEncoder
      * - Uppercases hex digits in remaining percent-encoded octets
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-2.3
+     *
+     * @pure
      */
     public static function normalize(string $input): string
     {

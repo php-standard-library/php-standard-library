@@ -35,6 +35,8 @@ final class UntilCloseBodyHandle implements IO\ReadHandleInterface
 
     /**
      * @param IO\Reader $reader Buffered reader wrapping the connection stream.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly IO\Reader $reader,
@@ -83,6 +85,8 @@ final class UntilCloseBodyHandle implements IO\ReadHandleInterface
 
     /**
      * Whether the connection has closed and all data has been returned.
+     *
+     * @psalm-mutation-free
      */
     public function reachedEndOfDataSource(): bool
     {

@@ -86,6 +86,8 @@ final class CloseSeekWriteStreamHandle implements
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -106,6 +108,8 @@ final class CloseSeekWriteStreamHandle implements
      * @return resource|object|null
      *
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

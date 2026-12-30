@@ -18,6 +18,8 @@ interface VerifierInterface
      * @param string    $message   The original plaintext message that was signed.
      *
      * @return bool True if the signature is perfectly valid for the given message and public key, false otherwise.
+     *
+     * @psalm-mutation-free
      */
     public function verify(Signature $signature, #[SensitiveParameter] string $message): bool;
 }

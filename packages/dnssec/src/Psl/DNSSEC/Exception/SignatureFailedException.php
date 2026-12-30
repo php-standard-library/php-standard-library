@@ -17,6 +17,9 @@ final class SignatureFailedException extends RuntimeException
      */
     public readonly null|string $typeCovered;
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(string $message, null|string $typeCovered = null)
     {
         $this->typeCovered = $typeCovered;
@@ -25,6 +28,8 @@ final class SignatureFailedException extends RuntimeException
 
     /**
      * Create an exception when RRSIG verification fails for a given record type.
+     *
+     * @pure
      */
     public static function forRRSIG(string $typeCovered): self
     {
@@ -33,6 +38,8 @@ final class SignatureFailedException extends RuntimeException
 
     /**
      * Create an exception when an RSA public key is too short for DER encoding.
+     *
+     * @pure
      */
     public static function forRSAKeyTooShort(): self
     {
@@ -41,6 +48,8 @@ final class SignatureFailedException extends RuntimeException
 
     /**
      * Create an exception when the RSA exponent length overflows available key data.
+     *
+     * @pure
      */
     public static function forRSAExponentOverflow(): self
     {
@@ -49,6 +58,8 @@ final class SignatureFailedException extends RuntimeException
 
     /**
      * Create an exception when an RSA public key has an empty exponent or modulus.
+     *
+     * @pure
      */
     public static function forEmptyRSAKeyComponent(): self
     {
@@ -57,6 +68,8 @@ final class SignatureFailedException extends RuntimeException
 
     /**
      * Create an exception for an unsupported ECDSA coordinate size.
+     *
+     * @pure
      */
     public static function forUnsupportedCoordinateSize(int $size): self
     {
@@ -65,6 +78,8 @@ final class SignatureFailedException extends RuntimeException
 
     /**
      * Create an exception when an ECDSA signature is shorter than expected.
+     *
+     * @pure
      */
     public static function forECDSASignatureTooShort(int $expected): self
     {

@@ -16,6 +16,9 @@ trait MersenneTwisterTrait
 
     private int $index;
 
+    /**
+     * @psalm-mutation-free
+     */
     final public function __construct(int $seed)
     {
         $state = [$seed & 0xffff_ffff];

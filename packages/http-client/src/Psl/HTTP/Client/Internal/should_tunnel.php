@@ -21,6 +21,8 @@ use function str_ends_with;
  *
  * @return bool True if the host should use the proxy, false if it should bypass.
  *
+ * @pure
+ *
  * @internal
  */
 function should_tunnel(string $host, array $skipProxyFor): bool

@@ -23,6 +23,9 @@ final readonly class ScalarType extends UnionType
         parent::__construct(new UnionType(new StringType(), new BoolType()), new NumType());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

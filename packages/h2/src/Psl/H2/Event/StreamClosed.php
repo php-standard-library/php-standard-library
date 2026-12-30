@@ -22,6 +22,8 @@ final readonly class StreamClosed implements EventInterface
 {
     /**
      * @param int<1, max> $streamId The closed stream identifier.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,

@@ -118,6 +118,8 @@ final readonly class Transaction
      * @param null|Async\Awaitable<list<Exchange>> $pushed HTTP/2 server-pushed
      *  request/response pairs, or {@see null} if no push promises were received.
      * @param Response $response The final (2xx-5xx) response.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(array $informational, null|Async\Awaitable $pushed, Response $response)
     {

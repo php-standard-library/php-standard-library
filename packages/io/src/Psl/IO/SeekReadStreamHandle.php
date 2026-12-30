@@ -91,6 +91,8 @@ final class SeekReadStreamHandle implements StreamHandleInterface, ReadHandleInt
      * @return resource|object|null
      *
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

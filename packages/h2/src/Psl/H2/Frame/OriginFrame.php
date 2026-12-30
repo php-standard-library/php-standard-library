@@ -40,6 +40,8 @@ final readonly class OriginFrame implements FrameInterface
     /**
      * @param list<non-empty-string> $origins The origins the server is authoritative for
      *                                        (e.g. "https://example.com", "https://cdn.example.com:8443").
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public array $origins,
@@ -50,6 +52,8 @@ final readonly class OriginFrame implements FrameInterface
 
     /**
      * @throws FrameDecodingException If the payload is malformed.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -88,6 +92,8 @@ final readonly class OriginFrame implements FrameInterface
      * Serialize to a RawFrame for wire encoding.
      *
      * Payload: repeated [2-byte length + origin bytes].
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

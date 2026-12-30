@@ -62,6 +62,8 @@ final class MediaTypeParser
 
     /**
      * Initialize the parser with the given input string.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(string $input)
     {
@@ -76,6 +78,8 @@ final class MediaTypeParser
      * @return array{string, string, list<array{string, string}>} [type, subtype, parameters]
      *
      * @throws MediaTypeParsingException If the input is not a valid media type.
+     *
+     * @pure
      */
     public static function parse(string $input, bool $allowWildcards = false): array
     {
@@ -134,6 +138,8 @@ final class MediaTypeParser
      * @return list<array{non-empty-lowercase-string, string}>
      *
      * @throws ParameterParsingException If any parameter is malformed.
+     *
+     * @pure
      */
     public static function parseParameters(string $input): array
     {
@@ -280,6 +286,8 @@ final class MediaTypeParser
      * Determine whether a character is valid within an RFC 2045 token.
      *
      * Token characters are any printable ASCII character (0x21-0x7E) except tspecials.
+     *
+     * @pure
      */
     private static function isTokenChar(string $char): bool
     {
@@ -296,6 +304,8 @@ final class MediaTypeParser
      * Validate the top-level type token per RFC 6838 section 4.2 naming rules.
      *
      * @throws MediaTypeParsingException If the type contains invalid characters or exceeds 127 bytes.
+     *
+     * @pure
      */
     private static function validateType(string $type, string $originalInput, bool $allowWildcards): void
     {
@@ -326,6 +336,8 @@ final class MediaTypeParser
      * Validate the subtype token per RFC 6838 section 4.2 naming rules.
      *
      * @throws MediaTypeParsingException If the subtype contains invalid characters or exceeds 127 bytes.
+     *
+     * @pure
      */
     private static function validateSubtype(string $subtype, string $originalInput, bool $allowWildcards): void
     {
@@ -366,6 +378,8 @@ final class MediaTypeParser
      * @return list<list{non-empty-lowercase-string, string}>
      *
      * @link https://datatracker.ietf.org/doc/html/rfc2231
+     *
+     * @pure
      */
     private static function assembleRfc2231Parameters(array $parameters): array
     {
@@ -449,6 +463,8 @@ final class MediaTypeParser
      * Decode an RFC 2231 encoded value: charset'language'percent-encoded-value.
      *
      * @throws ParameterParsingException If the value does not contain the required structure.
+     *
+     * @pure
      */
     private static function decodeRfc2231Value(string $value): string
     {
@@ -480,6 +496,8 @@ final class MediaTypeParser
      * Only charsets supported by mbstring are mapped.
      *
      * @throws ParameterParsingException If the charset is not recognized.
+     *
+     * @pure
      */
     private static function charsetToEncoding(string $charset): string
     {
@@ -540,6 +558,8 @@ final class MediaTypeParser
 
     /**
      * Decode percent-encoded octets (%XX) in the given string.
+     *
+     * @pure
      */
     private static function percentDecode(string $input): string
     {
@@ -582,6 +602,8 @@ final class MediaTypeParser
 
     /**
      * Return the character at the current position without advancing, or null at end of input.
+     *
+     * @psalm-mutation-free
      */
     private function peek(): null|string
     {
@@ -596,6 +618,8 @@ final class MediaTypeParser
      * Return the character at the current position.
      *
      * Must only be called when not at end of input.
+     *
+     * @psalm-mutation-free
      */
     private function current(): string
     {
@@ -625,6 +649,8 @@ final class MediaTypeParser
 
     /**
      * Check whether the parser has consumed all input.
+     *
+     * @psalm-mutation-free
      */
     private function isAtEnd(): bool
     {

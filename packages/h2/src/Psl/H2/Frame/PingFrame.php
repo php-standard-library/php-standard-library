@@ -32,6 +32,8 @@ final readonly class PingFrame implements FrameInterface
     /**
      * @param non-empty-string $opaqueData Exactly 8 bytes of opaque data.
      * @param bool $ack Whether this is a PING ACK (response to a received PING).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $opaqueData,
@@ -45,6 +47,8 @@ final readonly class PingFrame implements FrameInterface
      * Parse a raw frame into a PingFrame, extracting the opaque data and ACK flag.
      *
      * @throws ProtocolException If the payload is not exactly 8 bytes.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -61,6 +65,8 @@ final readonly class PingFrame implements FrameInterface
 
     /**
      * Serialize this PING frame into a RawFrame with the 8-byte opaque data payload and ACK flag.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

@@ -46,6 +46,8 @@ final class Decoder
      * Decode a raw DNS response packet into a structured Response.
      *
      * @throws ProtocolException If the response is malformed, truncated, or violates the DNS protocol.
+     *
+     * @pure
      */
     public static function decode(string $data): Response
     {
@@ -61,6 +63,8 @@ final class Decoder
 
     /**
      * Check whether the TC (truncation) flag is set in a DNS response.
+     *
+     * @pure
      */
     public static function isTruncated(string $data): bool
     {
@@ -76,6 +80,8 @@ final class Decoder
     /**
      * Match the response question to the encoded query (RFC 5452 section 9.1).
      * UDP error replies may omit the question when they contain no records.
+     *
+     * @pure
      */
     public static function matchesQuestion(string $data, string $query, bool $allowEmptyError = false): bool
     {
@@ -121,6 +127,8 @@ final class Decoder
      * @throws ProtocolException If the record count exceeds safety limits.
      * @throws ProtocolException If record data exceeds its declared length.
      * @throws ProtocolException If DNS name compression is invalid.
+     *
+     * @pure
      */
     private static function doDecode(string $data): Response
     {
@@ -187,6 +195,8 @@ final class Decoder
      * Map a numeric DNS response code to its enum representation.
      *
      * @throws ProtocolException If the response code is not recognized.
+     *
+     * @pure
      */
     private static function mapResponseCode(int $rcode): ResponseCode
     {

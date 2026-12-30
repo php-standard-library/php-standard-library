@@ -15,6 +15,8 @@ final readonly class Line
 {
     /**
      * @param list<Span> $spans
+     *
+     * @psalm-mutation-free
      */
     private function __construct(
         public array $spans,
@@ -24,6 +26,8 @@ final readonly class Line
      * Create a line from a list of spans.
      *
      * @param list<Span> $spans
+     *
+     * @pure
      */
     public static function new(array $spans): self
     {
@@ -32,6 +36,8 @@ final readonly class Line
 
     /**
      * Create an empty line.
+     *
+     * @pure
      */
     public static function empty(): self
     {
@@ -40,6 +46,8 @@ final readonly class Line
 
     /**
      * Returns the total display width of all spans in this line.
+     *
+     * @psalm-mutation-free
      */
     public function width(): int
     {

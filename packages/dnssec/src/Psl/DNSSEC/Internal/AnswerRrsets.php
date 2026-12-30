@@ -37,6 +37,8 @@ final class AnswerRrsets
      *
      * @throws InvalidArgumentException If a DNAME substitution exceeds the DNS name limit.
      * @throws InvalidProofException If the alias chain is missing, loops, or disagrees with a DNAME.
+     *
+     * @pure
      */
     public static function select(array $answers, string $queryName, RecordType $queryType): array
     {
@@ -130,11 +132,17 @@ final class AnswerRrsets
         return [$selected, $synthesized, $name, $answered];
     }
 
+    /**
+     * @pure
+     */
     private static function normalizeName(string $name): string
     {
         return rtrim(strtolower($name), '.');
     }
 
+    /**
+     * @pure
+     */
     public static function id(string $name, RecordType $type): string
     {
         return self::normalizeName($name) . '/' . $type->value;

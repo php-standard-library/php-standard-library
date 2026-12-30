@@ -33,6 +33,9 @@ use function substr;
  */
 final class HttpTunnel
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
     /**

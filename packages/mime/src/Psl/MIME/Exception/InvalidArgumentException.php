@@ -21,6 +21,9 @@ use Throwable;
  */
 class InvalidArgumentException extends Exception\InvalidArgumentException implements ExceptionInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     final protected function __construct(string $message, null|Throwable $previous = null)
     {
         parent::__construct($message, 0, $previous);
@@ -28,6 +31,8 @@ class InvalidArgumentException extends Exception\InvalidArgumentException implem
 
     /**
      * Create a new instance with the given error message.
+     *
+     * @pure
      *
      * @internal
      */

@@ -19,6 +19,8 @@ final class ContentDispositionParsingException extends ParsingException
 {
     /**
      * Create an exception for an invalid Content-Disposition value.
+     *
+     * @pure
      */
     public static function forInvalidContentDisposition(string $input): self
     {

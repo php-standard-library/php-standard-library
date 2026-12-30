@@ -56,6 +56,8 @@ final class CloseWriteStreamHandle implements StreamHandleInterface, WriteHandle
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -74,6 +76,8 @@ final class CloseWriteStreamHandle implements StreamHandleInterface, WriteHandle
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

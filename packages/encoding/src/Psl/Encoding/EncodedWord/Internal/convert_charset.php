@@ -17,6 +17,8 @@ use function substr;
  *
  * @throws Exception\ParsingException If the charset is not supported.
  *
+ * @pure
+ *
  * @internal
  */
 function convert_charset(string $charset, string $text): string

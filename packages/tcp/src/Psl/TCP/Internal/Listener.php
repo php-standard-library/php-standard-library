@@ -234,6 +234,8 @@ final class Listener implements TCP\ListenerInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getLocalAddress(): Network\Address
@@ -243,6 +245,8 @@ final class Listener implements TCP\ListenerInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool

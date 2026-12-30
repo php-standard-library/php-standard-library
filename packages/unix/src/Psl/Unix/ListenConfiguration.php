@@ -17,12 +17,17 @@ final readonly class ListenConfiguration implements DefaultInterface
     /**
      * @param int<1, max> $backlog Maximum length of the queue of pending connections.
      * @param int<1, max> $idleConnections Maximum number of idle connections to buffer.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $backlog = 512,
         public int $idleConnections = 256,
     ) {}
 
+    /**
+     * @pure
+     */
     #[Override]
     public static function default(): static
     {

@@ -33,6 +33,8 @@ final class SettingsRegistry
 
     /**
      * @param array<positive-int, non-negative-int> $localOverrides
+     *
+     * @psalm-mutation-free
      */
     public function __construct(array $localOverrides = [])
     {
@@ -51,6 +53,8 @@ final class SettingsRegistry
 
     /**
      * @return non-negative-int
+     *
+     * @psalm-mutation-free
      */
     public function localValue(Setting $setting): int
     {
@@ -59,6 +63,8 @@ final class SettingsRegistry
 
     /**
      * @return non-negative-int
+     *
+     * @psalm-mutation-free
      */
     public function remoteValue(Setting $setting): int
     {
@@ -99,6 +105,8 @@ final class SettingsRegistry
 
     /**
      * Whether the remote peer has acknowledged our local settings.
+     *
+     * @psalm-mutation-free
      */
     public function isLocalAcknowledged(): bool
     {
@@ -107,6 +115,8 @@ final class SettingsRegistry
 
     /**
      * @return array<int, int>
+     *
+     * @psalm-mutation-free
      */
     public function localSettings(): array
     {
@@ -117,6 +127,8 @@ final class SettingsRegistry
      * Returns only non-default local settings for the initial SETTINGS frame.
      *
      * @return array<positive-int, non-negative-int>
+     *
+     * @psalm-mutation-free
      */
     public function localOverrides(): array
     {

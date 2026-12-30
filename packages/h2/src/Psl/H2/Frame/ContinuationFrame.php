@@ -23,6 +23,8 @@ final readonly class ContinuationFrame implements FrameInterface
      * @param int<1, max> $streamId The stream this continuation belongs to.
      * @param string $headerBlockFragment The HPACK-encoded header block fragment.
      * @param bool $endHeaders Whether this is the last continuation (END_HEADERS flag set).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,
@@ -36,6 +38,8 @@ final readonly class ContinuationFrame implements FrameInterface
      * Parse a raw frame into a ContinuationFrame, extracting the header block fragment and END_HEADERS flag.
      *
      * @throws FrameDecodingException If the stream ID is zero.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -51,6 +55,8 @@ final readonly class ContinuationFrame implements FrameInterface
 
     /**
      * Serialize this CONTINUATION frame into a RawFrame with the header block fragment and END_HEADERS flag.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

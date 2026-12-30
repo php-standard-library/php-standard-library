@@ -17,6 +17,8 @@ interface StreamHandleInterface extends IO\HandleInterface
      * If the stream has been closed, this method will return null.
      *
      * @return resource|object|null
+     *
+     * @psalm-mutation-free
      */
     public function getStream(): mixed;
 }

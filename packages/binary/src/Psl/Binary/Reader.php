@@ -31,6 +31,9 @@ final class Reader implements BufferedReaderInterface
      */
     private readonly int $length;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly string $bytes,
         private readonly Endianness $endianness = Endianness::Big,
@@ -139,6 +142,8 @@ final class Reader implements BufferedReaderInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function cursor(): int
@@ -148,6 +153,8 @@ final class Reader implements BufferedReaderInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function length(): int
@@ -157,6 +164,8 @@ final class Reader implements BufferedReaderInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function remaining(): int
@@ -167,6 +176,8 @@ final class Reader implements BufferedReaderInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isConsumed(): bool

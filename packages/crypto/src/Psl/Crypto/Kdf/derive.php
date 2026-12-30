@@ -22,6 +22,8 @@ use function strlen;
  *
  * @return non-empty-string
  *
+ * @pure
+ *
  * @api
  */
 function derive(#[SensitiveParameter] Key $key, int $subKeyId, string $context, int $length = 32): string

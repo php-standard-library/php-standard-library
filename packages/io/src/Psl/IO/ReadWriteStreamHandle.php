@@ -100,6 +100,8 @@ final class ReadWriteStreamHandle implements StreamHandleInterface, WriteHandleI
      * @return resource|object|null
      *
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getStream(): mixed

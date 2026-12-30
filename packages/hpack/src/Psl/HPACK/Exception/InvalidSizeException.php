@@ -15,6 +15,8 @@ final class InvalidSizeException extends InvalidArgumentException
      * Private constructor; use named factory methods instead.
      *
      * @param string $message The exception message.
+     *
+     * @psalm-mutation-free
      */
     private function __construct(string $message)
     {
@@ -27,6 +29,8 @@ final class InvalidSizeException extends InvalidArgumentException
      * @param int $size The invalid negative size value.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forNegativeTableSize(int $size): self
     {
@@ -39,6 +43,8 @@ final class InvalidSizeException extends InvalidArgumentException
      * @param int $size The invalid negative size value.
      *
      * @return self
+     *
+     * @pure
      */
     public static function forNegativeHeaderListSize(int $size): self
     {

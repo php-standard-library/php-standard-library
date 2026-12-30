@@ -106,6 +106,8 @@ final readonly class Right implements Either
 
     /**
      * @return TRight
+     *
+     * @psalm-mutation-free
      */
     public function getRightOrElse(Closure $closure): mixed
     {
@@ -292,6 +294,8 @@ final readonly class Right implements Either
      * @param Either<mixed, TRight> $other
      *
      * @throws Exception\LeftException
+     *
+     * @psalm-mutation-free
      */
     public function compare(mixed $other): Comparison\Order
     {
@@ -304,6 +308,8 @@ final readonly class Right implements Either
 
     /**
      * @param Either<mixed, TRight> $other
+     *
+     * @psalm-mutation-free
      */
     public function equals(mixed $other): bool
     {

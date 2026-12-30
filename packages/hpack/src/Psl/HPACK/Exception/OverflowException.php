@@ -14,6 +14,9 @@ use Throwable;
  */
 class OverflowException extends Exception\OverflowException implements ExceptionInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     protected function __construct(string $message, null|Throwable $previous = null)
     {
         parent::__construct($message, 0, $previous);

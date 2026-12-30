@@ -49,6 +49,8 @@ final class EDNSCodec
      *@throws ProtocolException If the OPT record data is malformed.
      *
      * @throws OutOfBoundsException If the option data is truncated.
+     *
+     * @pure
      */
     public static function decodeOptions(string $data): array
     {
@@ -110,6 +112,8 @@ final class EDNSCodec
      * @param list<OptionInterface> $options
      *
      * @throws InvalidArgumentException If an EDNS option cannot be encoded.
+     *
+     * @pure
      */
     public static function encodeOptions(array $options): string
     {

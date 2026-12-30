@@ -36,6 +36,8 @@ final readonly class RestrictedListener implements ListenerInterface
 
     /**
      * @param list<IP\Address|CIDR\Block> $allowedClients
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private ListenerInterface $listener,
@@ -67,12 +69,18 @@ final readonly class RestrictedListener implements ListenerInterface
         }
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function getLocalAddress(): Network\Address
     {
         return $this->listener->getLocalAddress();
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function isClosed(): bool
     {
@@ -85,6 +93,9 @@ final readonly class RestrictedListener implements ListenerInterface
         $this->listener->close();
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     private function isAllowed(Network\StreamInterface $stream): bool
     {
         $peerAddress = $stream->getPeerAddress();

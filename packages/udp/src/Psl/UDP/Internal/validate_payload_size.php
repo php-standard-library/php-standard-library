@@ -21,6 +21,8 @@ const MAX_DATAGRAM_SIZE = 65_507;
  * @internal
  *
  * @throws Network\Exception\InvalidArgumentException If the payload is too large.
+ *
+ * @pure
  */
 function validate_payload_size(string $data): void
 {

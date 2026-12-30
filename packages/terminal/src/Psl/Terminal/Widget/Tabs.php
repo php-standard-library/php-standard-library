@@ -33,8 +33,14 @@ final class Tabs implements WidgetInterface
     /** @var list<ControlSequenceIntroducer> */
     private array $inactiveStyle = [];
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
+    /**
+     * @pure
+     */
     public static function new(): self
     {
         return new self();

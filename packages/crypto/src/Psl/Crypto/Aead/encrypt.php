@@ -18,6 +18,8 @@ use function sodium_crypto_aead_xchacha20poly1305_ietf_encrypt;
  *
  * @throws Exception\RuntimeException If encryption fails or AES-256-GCM is not available.
  *
+ * @pure
+ *
  * @api
  */
 function encrypt(

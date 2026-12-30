@@ -16,6 +16,8 @@ use function strtoupper;
  * @internal
  *
  * @throws Exception\ParsingException If the encoding is unsupported or decoding fails.
+ *
+ * @pure
  */
 function decode_payload(string $encoding, string $text): string
 {

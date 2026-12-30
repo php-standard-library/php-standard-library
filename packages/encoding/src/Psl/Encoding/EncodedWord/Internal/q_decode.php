@@ -16,6 +16,8 @@ use function substr;
  * An "=" that is not followed by two hexadecimal digits is kept as a literal character,
  * following the robustness advice of RFC 2045 §6.7 for the quoted-printable encoding Q is based on.
  *
+ * @pure
+ *
  * @internal
  */
 function q_decode(string $text): string

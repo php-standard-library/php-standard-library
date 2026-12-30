@@ -110,6 +110,8 @@ interface ResultInterface extends Psl\Promise\PromiseInterface
      * @param D $default
      *
      * @return T|D
+     *
+     * @psalm-mutation-free
      */
     public function unwrapOr(mixed $default): mixed;
 

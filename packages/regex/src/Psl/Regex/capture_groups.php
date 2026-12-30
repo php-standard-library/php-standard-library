@@ -14,6 +14,8 @@ use function array_values;
  *
  * @return Type\TypeInterface<array<array-key, string>>
  *
+ * @pure
+ *
  * @api
  */
 function capture_groups(array $groups): Type\TypeInterface

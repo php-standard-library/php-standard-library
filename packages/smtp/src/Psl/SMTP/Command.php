@@ -21,6 +21,8 @@ final readonly class Command implements Stringable
     /**
      * @param non-empty-string $verb The command verb (e.g. "EHLO", "MAIL", "RCPT", "DATA").
      * @param string $argument The command argument, empty if none.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $verb,
@@ -29,6 +31,8 @@ final readonly class Command implements Stringable
 
     /**
      * Serialize to the wire format (without trailing CRLF).
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -39,6 +43,9 @@ final readonly class Command implements Stringable
         return $this->verb . ' ' . $this->argument;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __toString(): string
     {
         return $this->toString();

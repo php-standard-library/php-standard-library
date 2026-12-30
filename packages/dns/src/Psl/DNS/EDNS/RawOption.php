@@ -17,6 +17,8 @@ final readonly class RawOption implements OptionInterface
     /**
      * @param int $code The EDNS0 option code.
      * @param string $data The raw option data bytes.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $code,
@@ -25,6 +27,8 @@ final readonly class RawOption implements OptionInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function toWireFormat(): string
     {

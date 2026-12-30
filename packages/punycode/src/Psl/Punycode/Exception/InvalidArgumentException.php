@@ -15,6 +15,9 @@ use Psl\Exception;
  */
 abstract class InvalidArgumentException extends Exception\InvalidArgumentException implements ExceptionInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     protected function __construct(string $message)
     {
         parent::__construct($message);

@@ -71,6 +71,8 @@ final class SocketPool implements SocketPoolInterface
      *
      * @param null|Duration $idleTimeout How long a checked-in connection stays idle in the pool before it is
      *                                   closed. Defaults to 10 seconds.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         /**
@@ -201,6 +203,9 @@ final class SocketPool implements SocketPoolInterface
         $stream->close();
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function isClosed(): bool
     {
         return $this->closed;

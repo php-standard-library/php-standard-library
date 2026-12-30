@@ -21,6 +21,8 @@ final readonly class Key
     /**
      * @param string|null $char The printable character, or null for non-printable keys.
      * @param string $name The key name (e.g., 'enter', 'backspace', 'ctrl+c', 'a', 'A').
+     *
+     * @psalm-mutation-free
      */
     private function __construct(
         public null|string $char,
@@ -40,6 +42,8 @@ final readonly class Key
      * terminals that send them, such as with the kitty keyboard protocol.
      * A plain space is the printable character " ", and space combined with
      * modifiers other than ctrl keeps that character (e.g. "alt+ ").
+     *
+     * @psalm-mutation-free
      */
     public function is(string $key): bool
     {
@@ -48,6 +52,8 @@ final readonly class Key
 
     /**
      * Create a key event for a printable character.
+     *
+     * @pure
      */
     public static function char(string $char): self
     {
@@ -56,6 +62,8 @@ final readonly class Key
 
     /**
      * Create a key event for a named key (non-printable).
+     *
+     * @pure
      */
     public static function named(string $name): self
     {

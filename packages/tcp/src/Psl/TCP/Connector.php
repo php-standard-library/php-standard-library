@@ -16,6 +16,9 @@ use Psl\Default\DefaultInterface;
  */
 final readonly class Connector implements ConnectorInterface, DefaultInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private ConnectConfiguration $configuration = new ConnectConfiguration(),
     ) {}

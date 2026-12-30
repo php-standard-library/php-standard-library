@@ -55,6 +55,8 @@ final readonly class ShapeType extends Type\Type
 
     /**
      * @psalm-assert-if-true array<Tk, Tv> $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -187,6 +189,7 @@ final readonly class ShapeType extends Type\Type
                     continue;
                 }
 
+                // @mago-expect analysis:impossible-condition - `$type` is another type on each turn of the loop.
                 if ($type->isOptional()) {
                     if ($type instanceof NullishType) {
                         $result[$element] = null;
@@ -250,6 +253,7 @@ final readonly class ShapeType extends Type\Type
                     continue;
                 }
 
+                // @mago-expect analysis:impossible-condition - `$type` is another type on each turn of the loop.
                 if ($type->isOptional()) {
                     if ($type instanceof NullishType) {
                         $result[$element] = null;
@@ -293,6 +297,8 @@ final readonly class ShapeType extends Type\Type
 
     /**
      * Returns a string representation of the shape.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toString(): string
@@ -305,6 +311,9 @@ final readonly class ShapeType extends Type\Type
         return 'array{' . implode(', ', $nodes) . '}';
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     private function getElementName(string|int $element): string
     {
         return is_int($element) ? (string) $element : '\'' . $element . '\'';

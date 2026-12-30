@@ -74,6 +74,8 @@ final class TeeWriteHandle implements BufferedWriteHandleInterface, CloseHandleI
      *
      * @param WriteHandleInterface $first The primary write handle.
      * @param WriteHandleInterface $second The secondary write handle that receives a copy of all data.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly WriteHandleInterface $first,
@@ -198,6 +200,8 @@ final class TeeWriteHandle implements BufferedWriteHandleInterface, CloseHandleI
      * Whether the handle has been closed.
      *
      * @throws void This method never throws.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function isClosed(): bool
@@ -295,6 +299,8 @@ final class TeeWriteHandle implements BufferedWriteHandleInterface, CloseHandleI
     /**
      * The pending bytes to pass to the second handle: the pending string itself when none of it was written yet,
      * which copies nothing, and otherwise at most {@see MAXIMUM_WRITE_CHUNK_SIZE} bytes of it.
+     *
+     * @psalm-mutation-free
      */
     private function pendingSlice(): string
     {
@@ -331,6 +337,8 @@ final class TeeWriteHandle implements BufferedWriteHandleInterface, CloseHandleI
 
     /**
      * @throws Exception\AlreadyClosedException If the handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     private function assertHandleIsOpen(): void
     {

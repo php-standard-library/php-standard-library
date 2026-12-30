@@ -26,6 +26,9 @@ final class StreamEncoder
 
     private bool $hasOutput = false;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly Variant $variant,
         private readonly bool $padding,

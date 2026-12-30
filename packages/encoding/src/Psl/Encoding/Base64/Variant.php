@@ -89,6 +89,8 @@ enum Variant implements DefaultInterface
      * and common choice for general-purpose encoding needs.
      *
      * @return static The `Standard` variant of Base64 encoding.
+     *
+     * @pure
      */
     #[Override]
     public static function default(): static

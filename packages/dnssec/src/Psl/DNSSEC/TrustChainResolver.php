@@ -65,6 +65,8 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
     /**
      * @param ResolverInterface $resolver The DNS resolver used to query for DS and DNSKEY records.
      * @param null|TrustAnchor $trustAnchor The trust anchor to use. Defaults to the IANA root KSKs.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private ResolverInterface $resolver,
@@ -117,6 +119,8 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
      * Build the chain of zones from root to the target zone.
      *
      * @return list<string>
+     *
+     * @pure
      */
     private static function buildZoneChain(string $zone): array
     {
@@ -346,6 +350,8 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
      *
      * @throws DNSInvalidArgumentException If the zone name cannot be encoded to wire format.
      * @throws RuntimeException If the hash computation fails.
+     *
+     * @pure
      */
     private static function matchDsToKey(array $dsRecords, array $dnskeys, string $zone): bool
     {
@@ -515,6 +521,8 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
      *
      * @param list<RecordInterface>|list<DNSKEYRecord> $dnskeys
      * @param list<RecordInterface>                    $rrsigs
+     *
+     * @pure
      */
     private static function enforceRecordLimits(array $dnskeys, array $rrsigs): null|ChainFailure
     {

@@ -115,7 +115,11 @@ final class HeaderChecker
         }
     }
 
-    /** @return array{MediaType, bool} */
+    /**
+     * @return array{MediaType, bool}
+     *
+     * @pure
+     */
     private static function parseMetadata(string $headers, bool $defaultMessage): array
     {
         $headers = preg_replace('/\r\n[ \t]+/', ' ', $headers) ?? $headers;
@@ -135,6 +139,9 @@ final class HeaderChecker
         return [$mediaType, $encoded];
     }
 
+    /**
+     * @pure
+     */
     private static function isEncoded(null|string $encoding): bool
     {
         $encoding = strtolower(trim($encoding ?? ''));
@@ -142,6 +149,9 @@ final class HeaderChecker
         return $encoding === 'base64' || $encoding === 'quoted-printable';
     }
 
+    /**
+     * @pure
+     */
     private static function isEmbeddedMessage(MediaType $mediaType): bool
     {
         return $mediaType->type === 'message' && ($mediaType->subtype === 'rfc822' || $mediaType->subtype === 'global');

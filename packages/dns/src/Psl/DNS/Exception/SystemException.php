@@ -15,6 +15,8 @@ final class SystemException extends RuntimeException
 {
     /**
      * Create an exception for a failed system DNS configuration command.
+     *
+     * @pure
      */
     public static function forCommandFailed(string $program, string $detail, null|Throwable $previous = null): self
     {
@@ -23,6 +25,8 @@ final class SystemException extends RuntimeException
 
     /**
      * Create an exception when no global nameservers are found in the system configuration.
+     *
+     * @pure
      */
     public static function forNoNameservers(): self
     {

@@ -78,6 +78,8 @@ enum ResponseCode: string
 
     /**
      * Whether this response code indicates a successful query.
+     *
+     * @psalm-mutation-free
      */
     public function isSuccess(): bool
     {
@@ -86,6 +88,8 @@ enum ResponseCode: string
 
     /**
      * Whether this response code indicates any error condition.
+     *
+     * @psalm-mutation-free
      */
     public function isError(): bool
     {
@@ -94,6 +98,8 @@ enum ResponseCode: string
 
     /**
      * Whether this response code indicates a server-side error.
+     *
+     * @psalm-mutation-free
      */
     public function isServerError(): bool
     {
@@ -102,6 +108,8 @@ enum ResponseCode: string
 
     /**
      * Whether this response code indicates the domain does not exist.
+     *
+     * @psalm-mutation-free
      */
     public function isNameError(): bool
     {

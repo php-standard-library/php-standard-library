@@ -15,6 +15,8 @@ final readonly class MenuItem
 {
     /**
      * @param list<Span> $spans
+     *
+     * @psalm-mutation-free
      */
     private function __construct(
         public array $spans,
@@ -22,6 +24,8 @@ final readonly class MenuItem
 
     /**
      * Create a menu item from a plain string.
+     *
+     * @pure
      */
     public static function raw(string $content): self
     {
@@ -32,6 +36,8 @@ final readonly class MenuItem
      * Create a menu item from styled spans.
      *
      * @param list<Span> $spans
+     *
+     * @pure
      */
     public static function styled(array $spans): self
     {

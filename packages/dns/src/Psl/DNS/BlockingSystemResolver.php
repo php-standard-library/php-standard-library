@@ -146,6 +146,8 @@ final class BlockingSystemResolver implements ResolverInterface
      * Map a PSL RecordType to a PHP DNS_* constant.
      *
      * @return null|int Null if the record type is not supported by dns_get_record().
+     *
+     * @pure
      */
     private static function toPHPType(RecordType $type): null|int
     {
@@ -175,6 +177,8 @@ final class BlockingSystemResolver implements ResolverInterface
      * @param array{host?: string, type?: string, ttl?: int, ip: non-empty-string, ipv6: non-empty-string, ...<string, mixed>} $raw A single entry from dns_get_record().
      *
      * @return null|RecordInterface Null if the record type is unsupported.
+     *
+     * @pure
      */
     private static function convertRecord(array $raw): null|RecordInterface
     {
@@ -237,6 +241,8 @@ final class BlockingSystemResolver implements ResolverInterface
      * Detect the PSL RecordType from the 'type' string in dns_get_record() output.
      *
      * @return null|RecordType Null if the type string is not recognized.
+     *
+     * @pure
      */
     private static function detectRecordType(string $typeString): null|RecordType
     {

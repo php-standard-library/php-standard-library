@@ -18,6 +18,8 @@ use function preg_replace;
  *
  * @param null|string $native The warning message emitted by stream_socket_enable_crypto(), if any.
  *
+ * @pure
+ *
  * @internal
  *
  * @codeCoverageIgnore

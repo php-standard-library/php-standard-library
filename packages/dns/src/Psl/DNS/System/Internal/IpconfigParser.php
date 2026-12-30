@@ -64,6 +64,8 @@ final class IpconfigParser
 
     /**
      * @param string $output Raw output of `ipconfig /all`.
+     *
+     * @pure
      */
     public static function parse(string $output): Settings
     {
@@ -97,6 +99,8 @@ final class IpconfigParser
 
     /**
      * @return list<string>
+     *
+     * @pure
      */
     private static function extractSearchList(string $output): array
     {
@@ -135,6 +139,8 @@ final class IpconfigParser
 
     /**
      * @return list<string>
+     *
+     * @pure
      */
     private static function splitAdapterBlocks(string $output): array
     {
@@ -157,6 +163,8 @@ final class IpconfigParser
 
     /**
      * Check whether the adapter block reports a disconnected media state.
+     *
+     * @pure
      */
     private static function isDisconnected(string $block): bool
     {
@@ -165,6 +173,8 @@ final class IpconfigParser
 
     /**
      * @return list<non-empty-string>
+     *
+     * @pure
      */
     private static function extractDnsServers(string $block): array
     {
@@ -209,6 +219,8 @@ final class IpconfigParser
 
     /**
      * Extract the connection-specific DNS suffix from an adapter block.
+     *
+     * @pure
      */
     private static function extractConnectionSuffix(string $block): null|string
     {
@@ -227,6 +239,8 @@ final class IpconfigParser
      * Check whether the given value looks like an IPv4 or IPv6 address.
      *
      * @psalm-assert =non-empty-string $value
+     *
+     * @pure
      */
     private static function isIpAddress(string $value): bool
     {

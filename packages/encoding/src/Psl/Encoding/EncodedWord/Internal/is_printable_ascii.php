@@ -10,6 +10,8 @@ use function strlen;
 /**
  * Check whether the given text contains only printable ASCII characters (0x20-0x7E).
  *
+ * @pure
+ *
  * @internal
  */
 function is_printable_ascii(string $text): bool

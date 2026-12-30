@@ -27,6 +27,8 @@ final readonly class GoAwayReceived implements EventInterface
      * @param int<0, max> $lastStreamId The highest stream ID the peer will process.
      * @param ErrorCode $errorCode The reason for the shutdown.
      * @param string $debugData Optional diagnostic data (opaque to the protocol).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $lastStreamId,

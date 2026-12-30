@@ -36,6 +36,8 @@ final readonly class ProtectedPropertyNameOfType extends Type
 
     /**
      * @psalm-assert-if-true non-empty-string $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -57,6 +59,8 @@ final readonly class ProtectedPropertyNameOfType extends Type
      * @throws CoercionException
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function coerce(mixed $value): string
@@ -84,6 +88,8 @@ final readonly class ProtectedPropertyNameOfType extends Type
      * @return non-empty-string
      *
      * @psalm-assert non-empty-string $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function assert(mixed $value): string
@@ -105,6 +111,9 @@ final readonly class ProtectedPropertyNameOfType extends Type
         return $value;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

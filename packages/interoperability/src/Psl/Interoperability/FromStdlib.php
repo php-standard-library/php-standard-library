@@ -13,6 +13,8 @@ interface FromStdlib
 {
     /**
      * @param T $value
+     *
+     * @pure
      */
     public static function fromStdlib(mixed $value): static;
 }

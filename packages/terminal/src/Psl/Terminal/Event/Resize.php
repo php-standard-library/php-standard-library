@@ -16,6 +16,8 @@ final readonly class Resize
     /**
      * @param positive-int $width
      * @param positive-int $height
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $width,

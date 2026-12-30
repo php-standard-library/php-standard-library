@@ -19,6 +19,9 @@ final class FailedExecutionException extends RuntimeException
     private string $stdoutContent;
     private string $stderrContent;
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(string $command, string $stdoutContent, string $stderrContent, int $code)
     {
         $message = sprintf(<<<MESSAGE

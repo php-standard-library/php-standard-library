@@ -53,6 +53,8 @@ final readonly class ContentDisposition implements Stringable
      * @param string $type The disposition type (e.g. "inline", "attachment").
      *
      * @throws ContentDispositionParsingException If the type is empty or contains invalid characters.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(string $type, null|Parameters $parameters = null)
     {
@@ -76,6 +78,8 @@ final readonly class ContentDisposition implements Stringable
      * Inline disposition indicates the content should be displayed as part of the message.
      *
      * @throws Exception\InvalidMediaTypeComponentException If the "filename" parameter name fails validation.
+     *
+     * @pure
      */
     public static function inline(null|string $filename = null): self
     {
@@ -88,6 +92,8 @@ final readonly class ContentDisposition implements Stringable
      * Attachment disposition indicates the content should be downloaded separately.
      *
      * @throws Exception\InvalidMediaTypeComponentException If the "filename" parameter name fails validation.
+     *
+     * @pure
      */
     public static function attachment(null|string $filename = null): self
     {
@@ -104,6 +110,8 @@ final readonly class ContentDisposition implements Stringable
      *
      * @throws ContentDispositionParsingException If the input is malformed or the disposition type is invalid.
      * @throws Exception\InvalidMediaTypeComponentException If a parameter name is invalid.
+     *
+     * @pure
      */
     public static function parse(string $input): self
     {
@@ -126,6 +134,8 @@ final readonly class ContentDisposition implements Stringable
      *
      * Returns only the basename. Returns null if the parameter is absent,
      * or if the sanitized result is empty or consists only of dots.
+     *
+     * @psalm-mutation-free
      */
     public function filename(): null|string
     {
@@ -147,6 +157,8 @@ final readonly class ContentDisposition implements Stringable
      *
      * This value is NOT sanitized and may contain path traversal sequences.
      * Do not use this for file writes without your own validation.
+     *
+     * @psalm-mutation-free
      */
     public function unsafeFilename(): null|string
     {
@@ -159,6 +171,8 @@ final readonly class ContentDisposition implements Stringable
      * Supports RFC 5322 date format and ISO 8601 format.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc2183#section-2.4
+     *
+     * @psalm-mutation-free
      */
     public function creationDate(): null|DateTimeInterface
     {
@@ -171,6 +185,8 @@ final readonly class ContentDisposition implements Stringable
      * Supports RFC 5322 date format and ISO 8601 format.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc2183#section-2.5
+     *
+     * @psalm-mutation-free
      */
     public function modificationDate(): null|DateTimeInterface
     {
@@ -183,6 +199,8 @@ final readonly class ContentDisposition implements Stringable
      * Supports RFC 5322 date format and ISO 8601 format.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc2183#section-2.6
+     *
+     * @psalm-mutation-free
      */
     public function readDate(): null|DateTimeInterface
     {
@@ -195,6 +213,8 @@ final readonly class ContentDisposition implements Stringable
      * @return int<0, max>|null
      *
      * @link https://datatracker.ietf.org/doc/html/rfc2183#section-2.7
+     *
+     * @psalm-mutation-free
      */
     public function size(): null|int
     {
@@ -211,6 +231,8 @@ final readonly class ContentDisposition implements Stringable
      * Serialize the Content-Disposition to its header value representation.
      *
      * Example: 'attachment; filename="report.pdf"'
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -221,6 +243,8 @@ final readonly class ContentDisposition implements Stringable
      * Serialize the Content-Disposition to its header value representation.
      *
      * @see self::toString()
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {
@@ -229,6 +253,8 @@ final readonly class ContentDisposition implements Stringable
 
     /**
      * Create a Content-Disposition with the given type and optional filename parameter.
+     *
+     * @pure
      */
     private static function create(string $type, null|string $filename): self
     {
@@ -244,6 +270,8 @@ final readonly class ContentDisposition implements Stringable
      *
      * Attempts RFC 5322 date format first, then ISO 8601. Returns null if
      * the value is absent or cannot be parsed by either format.
+     *
+     * @psalm-mutation-free
      */
     private static function parseDate(null|string $value): null|DateTimeInterface
     {

@@ -24,6 +24,8 @@ final readonly class IPHost implements HostInterface
 {
     /**
      * @param null|string $zone RFC 6874 zone ID, null for most addresses.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public Address $address,
@@ -38,6 +40,8 @@ final readonly class IPHost implements HostInterface
      * IPv6 with zone: bracketed with percent-encoded zone (e.g. "[fe80::1%25eth0]")
      *
      * @return non-empty-string
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
@@ -54,6 +58,8 @@ final readonly class IPHost implements HostInterface
 
     /**
      * {@inheritDoc}
+     *
+     * @psalm-mutation-free
      */
     public function __toString(): string
     {

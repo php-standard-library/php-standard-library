@@ -63,6 +63,8 @@ final class ResponseBodyHandle implements IO\ReadHandleInterface, IO\CloseHandle
      * @param H2Stream $stream The per-stream state container holding the body buffer.
      * @param H2Multiplexer $multiplexer The multiplexer to unregister from on close.
      * @param positive-int $streamId The HTTP/2 stream ID.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly H2Stream $stream,
@@ -86,6 +88,8 @@ final class ResponseBodyHandle implements IO\ReadHandleInterface, IO\CloseHandle
      * the body has not yet been fully consumed.
      *
      * @return null|FieldMap The trailing headers, or null if none available.
+     *
+     * @psalm-mutation-free
      */
     public function getTrailers(): null|FieldMap
     {
@@ -153,6 +157,8 @@ final class ResponseBodyHandle implements IO\ReadHandleInterface, IO\CloseHandle
 
     /**
      * Whether this handle has been closed.
+     *
+     * @psalm-mutation-free
      */
     public function isClosed(): bool
     {

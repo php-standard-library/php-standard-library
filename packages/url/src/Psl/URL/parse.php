@@ -18,6 +18,8 @@ use Psl\URL\Exception\InvalidURLException;
  *
  * @throws InvalidURLException If the input is not a valid URL.
  *
+ * @pure
+ *
  * @api
  */
 function parse(string $input): URL

@@ -23,6 +23,8 @@ final class ParameterParsingException extends ParsingException
 {
     /**
      * Create an exception for a malformed MIME parameter.
+     *
+     * @pure
      */
     public static function forInvalidParameter(string $input): self
     {

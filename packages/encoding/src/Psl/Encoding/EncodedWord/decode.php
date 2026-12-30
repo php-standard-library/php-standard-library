@@ -26,6 +26,8 @@ use const PREG_SET_ORDER;
  *
  * @link https://datatracker.ietf.org/doc/html/rfc2047
  *
+ * @pure
+ *
  * @api
  */
 function decode(string $input): string

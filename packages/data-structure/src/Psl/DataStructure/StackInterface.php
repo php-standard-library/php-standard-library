@@ -30,6 +30,8 @@ interface StackInterface extends Countable
      * or returns null if this queue is empty.
      *
      * @return null|T
+     *
+     * @psalm-mutation-free
      */
     public function peek(): mixed;
 
@@ -54,6 +56,8 @@ interface StackInterface extends Countable
      * Count the items in the stack.
      *
      * @return int<0, max>
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function count(): int;

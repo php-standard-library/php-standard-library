@@ -15,6 +15,9 @@ use Throwable;
  */
 final class InvalidArgumentException extends Exception\InvalidArgumentException implements ExceptionInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(string $message, null|Throwable $previous = null)
     {
         parent::__construct($message, 0, $previous);
@@ -22,6 +25,8 @@ final class InvalidArgumentException extends Exception\InvalidArgumentException 
 
     /**
      * Create an exception when a DNS label exceeds the 63-octet maximum.
+     *
+     * @pure
      */
     public static function forLabelTooLong(string $label): self
     {
@@ -30,6 +35,8 @@ final class InvalidArgumentException extends Exception\InvalidArgumentException 
 
     /**
      * Create an exception when a DNS label contains a null byte.
+     *
+     * @pure
      */
     public static function forLabelContainsNull(): self
     {
@@ -38,6 +45,8 @@ final class InvalidArgumentException extends Exception\InvalidArgumentException 
 
     /**
      * Create an exception when a DNS name exceeds the 255-octet maximum encoded length.
+     *
+     * @pure
      */
     public static function forNameTooLong(string $name): self
     {
@@ -46,6 +55,8 @@ final class InvalidArgumentException extends Exception\InvalidArgumentException 
 
     /**
      * Create an exception for a DNS name encoding failure.
+     *
+     * @pure
      */
     public static function forEncodingFailure(string $detail, Throwable $previous): self
     {
@@ -54,6 +65,8 @@ final class InvalidArgumentException extends Exception\InvalidArgumentException 
 
     /**
      * Create an exception when a type bitmap length is out of valid range.
+     *
+     * @pure
      */
     public static function forTypeBitmapLength(int $length): self
     {
@@ -62,6 +75,8 @@ final class InvalidArgumentException extends Exception\InvalidArgumentException 
 
     /**
      * Create an exception when a CAA tag length overflows the available data.
+     *
+     * @pure
      */
     public static function forCAATagLengthOverflow(int $tagLength, int $available): self
     {
@@ -70,6 +85,8 @@ final class InvalidArgumentException extends Exception\InvalidArgumentException 
 
     /**
      * Create an exception for an invalid base32hex character.
+     *
+     * @pure
      */
     public static function forInvalidBase32HexCharacter(string $char): self
     {
@@ -78,6 +95,8 @@ final class InvalidArgumentException extends Exception\InvalidArgumentException 
 
     /**
      * Create an exception when encoding an EDNS option fails.
+     *
+     * @pure
      */
     public static function forOptionEncodingFailure(
         string $option,
@@ -89,6 +108,8 @@ final class InvalidArgumentException extends Exception\InvalidArgumentException 
 
     /**
      * Create an exception for a resolution failure TTL outside the RFC 9520 bounds.
+     *
+     * @pure
      */
     public static function forFailureTtl(int $seconds): self
     {

@@ -34,6 +34,8 @@ final readonly class AltSvcFrame implements FrameInterface
      * @param int<0, max> $streamId The stream ID (0 for explicit origin, non-zero for stream's origin).
      * @param string $origin The origin this alternative service applies to (non-empty when streamId is 0).
      * @param string $fieldValue The Alt-Svc field value (e.g. 'h3=":443"; ma=2592000').
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $streamId,
@@ -45,6 +47,8 @@ final readonly class AltSvcFrame implements FrameInterface
 
     /**
      * @throws FrameDecodingException If the payload is malformed.
+     *
+     * @pure
      */
     #[Override]
     public static function fromRaw(RawFrame $frame): static
@@ -71,6 +75,8 @@ final readonly class AltSvcFrame implements FrameInterface
      * Serialize to a RawFrame for wire encoding.
      *
      * Payload: 2-byte origin length + origin + field value.
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function toRaw(): RawFrame

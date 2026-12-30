@@ -34,6 +34,8 @@ final class DSVerifier
      *
      * @throws NameEncodingException If the owner name cannot be encoded to wire format.
      * @throws RuntimeException If the hash computation fails.
+     *
+     * @pure
      */
     public static function verify(DSRecord $ds, DNSKEYRecord $dnskey, string $ownerName): bool
     {

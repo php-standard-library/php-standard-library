@@ -11,6 +11,9 @@ use SensitiveParameter;
  */
 final readonly class KeyPair
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         #[SensitiveParameter]
         public PublicKey $publicKey,

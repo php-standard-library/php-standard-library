@@ -42,6 +42,8 @@ final class Waiter
 
     /**
      * @param Suspension<mixed> $suspension
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private readonly Suspension $suspension,

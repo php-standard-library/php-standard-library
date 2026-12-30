@@ -22,6 +22,8 @@ interface OptionInterface
 
     /**
      * Encode the option data (excluding the code and length header).
+     *
+     * @psalm-mutation-free
      */
     public function toWireFormat(): string;
 }

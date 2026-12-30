@@ -28,6 +28,8 @@ final readonly class DeliveryReport
 
     /**
      * @param list<array{Mailbox, Reply}> $rejectedRecipients
+     *
+     * @psalm-mutation-free
      */
     public function __construct(array $rejectedRecipients = [])
     {
@@ -36,6 +38,8 @@ final readonly class DeliveryReport
 
     /**
      * Whether any recipients were rejected.
+     *
+     * @psalm-mutation-free
      */
     public function hasRejections(): bool
     {

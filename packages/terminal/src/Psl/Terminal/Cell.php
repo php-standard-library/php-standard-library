@@ -20,6 +20,8 @@ final readonly class Cell
     /**
      * @param string $grapheme The grapheme cluster displayed in this cell (usually a single character).
      * @param list<ControlSequenceIntroducer> $style ANSI style sequences (foreground, background, bold, etc.)
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $grapheme = ' ',
@@ -28,6 +30,8 @@ final readonly class Cell
 
     /**
      * Returns true if this cell has the same content and styling as another cell.
+     *
+     * @psalm-mutation-free
      */
     public function equals(self $other): bool
     {
@@ -37,6 +41,8 @@ final readonly class Cell
     /**
      * @param list<ControlSequenceIntroducer> $a
      * @param list<ControlSequenceIntroducer> $b
+     *
+     * @pure
      */
     public static function styleEqual(array $a, array $b): bool
     {

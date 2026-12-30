@@ -35,6 +35,8 @@ readonly class UnionType extends Type\Type
 
     /**
      * @psalm-assert-if-true Tl|Tr $value
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function matches(mixed $value): bool
@@ -100,6 +102,9 @@ readonly class UnionType extends Type\Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function toString(): string
     {

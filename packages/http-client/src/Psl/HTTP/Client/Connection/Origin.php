@@ -38,6 +38,8 @@ final readonly class Origin implements Stringable
      * @param non-empty-string $host The hostname or IP address to connect to.
      * @param int<1, 65535> $port The port number (default port applied if omitted from the URL).
      * @param null|non-empty-string $sniHost The hostname for TLS SNI. Null means use $host.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public string $scheme,
@@ -54,6 +56,8 @@ final readonly class Origin implements Stringable
      * @param URL $url The parsed URL.
      *
      * @return self The origin for connection pooling.
+     *
+     * @pure
      */
     public static function fromUrl(URL $url): self
     {
@@ -65,12 +69,17 @@ final readonly class Origin implements Stringable
 
     /**
      * Return the origin as "scheme://host:port".
+     *
+     * @psalm-mutation-free
      */
     public function toString(): string
     {
         return $this->scheme . '://' . $this->host . ':' . $this->port;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __toString(): string
     {
         return $this->toString();

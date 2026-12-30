@@ -255,6 +255,8 @@ final readonly class Both implements EitherOrBoth
 
     /**
      * @param EitherOrBoth<TLeft, TRight> $other
+     *
+     * @psalm-mutation-free
      */
     public function equals(mixed $other): bool
     {

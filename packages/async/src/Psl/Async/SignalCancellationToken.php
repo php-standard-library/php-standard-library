@@ -28,6 +28,9 @@ final class SignalCancellationToken implements CancellationTokenInterface
      */
     private array $callbacks = [];
 
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct()
     {
         $this->cancellable = true;
@@ -90,6 +93,8 @@ final class SignalCancellationToken implements CancellationTokenInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     public function isCancelled(): bool
     {
@@ -98,6 +103,8 @@ final class SignalCancellationToken implements CancellationTokenInterface
 
     /**
      * @inheritDoc
+     *
+     * @psalm-mutation-free
      */
     public function throwIfCancelled(): void
     {

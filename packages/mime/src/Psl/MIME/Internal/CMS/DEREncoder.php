@@ -32,6 +32,8 @@ final class DEREncoder
      *
      * @param int $tag The ASN.1 tag byte (e.g. 0x30 for SEQUENCE).
      * @param string $content The already-encoded content (the "value" portion).
+     *
+     * @pure
      */
     public static function tag(int $tag, string $content): string
     {
@@ -66,6 +68,8 @@ final class DEREncoder
      * ensuring the value is interpreted as non-negative.
      *
      * @param string $bytes The unsigned integer value as big-endian bytes.
+     *
+     * @pure
      */
     public static function integer(string $bytes): string
     {
@@ -88,6 +92,8 @@ final class DEREncoder
 
     /**
      * Encode an ASN.1 SEQUENCE (tag 0x30, constructed) per X.690 section 8.9.
+     *
+     * @pure
      */
     public static function sequence(string $content): string
     {
@@ -96,6 +102,8 @@ final class DEREncoder
 
     /**
      * Encode an ASN.1 SET (tag 0x31, constructed) per X.690 section 8.11.
+     *
+     * @pure
      */
     public static function set(string $content): string
     {
@@ -104,6 +112,8 @@ final class DEREncoder
 
     /**
      * Encode an ASN.1 OCTET STRING (tag 0x04) per X.690 section 8.7.
+     *
+     * @pure
      */
     public static function octetString(string $content): string
     {
@@ -114,6 +124,8 @@ final class DEREncoder
      * Encode an ASN.1 OBJECT IDENTIFIER (tag 0x06) from pre-encoded OID bytes.
      *
      * @param string $oidBytes Raw OID value bytes (e.g. from {@see OID} constants).
+     *
+     * @pure
      */
     public static function objectIdentifier(string $oidBytes): string
     {
@@ -124,6 +136,8 @@ final class DEREncoder
      * Encode an ASN.1 BIT STRING (tag 0x03) per X.690 section 8.6.
      *
      * Prepends a 0x00 unused-bits byte, indicating all bits in the content are significant.
+     *
+     * @pure
      */
     public static function bitString(string $content): string
     {
@@ -136,6 +150,8 @@ final class DEREncoder
      * @param int $num The context tag number (0-30).
      * @param string $content The encoded content.
      * @param bool $constructed Whether the tag is constructed (true) or primitive (false).
+     *
+     * @pure
      */
     public static function contextTag(int $num, string $content, bool $constructed = true): string
     {
@@ -149,6 +165,8 @@ final class DEREncoder
 
     /**
      * Encode an ASN.1 PrintableString (tag 0x13) per X.690 section 8.21.
+     *
+     * @pure
      */
     public static function printableString(string $content): string
     {
@@ -157,6 +175,8 @@ final class DEREncoder
 
     /**
      * Encode an ASN.1 UTF8String (tag 0x0C) per X.690 section 8.21.
+     *
+     * @pure
      */
     public static function utf8String(string $content): string
     {
@@ -167,6 +187,8 @@ final class DEREncoder
      * Encode an ASN.1 UTCTime (tag 0x17) per X.690 section 8.23.
      *
      * @param string $content Time string in the format "YYMMDDhhmmssZ".
+     *
+     * @pure
      */
     public static function utcTime(string $content): string
     {
@@ -175,6 +197,8 @@ final class DEREncoder
 
     /**
      * Encode an ASN.1 NULL value (tag 0x05, length 0x00) per X.690 section 8.8.
+     *
+     * @pure
      */
     public static function null(): string
     {
@@ -185,6 +209,8 @@ final class DEREncoder
      * Encode an ASN.1 BOOLEAN (tag 0x01) per X.690 section 8.2.
      *
      * DER uses 0xFF for true and 0x00 for false.
+     *
+     * @pure
      */
     public static function boolean(bool $value): string
     {
@@ -198,6 +224,8 @@ final class DEREncoder
      *
      * @param string $der Raw DER-encoded data.
      * @param string $label The PEM label (e.g. "CERTIFICATE", "CMS", "PRIVATE KEY").
+     *
+     * @pure
      */
     public static function pemEncode(string $der, string $label): string
     {
@@ -212,6 +240,8 @@ final class DEREncoder
      *
      * Strips BEGIN/END markers and base64-decodes the content.
      * Returns an empty string if decoding fails.
+     *
+     * @pure
      */
     public static function pemDecode(string $pem): string
     {

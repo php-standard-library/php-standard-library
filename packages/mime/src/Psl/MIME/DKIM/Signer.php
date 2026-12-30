@@ -71,6 +71,8 @@ final readonly class Signer implements SignerInterface
      * @param SigningConfiguration $configuration The signing parameters (domain, selector, algorithm, etc.).
      * @param null|string $passphrase Passphrase to decrypt the RSA private key, or null if unencrypted.
      *                                Ignored for Ed25519 keys.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         private string $privateKey,
@@ -210,6 +212,8 @@ final readonly class Signer implements SignerInterface
      * CRLF otherwise.
      *
      * @return non-empty-string
+     *
+     * @pure
      */
     private static function lineEnding(string $message): string
     {
@@ -232,6 +236,8 @@ final readonly class Signer implements SignerInterface
      * @param list<string> $words
      *
      * @link https://datatracker.ietf.org/doc/html/rfc5322#section-2.1.1
+     *
+     * @pure
      */
     private static function foldWords(string $name, array $words): string
     {
@@ -260,6 +266,8 @@ final readonly class Signer implements SignerInterface
      * Returns the body and the separator as empty if no separator is found.
      *
      * @return array{string, string, string} [headers, body, separator]
+     *
+     * @pure
      */
     private static function splitMessage(string $message): array
     {
@@ -281,6 +289,8 @@ final readonly class Signer implements SignerInterface
      * them to the preceding header's raw line with CRLF.
      *
      * @return list<array{string, string}> List of [name, raw-line] pairs.
+     *
+     * @pure
      */
     private static function parseHeaders(string $rawHeaders): array
     {
@@ -320,6 +330,8 @@ final readonly class Signer implements SignerInterface
      * unfolds continuation lines, collapses whitespace, and removes whitespace around the colon.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc6376#section-3.4.2
+     *
+     * @pure
      */
     private static function canonicalizeHeader(string $name, string $rawLine, Canonicalization $mode): string
     {
@@ -347,6 +359,8 @@ final readonly class Signer implements SignerInterface
      * @param int<0, max> $maxLength 0 = no limit.
      *
      * @return array{string, int<0, max>, bool} [binaryHash, bodyLength, truncated]
+     *
+     * @pure
      */
     private static function hashBody(string $body, Canonicalization $mode, int $maxLength): array
     {
@@ -373,6 +387,8 @@ final readonly class Signer implements SignerInterface
      *
      * @link https://datatracker.ietf.org/doc/html/rfc6376#section-3.4.3
      * @link https://datatracker.ietf.org/doc/html/rfc6376#section-3.4.4
+     *
+     * @pure
      */
     private static function canonicalizeBody(string $body, Canonicalization $mode): string
     {
@@ -461,6 +477,8 @@ final readonly class Signer implements SignerInterface
      * using the base64-decoded secret key.
      *
      * @throws DKIMException If the key is invalid or has an incorrect length.
+     *
+     * @psalm-mutation-free
      */
     private function signEd25519(string $data): string
     {

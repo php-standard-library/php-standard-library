@@ -29,6 +29,8 @@ final readonly class Response
      * @param bool $recursionAvailable Whether the server supports recursive queries.
      * @param bool $authenticatedData Whether the response data was DNSSEC-validated (AD flag).
      * @param bool $checkingDisabled Whether DNSSEC checking was disabled (CD flag).
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public int $id,
@@ -51,6 +53,8 @@ final readonly class Response
      * @param class-string<T> $type The record class to filter by.
      *
      * @return list<T>
+     *
+     * @psalm-mutation-free
      */
     public function getAnswerRecords(string $type): array
     {
@@ -66,6 +70,8 @@ final readonly class Response
      * @param class-string<T> $type The record class to search for.
      *
      * @return null|T
+     *
+     * @psalm-mutation-free
      */
     public function getFirstAnswerRecord(string $type): null|RecordInterface
     {
@@ -86,6 +92,8 @@ final readonly class Response
      * @param class-string<T> $type The record class to filter by.
      *
      * @return list<T>
+     *
+     * @psalm-mutation-free
      */
     public function getAuthorityRecords(string $type): array
     {
@@ -101,6 +109,8 @@ final readonly class Response
      * @param class-string<T> $type The record class to filter by.
      *
      * @return list<T>
+     *
+     * @psalm-mutation-free
      */
     public function getAdditionalRecords(string $type): array
     {

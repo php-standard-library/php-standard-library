@@ -17,6 +17,9 @@ final class BrokenTrustChainException extends RuntimeException
      */
     public readonly string $failure;
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(string $message, string $failure)
     {
         $this->failure = $failure;
@@ -25,6 +28,8 @@ final class BrokenTrustChainException extends RuntimeException
 
     /**
      * Create an exception for a DNSSEC chain of trust validation failure.
+     *
+     * @pure
      */
     public static function forValidationFailure(string $failure): self
     {

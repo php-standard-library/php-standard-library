@@ -26,6 +26,8 @@ final class SVCBRecord implements RecordInterface
      * @param int $priority The SvcPriority (0 = alias mode, >0 = service mode).
      * @param string $target The TargetName for this service binding.
      * @param array<int, string> $params The SvcParams as key ID to raw value bytes.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public readonly string $name,

@@ -39,6 +39,8 @@ final readonly class Failure implements ResultInterface
      * Since this is a failed result wrapper, this always throws the `Throwable` thrown during the operation.
      *
      * @throws Throwable
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function getResult(): never
@@ -54,6 +56,8 @@ final readonly class Failure implements ResultInterface
      * @param D $default
      *
      * @return D
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function unwrapOr(mixed $default): mixed
@@ -136,6 +140,8 @@ final readonly class Failure implements ResultInterface
      * @param Closure(T): Ts $success
      *
      * @return Failure<Ts, Te>
+     *
+     * @psalm-mutation-free
      */
     #[Override]
     public function map(Closure $success): Failure

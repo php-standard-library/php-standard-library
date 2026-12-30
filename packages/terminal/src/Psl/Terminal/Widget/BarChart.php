@@ -39,8 +39,14 @@ final class BarChart implements WidgetInterface
     /** @var list<ControlSequenceIntroducer> */
     private array $labelStyle = [];
 
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct() {}
 
+    /**
+     * @pure
+     */
     public static function new(): self
     {
         return new self();

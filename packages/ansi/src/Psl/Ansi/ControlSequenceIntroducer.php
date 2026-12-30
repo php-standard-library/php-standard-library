@@ -11,6 +11,9 @@ namespace Psl\Ansi;
  */
 final readonly class ControlSequenceIntroducer implements CommandInterface
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         public string $parameters,
         public ControlSequenceIntroducerKind $kind,

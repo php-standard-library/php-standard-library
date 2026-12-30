@@ -49,6 +49,8 @@ final readonly class IDNA
      * @throws InvalidIRIException If a label is invalid per IDNA rules.
      *
      * @return non-empty-string
+     *
+     * @pure
      */
     public static function toASCII(string $domain): string
     {
@@ -89,6 +91,8 @@ final readonly class IDNA
      * @throws Punycode\Exception\EncodingException If Punycode decoding fails.
      *
      * @return non-empty-string
+     *
+     * @pure
      */
     public static function toUnicode(string $domain): string
     {
@@ -114,6 +118,8 @@ final readonly class IDNA
      * @link https://datatracker.ietf.org/doc/html/rfc5892
      *
      * @throws InvalidIRIException If the label contains invalid characters.
+     *
+     * @pure
      */
     private static function validateLabel(string $label): void
     {

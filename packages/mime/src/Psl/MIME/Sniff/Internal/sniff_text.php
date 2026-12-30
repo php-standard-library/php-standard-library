@@ -29,6 +29,8 @@ use function substr;
  * - `text/x-script` - content starting with a shebang (`#!`)
  * - `text/plain` - fallback for all other non-binary content
  *
+ * @pure
+ *
  * @internal
  */
 function sniff_text(string $content): null|string

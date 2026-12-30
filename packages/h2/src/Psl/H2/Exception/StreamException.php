@@ -17,6 +17,9 @@ use Psl\H2\ErrorCode;
  */
 final class StreamException extends RuntimeException
 {
+    /**
+     * @psalm-mutation-free
+     */
     private function __construct(
         string $message,
         public readonly int $streamId,
@@ -27,6 +30,8 @@ final class StreamException extends RuntimeException
 
     /**
      * Create a stream error for an invalid frame size (RFC 9113 Section 6.3).
+     *
+     * @pure
      */
     public static function forFrameSizeError(int $streamId, int $expected, int $actual): self
     {
@@ -39,6 +44,8 @@ final class StreamException extends RuntimeException
 
     /**
      * Create a stream error for malformed HTTP fields (RFC 9113 §8.1.1).
+     *
+     * @pure
      */
     public static function forMalformedMessage(int $streamId, string $detail): self
     {
@@ -55,6 +62,8 @@ final class StreamException extends RuntimeException
      * @param int $streamId The stream that is in the wrong state.
      * @param string $expected The state the stream was expected to be in.
      * @param string $actual The state the stream is actually in.
+     *
+     * @pure
      */
     public static function forInvalidState(
         int $streamId,
@@ -76,6 +85,8 @@ final class StreamException extends RuntimeException
      * @param int $streamId The stream whose window would overflow.
      * @param int $window The current send window.
      * @param int $increment The received increment.
+     *
+     * @pure
      */
     public static function forWindowOverflow(int $streamId, int $window, int $increment): self
     {
@@ -91,6 +102,8 @@ final class StreamException extends RuntimeException
      * stream that has already been fully closed.
      *
      * @param int $streamId The closed stream identifier.
+     *
+     * @pure
      */
     public static function forStreamClosed(int $streamId): self
     {
@@ -105,6 +118,8 @@ final class StreamException extends RuntimeException
      * be safely retried on a new stream.
      *
      * @param int $streamId The refused stream identifier.
+     *
+     * @pure
      */
     public static function forStreamRefused(int $streamId): self
     {
@@ -117,6 +132,8 @@ final class StreamException extends RuntimeException
      *
      * @param int $streamId The reset stream identifier.
      * @param int $errorCode The HTTP/2 error code received in the RST_STREAM frame.
+     *
+     * @pure
      */
     public static function forStreamReset(int $streamId, int $errorCode): self
     {
@@ -135,6 +152,8 @@ final class StreamException extends RuntimeException
      * @param int $streamId The stream identifier.
      * @param int $declared The content-length declared in the HEADERS frame.
      * @param int $actual The actual total bytes received.
+     *
+     * @pure
      */
     public static function forContentLengthMismatch(int $streamId, int $declared, int $actual): self
     {
@@ -156,6 +175,8 @@ final class StreamException extends RuntimeException
      *
      * @param int $streamId The stream identifier.
      * @param string $value The malformed content-length value.
+     *
+     * @pure
      */
     public static function forMalformedContentLength(int $streamId, string $value): self
     {
@@ -169,6 +190,8 @@ final class StreamException extends RuntimeException
      * @param int $streamId The stream identifier.
      * @param string $first The first content-length value seen.
      * @param string $second The conflicting value that followed it.
+     *
+     * @pure
      */
     public static function forConflictingContentLength(int $streamId, string $first, string $second): self
     {

@@ -120,6 +120,8 @@ final class Parser implements ParserInterface
      *                                   claim before its body starts streaming.
      *
      * @throws MultiPartException If the boundary is empty or exceeds 70 characters.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         string $boundary,
@@ -213,6 +215,8 @@ final class Parser implements ParserInterface
      * appending their content to the preceding header value.
      *
      * @return list<array{string, string}>
+     *
+     * @pure
      */
     private static function parseHeaders(string $headerSection): array
     {
@@ -273,6 +277,8 @@ final class Parser implements ParserInterface
      * For base64 and quoted-printable encodings, wraps the part body in the
      * corresponding decoding read handle and removes the Content-Transfer-Encoding
      * header. For 7bit, 8bit, binary, or absent encoding, returns the part unchanged.
+     *
+     * @psalm-mutation-free
      */
     private function decodePart(PartInterface $part): PartInterface
     {
@@ -405,6 +411,8 @@ final class Parser implements ParserInterface
      *                                                     the offset right after the delimiter.
      *                                                     Otherwise, the number of leading bytes
      *                                                     that are content for certain.
+     *
+     * @pure
      */
     private static function findDelimiter(string $buffer, string $delimiter, bool $lineStart, bool $eof): array|int
     {
@@ -447,6 +455,8 @@ final class Parser implements ParserInterface
      * @param non-empty-string $prefix
      *
      * @return null|positive-int
+     *
+     * @pure
      */
     private static function findLineStartingWith(string $buffer, string $prefix, int $offset): null|int
     {
@@ -460,6 +470,8 @@ final class Parser implements ParserInterface
      * "--" (the close delimiter), or transport padding (spaces and tabs) and a line break.
      *
      * @return null|bool Null when the buffer ends before this can be decided.
+     *
+     * @pure
      */
     private static function isDelimiterLine(string $buffer, int $offset, bool $eof): null|bool
     {

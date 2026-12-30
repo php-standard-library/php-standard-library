@@ -102,6 +102,8 @@ final readonly class ConnectionMetadata
      * @param Network\Address $localAddress The local socket address (IP and ephemeral port) assigned by the operating system.
      * @param Network\Address $peerAddress The resolved remote address (IP and port) of the connected peer.
      * @param null|TLS\ConnectionState $tlsState The negotiated TLS session state, or {@see null} for plaintext connections.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         Network\Address $localAddress,

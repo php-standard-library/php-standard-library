@@ -20,6 +20,8 @@ final class EntropyException extends RuntimeException
 {
     /**
      * Create an exception wrapping a CSPRNG failure that prevented random byte generation.
+     *
+     * @pure
      */
     public static function forInsufficientEntropy(Throwable $previous): self
     {

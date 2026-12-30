@@ -17,6 +17,8 @@ final readonly class TrustChainResult
      * @param TrustChainStatus $status The validation outcome for the zone.
      * @param list<DNSKEYRecord> $keys The validated DNSKEY records. Non-empty only when status is Secure.
      * @param null|ChainFailure $failure The reason for failure. Non-null only when status is Bogus.
+     *
+     * @psalm-mutation-free
      */
     public function __construct(
         public TrustChainStatus $status,

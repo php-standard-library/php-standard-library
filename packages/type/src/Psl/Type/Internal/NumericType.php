@@ -18,6 +18,9 @@ use function is_numeric;
  */
 final readonly class NumericType extends Type
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function matches(mixed $value): bool
     {
         return is_numeric($value);
@@ -36,7 +39,11 @@ final readonly class NumericType extends Type
         throw CoercionException::withValue($value, $this->toString());
     }
 
-    /** @return numeric */
+    /**
+     * @return numeric
+     *
+     * @psalm-mutation-free
+     */
     public function assert(mixed $value): mixed
     {
         if (is_numeric($value)) {
@@ -46,6 +53,9 @@ final readonly class NumericType extends Type
         throw AssertException::withValue($value, $this->toString());
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     public function toString(): string
     {
         return 'numeric';
