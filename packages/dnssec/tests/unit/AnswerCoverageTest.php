@@ -7,7 +7,7 @@ namespace Psl\DNSSEC\Tests\Unit;
 use PHPUnit\Framework\TestCase;
 use Psl\DateTime\Duration;
 use Psl\DNS\DNSSEC\Algorithm;
-use Psl\DNS\Exception\InvalidArgumentException;
+use Psl\DNS\Exception\ProtocolException;
 use Psl\DNS\Internal\Encoder;
 use Psl\DNS\Record\ARecord;
 use Psl\DNS\Record\CNAMERecord;
@@ -190,7 +190,7 @@ final class AnswerCoverageTest extends TestCase
         [$signature, $key] = self::sign($dname, 'example');
         $resolver = $this->resolver([$dname, $signature], [$key]);
 
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(ProtocolException::class);
         $resolver->query(str_repeat('d', 63) . '.example', RecordType::A);
     }
 

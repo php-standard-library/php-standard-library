@@ -11,6 +11,7 @@ use Psl\DNS\Exception\InvalidArgumentException;
 use Psl\DNS\Exception\ProtocolException;
 use Psl\DNS\Exception\RuntimeException;
 use Psl\DNS\Internal\DNSName;
+use Psl\DNS\Internal\Encoder;
 use Psl\DNS\Record\DNSKEYRecord;
 use Psl\DNS\Record\NSEC3Record;
 use Psl\DNS\Record\RecordInterface;
@@ -76,7 +77,7 @@ final readonly class SecureResolver implements ResolverInterface
      *
      * @throws RuntimeException If a DNS query fails due to a transport error.
      * @throws InvalidArgumentException If the query name or options are invalid.
-     * @throws ProtocolException If a response is malformed or violates the DNS protocol.
+     * @throws ProtocolException If a response is malformed, violates the DNS protocol, or holds a name that cannot be encoded.
      * @throws BrokenTrustChainException If the DNSSEC chain of trust validation fails for the zone.
      * @throws InvalidProofException If required RRSIG, NSEC, or NSEC3 proof records are missing or invalid.
      * @throws UnsignedResponseException If a signed response is expected but the response is unsigned.
@@ -90,11 +91,16 @@ final readonly class SecureResolver implements ResolverInterface
     ): Response {
         $response = $this->resolver->query($name, $type, $cancellation, $ednsOptions);
 
-        if ($response->answers === []) {
-            return $this->validateNegativeResponse($response, $name, $type, $cancellation);
-        }
+        try {
+            return $response->answers === []
+                ? $this->validateNegativeResponse($response, $name, $type, $cancellation)
+                : $this->validateResponse($response, $name, $type, $cancellation);
+        } catch (InvalidArgumentException $e) {
+            // This throws again when the query name is at fault. Otherwise the name comes from the response.
+            Encoder::encodeName($name);
 
-        return $this->validateResponse($response, $name, $type, $cancellation);
+            throw ProtocolException::forDecodingFailure(rtrim($e->getMessage(), '.'), $e);
+        }
     }
 
     /**
