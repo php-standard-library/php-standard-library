@@ -2,6 +2,10 @@
 
 ## 6.4.5
 
+### security
+
+- fix(dnssec): reject an NSEC, NSEC3, SOA or DS record used as a proof when its signature is that of a wildcard; the signed NSEC record of `*.example` could be replayed under the name of an existing host, so `SecureResolver` accepted a forged "no such record" answer as authenticated
+
 ### type system
 
 - mark the functions and static methods without side effects as `@pure`, and the methods and constructors without side effects as `@psalm-mutation-free`, across the packages, so Mago accepts them in conditions when `allow-side-effects-in-conditions` is `false`, as in `if ($address->isGlobalUnicast())`. What reads the file system, a process, the clock or a random source, or runs a closure or iterates an iterable that you pass, stays unmarked, except `Type\TypeInterface::matches()`, which can still iterate a `Traversable`.

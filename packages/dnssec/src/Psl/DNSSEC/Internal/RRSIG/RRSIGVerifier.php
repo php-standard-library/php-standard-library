@@ -51,6 +51,8 @@ use function strlen;
 use function strtolower;
 use function substr_count;
 
+use const ARRAY_FILTER_USE_BOTH;
+
 /**
  * Verifies an RRSIG signature over an RRset per RFC 4034 Section 3.1.8.
  *
@@ -122,6 +124,28 @@ final class RRSIGVerifier
         $name = rtrim(strtolower($name), '.');
 
         return $signer === '' || $name === $signer || str_ends_with($name, '.' . $signer);
+    }
+
+    /**
+     * Check whether the signature covers a wildcard that the owner was expanded from, and not the owner itself.
+     *
+     * Such a signature is valid for every name below the wildcard's parent, so it says nothing about this owner
+     * without a proof that the name does not exist (RFC 4035 section 5.3.4).
+     *
+     * @pure
+     */
+    public static function isWildcardExpansion(RRSIGRecord $rrsig): bool
+    {
+        $labels = explode('.', rtrim($rrsig->name, '.'));
+
+        // The label count of a signature leaves out the root and a leading `*` (RFC 4034 section 3.1.3).
+        return (
+            $rrsig->labels < count(array_filter(
+                $labels,
+                static fn(string $label, int $index): bool => $label !== '' && ($index !== 0 || $label !== '*'),
+                ARRAY_FILTER_USE_BOTH,
+            ))
+        );
     }
 
     /**

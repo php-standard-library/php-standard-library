@@ -184,6 +184,61 @@ final class WildcardProofTest extends TestCase
         $resolver->query('www.branch.example', RecordType::A);
     }
 
+    /**
+     * With one label, the signature covers `*.example`, so an attacker can copy it from the wildcard's own record.
+     */
+    public function testReplayedWildcardNsecCannotDenyAType(): void
+    {
+        $pair = sodium_crypto_sign_keypair();
+        $key = self::key('example', $pair);
+        $replayed = new NSECRecord('host.example', Duration::seconds(300), 'z.example', [RecordType::A]);
+        $resolver = $this->resolver([], [$replayed, self::sign($replayed, $key, $pair, 1)], [$key]);
+
+        $this->expectException(SignatureFailedException::class);
+        $resolver->query('host.example', RecordType::AAAA);
+    }
+
+    public function testReplayedWildcardNsecCannotProveExpansion(): void
+    {
+        $pair = sodium_crypto_sign_keypair();
+        $key = self::key('example', $pair);
+        $answer = new ARecord('www.branch.example', Duration::seconds(300), Address::v4('192.0.2.1'));
+        $replayed = new NSECRecord('a.example', Duration::seconds(300), 'z.example', [RecordType::A]);
+        $resolver = $this->resolver(
+            [$answer, self::sign($answer, $key, $pair, 1)],
+            [$replayed, self::sign($replayed, $key, $pair, 1)],
+            [$key],
+        );
+
+        $this->expectException(InvalidProofException::class);
+        $resolver->query($answer->name, RecordType::A);
+    }
+
+    public function testNsecOfTheWildcardItselfIsStillAProof(): void
+    {
+        $pair = sodium_crypto_sign_keypair();
+        $key = self::key('example', $pair);
+        $proof = new NSECRecord('*.example', Duration::seconds(300), 'z.example', [RecordType::A]);
+        $resolver = $this->resolver([], [$proof, self::sign($proof, $key, $pair, 1)], [$key]);
+
+        static::assertTrue($resolver->query($proof->name, RecordType::AAAA)->authenticatedData);
+    }
+
+    public function testNsecAnswerCanComeFromAWildcard(): void
+    {
+        $pair = sodium_crypto_sign_keypair();
+        $key = self::key('example', $pair);
+        $answer = new NSECRecord('host.example', Duration::seconds(300), 'z.example', [RecordType::A]);
+        $proof = new NSECRecord('a.example', Duration::seconds(300), 'z.example', []);
+        $resolver = $this->resolver(
+            [$answer, self::sign($answer, $key, $pair, 1)],
+            [$proof, self::sign($proof, $key, $pair)],
+            [$key],
+        );
+
+        static::assertTrue($resolver->query($answer->name, RecordType::NSEC)->authenticatedData);
+    }
+
     /** @param list<RecordInterface> $proofs */
     private function wildcard(array $proofs, int $labels = 1): SecureResolver
     {

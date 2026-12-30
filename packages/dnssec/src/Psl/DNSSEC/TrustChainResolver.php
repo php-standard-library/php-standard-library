@@ -446,7 +446,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
     }
 
     /**
-     * Require a valid RRSIG for every RRset.
+     * Require a valid RRSIG for every RRset, made for its owner and not for a wildcard.
      *
      * @param list<RecordInterface> $answers
      * @param list<RecordInterface> $rrsigs
@@ -484,6 +484,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
                 if (
                     !$rrsig instanceof RRSIGRecord
                     || $rrsig->typeCovered !== $rrset[0]->kind
+                    || RRSIGVerifier::isWildcardExpansion($rrsig)
                     || rtrim(strtolower($rrsig->name), '.') !== rtrim(strtolower($rrset[0]->name), '.')
                 ) {
                     continue;

@@ -293,6 +293,35 @@ final class TrustChainRrsetCoverageTest extends TestCase
         static::assertSame(ChainFailure::SignatureVerificationFailed, $result->failure);
     }
 
+    /**
+     * With no labels, the signature covers `*`, so an attacker can copy it from the wildcard's own record.
+     */
+    public function testReplayedWildcardNsecCannotProveAnUnsignedDelegation(): void
+    {
+        $rootPair = sodium_crypto_sign_keypair();
+        $root = self::key('.', $rootPair);
+        $replayed = new NSECRecord('example', Duration::seconds(300), 'z', [RecordType::NS]);
+        $signature = self::sign([$replayed], $root, $rootPair, 0);
+        $inner = $this->createStub(ResolverInterface::class);
+        $inner
+            ->method('query')
+            ->willReturnCallback(static fn(string $_name, RecordType $type): Response => match ($type) {
+                RecordType::DNSKEY => new Response(
+                    1,
+                    ResponseCode::NoError,
+                    [$root, self::sign([$root], $root, $rootPair)],
+                    [],
+                    [],
+                ),
+                default => new Response(1, ResponseCode::NoError, [], [$replayed, $signature], []),
+            });
+
+        $result = new TrustChainResolver($inner, new TrustAnchor([self::ds($root)]))->resolve('example');
+
+        static::assertSame(TrustChainStatus::Bogus, $result->status);
+        static::assertSame(ChainFailure::SignatureVerificationFailed, $result->failure);
+    }
+
     private static function junkSignature(
         string $name,
         RecordType $covered,
@@ -342,7 +371,7 @@ final class TrustChainRrsetCoverageTest extends TestCase
     }
 
     /** @param non-empty-list<RecordInterface> $rrset */
-    private static function sign(array $rrset, DNSKEYRecord $key, string $pair): RRSIGRecord
+    private static function sign(array $rrset, DNSKEYRecord $key, string $pair, null|int $labels = null): RRSIGRecord
     {
         $now = time();
         $unsigned = new RRSIGRecord(
@@ -350,7 +379,7 @@ final class TrustChainRrsetCoverageTest extends TestCase
             Duration::seconds(300),
             $rrset[0]->kind,
             Algorithm::ED25519,
-            $rrset[0]->name === '.' ? 0 : substr_count($rrset[0]->name, '.') + 1,
+            $labels ?? ($rrset[0]->name === '.' ? 0 : substr_count($rrset[0]->name, '.') + 1),
             300,
             $now + 3600,
             $now - 3600,

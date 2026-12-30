@@ -35,7 +35,6 @@ use function array_filter;
 use function array_values;
 use function count;
 use function rtrim;
-use function str_starts_with;
 use function strpos;
 use function strtolower;
 use function substr;
@@ -181,11 +180,7 @@ final readonly class SecureResolver implements ResolverInterface
 
             $verified = self::verifyRrsigs($rrset, $signatures, $result->keys);
             foreach ($verified as $signature) {
-                if (
-                    $signature->labels >= self::labelCount($record->name)
-                    || $signature->labels === (self::labelCount($record->name) - 1)
-                    && str_starts_with($record->name, '*.')
-                ) {
+                if (!RRSIGVerifier::isWildcardExpansion($signature)) {
                     continue;
                 }
 
@@ -390,6 +385,12 @@ final readonly class SecureResolver implements ResolverInterface
         if (count($rrsigs) > 8) {
             throw InvalidProofException::forExcessiveRRSIGCount(count($rrsigs));
         }
+
+        // A proof is about its own owner, so a signature copied from a wildcard's record cannot vouch for it.
+        $rrsigs = array_values(array_filter(
+            $rrsigs,
+            static fn(RecordInterface $r): bool => $r instanceof RRSIGRecord && !RRSIGVerifier::isWildcardExpansion($r),
+        ));
 
         $ids = [];
         foreach ($rrsigs as $rrsig) {
