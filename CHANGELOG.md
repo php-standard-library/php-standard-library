@@ -10,6 +10,7 @@
 
 - fix(punycode): read and write UTF-8 in `encode()` and `decode()`, whatever `mb_internal_encoding()` is; with `ISO-8859-1`, `encode('bücher')` returned `bcher-lka2c` in place of `bcher-kva`
 - fix(iri): read an IRI as UTF-8, whatever `mb_internal_encoding()` is; with `ISO-8859-1`, `IRI::toURI()` threw for `https://BÜCHER.example/`, and `parse()` threw for some valid characters
+- fix(uri): count the characters of a template prefix, such as `{word:2}`, in UTF-8, whatever `mb_internal_encoding()` is
 
 ## 6.4.4
 

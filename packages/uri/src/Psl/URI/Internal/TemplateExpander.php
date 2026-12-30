@@ -103,7 +103,7 @@ final class TemplateExpander
                 $stringValue = (string) $value;
                 if ($prefix !== null && $modifier === ':') {
                     /** @var non-negative-int $prefix */
-                    $stringValue = mb_substr($stringValue, 0, $prefix);
+                    $stringValue = mb_substr($stringValue, 0, $prefix, 'UTF-8');
                 }
 
                 $encoded = self::encodeValue($stringValue, $allowReserved);
