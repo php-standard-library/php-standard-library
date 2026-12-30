@@ -183,6 +183,23 @@ final class EncodeDecodeTest extends TestCase
         yield 'Q-encoded' => ['=?X-UNKNOWN?Q?abc?='];
         yield 'B-encoded' => ['=?X-UNKNOWN?B?YWJj?='];
         yield 'between plain text' => ['Re: =?x-made-up-charset?Q?caf=E9?= time'];
+        yield 'automatic detection' => ['=?auto?Q?=83=65?='];
+        yield 'automatic detection, upper case' => ['=?AUTO?Q?=83=65?='];
+        yield 'automatic detection, one letter' => ['=?a?Q?=83=65?='];
+        yield 'automatic detection, two letters' => ['=?AU?Q?=83=65?='];
+        yield 'automatic detection, three letters' => ['=? aut ?Q?=83=65?='];
+        yield 'automatic detection with a language' => ['=?auto*ja?Q?=83=65?='];
+        yield 'automatic detection in spaces' => ['=? auto ?Q?=83=65?='];
+        yield 'automatic detection in quotes' => ['=?" auto "?Q?=83=65?='];
+        yield 'automatic detection before a NUL' => ["=?auto\0?Q?=83=65?="];
+        yield 'list of charsets' => ['=?UTF-8,SJIS?Q?=83=65?='];
+        yield 'HTML entities' => ['=?HTML-ENTITIES?Q?&lt;b&gt;?='];
+        yield 'HTML entities, short name' => ['=?html?Q?&lt;b&gt;?='];
+        yield 'Base64' => ['=?BASE64?Q?PGI+?='];
+        yield 'Quoted-Printable' => ['=?Quoted-Printable?Q?=3D41?='];
+        yield 'Quoted-Printable, short name' => ['=?qprint?Q?=3D41?='];
+        yield 'uuencode' => ['=?uuencode?Q?abc?='];
+        yield 'uuencode, MIME name' => ['=?x-uuencode?Q?abc?='];
     }
 
     /**
@@ -202,6 +219,12 @@ final class EncodeDecodeTest extends TestCase
         yield 'RFC 2231 example' => ['Keith Moore', '=?US-ASCII*EN?Q?Keith_Moore?='];
         yield 'converted charset' => ["caf\u{e9}", '=?ISO-8859-1*fr?Q?caf=E9?='];
         yield 'language with region' => ["caf\u{e9}", '=?utf-8*en-US?B?Y2Fmw6k=?='];
+    }
+
+    public function testDecodeCharsetInSpacesOrQuotes(): void
+    {
+        static::assertSame("\u{30c6}", EncodedWord\decode('=? Shift_JIS ?Q?=83=65?='));
+        static::assertSame("\u{30c6}", EncodedWord\decode('=?"Shift_JIS"?Q?=83=65?='));
     }
 
     public function testDecodeUsAsciiCharset(): void
