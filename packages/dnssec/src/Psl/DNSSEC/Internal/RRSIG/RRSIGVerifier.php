@@ -37,6 +37,7 @@ use Psl\DNSSEC\Internal\SignatureVerifier;
 use Psl\Exception\LogicException;
 
 use function array_filter;
+use function array_map;
 use function array_slice;
 use function array_values;
 use function count;
@@ -52,6 +53,7 @@ use function strtolower;
 use function substr_count;
 
 use const ARRAY_FILTER_USE_BOTH;
+use const SORT_STRING;
 
 /**
  * Verifies an RRSIG signature over an RRset per RFC 4034 Section 3.1.8.
@@ -190,50 +192,36 @@ final class RRSIGVerifier
                 $rrsig->keyTag,
             ) . $signerWire;
 
-        $canonicalRrs = [];
-        foreach ($rrset as $record) {
-            $canonicalRrs[] = self::buildCanonicalRr($record, $rrsig);
-        }
+        $prefix =
+            self::encodeOwner($rrset[0]->name ?? '', $rrsig->labels)
+            . pack('nnN', $rrsig->typeCovered->value, 1, $rrsig->originalTtl);
 
-        sort($canonicalRrs);
+        // The order depends on the RDATA alone, and not on its length, which comes before it (RFC 4034 section 6.3).
+        $rdata = array_map(self::encodeRecordRdata(...), $rrset);
+        sort($rdata, SORT_STRING);
 
         $result = $rrsigPrefix;
-        foreach ($canonicalRrs as $rr) {
-            $result .= $rr;
+        foreach ($rdata as $data) {
+            $result .= $prefix . pack('n', strlen($data)) . $data;
         }
 
         return $result;
     }
 
     /**
-     * Build a canonical wire-format RR for inclusion in the signed data.
-     *
-     * Owner names are lowercased. TTL is set to the RRSIG's originalTtl.
+     * Encode the lowercase owner name, or the wildcard it was expanded from when the signature has fewer labels.
      *
      * @throws InvalidArgumentException If a domain name or encoding is invalid.
      *
-     * @throws LogicException If the record type is not supported.
-     *
      * @pure
      */
-    private static function buildCanonicalRr(RecordInterface $record, RRSIGRecord $rrsig): string
+    private static function encodeOwner(string $name, int $signedLabels): string
     {
-        $ownerName = strtolower($record->name);
-        $labels = array_values(array_filter(explode('.', $ownerName), static fn(string $l): bool => $l !== ''));
-        $labelCount = count($labels);
-        if ($labelCount > $rrsig->labels) {
-            /** @var non-negative-int $offset */
-            $offset = $labelCount - $rrsig->labels;
-            $closestEncloser = implode('.', array_slice($labels, $offset));
-            $ownerName = '*.' . $closestEncloser;
-        }
+        $name = strtolower($name);
+        $labels = array_values(array_filter(explode('.', $name), static fn(string $l): bool => $l !== ''));
+        $expanded = count($labels) - $signedLabels;
 
-        $ownerWire = Encoder::encodeName($ownerName);
-
-        $rdata = self::encodeRecordRdata($record);
-        $rdlength = strlen($rdata);
-
-        return $ownerWire . pack('nnNn', $rrsig->typeCovered->value, 1, $rrsig->originalTtl, $rdlength) . $rdata;
+        return Encoder::encodeName($expanded > 0 ? '*.' . implode('.', array_slice($labels, $expanded)) : $name);
     }
 
     /**
