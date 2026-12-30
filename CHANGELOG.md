@@ -18,6 +18,7 @@
 - fix(encoding): reject names that are not a charset in `EncodedWord\decode()`: `auto`, which let `mb_language()` choose the charset, lists such as `UTF-8,SJIS`, and `HTML`, `BASE64`, `Quoted-Printable` and `uuencode`, which decoded the text a second time
 - fix(dns): keep a label that is not valid UTF-8 as it is when encoding a name; it was turned into a wrong Punycode label, so DNSSEC signatures over such names never matched
 - fix(punycode): throw `EncodingException` for a string that is not valid UTF-8 in `encode()`, which encoded `?` in place of the invalid bytes
+- fix(iri): throw `InvalidIRIException` for a string that is not valid UTF-8 in `parse()`, which returned an empty IRI, and for a host that is not valid UTF-8 in `IRI::toURI()`
 
 ## 6.4.4
 

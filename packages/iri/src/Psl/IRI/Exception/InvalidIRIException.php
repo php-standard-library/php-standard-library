@@ -42,6 +42,16 @@ final class InvalidIRIException extends InvalidArgumentException
     }
 
     /**
+     * Create an exception for an IRI that is not valid UTF-8.
+     *
+     * @pure
+     */
+    public static function forInvalidEncoding(): self
+    {
+        return new self('The IRI is not valid UTF-8.');
+    }
+
+    /**
      * Create an exception for private-use characters outside the query component.
      *
      * @link https://datatracker.ietf.org/doc/html/rfc3987#section-2.2

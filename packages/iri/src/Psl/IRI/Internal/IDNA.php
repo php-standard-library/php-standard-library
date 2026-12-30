@@ -9,6 +9,7 @@ use Psl\Punycode;
 
 use function explode;
 use function implode;
+use function mb_check_encoding;
 use function mb_ord;
 use function mb_strlen;
 use function mb_strtolower;
@@ -123,6 +124,10 @@ final readonly class IDNA
      */
     private static function validateLabel(string $label): void
     {
+        if (!mb_check_encoding($label, 'UTF-8')) {
+            throw InvalidIRIException::forInvalidIDNALabel($label);
+        }
+
         $normalized = mb_strtolower($label, 'UTF-8');
 
         if (str_starts_with($normalized, '-') || str_ends_with($normalized, '-')) {

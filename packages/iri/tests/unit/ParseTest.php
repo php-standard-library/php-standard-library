@@ -474,4 +474,27 @@ final class ParseTest extends TestCase
         static::assertInstanceOf(RegisteredNameHost::class, $authority->host);
         static::assertSame('999.999.999.999', $authority->host->name);
     }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideInvalidUtf8(): iterable
+    {
+        yield 'path' => ["http://example.com/\xFF"];
+        yield 'host' => ["http://b\xFFcher.example/"];
+        yield 'query' => ["http://example.com/?\xFF"];
+        yield 'fragment' => ["http://example.com/#\xFF"];
+        yield 'cut off sequence' => ["http://example.com/\xC3"];
+        yield 'surrogate' => ["http://example.com/\xED\xA0\x80"];
+        yield 'after a control character' => ["http://example.com/\n\xFF"];
+    }
+
+    #[DataProvider('provideInvalidUtf8')]
+    public function testInvalidUtf8Throws(string $input): void
+    {
+        $this->expectException(InvalidIRIException::class);
+        $this->expectExceptionMessage('The IRI is not valid UTF-8.');
+
+        IRI\parse($input);
+    }
 }

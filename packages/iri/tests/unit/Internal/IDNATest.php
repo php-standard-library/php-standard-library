@@ -140,4 +140,11 @@ final class IDNATest extends TestCase
     {
         static::assertSame('my-site.com', IDNA::toASCII('my-site.com'));
     }
+
+    public function testInvalidUtf8Label(): void
+    {
+        $this->expectException(InvalidIRIException::class);
+
+        IDNA::toASCII("b\xFFcher.example");
+    }
 }

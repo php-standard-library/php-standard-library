@@ -62,7 +62,7 @@ final class IRIParser
 
         $result = preg_match('/^(([^:\/?#]+):)?(\/\/([^\/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?$/suD', $input, $matches);
         if (!$result) {
-            return new IRI(null, null, '', PathKind::None, null, null);
+            throw InvalidIRIException::forInvalidEncoding();
         }
 
         $scheme = ($matches[2] ?? '') !== '' ? $matches[2] : null;
