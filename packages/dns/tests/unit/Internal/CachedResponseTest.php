@@ -128,8 +128,19 @@ final class CachedResponseTest extends TestCase
             $ttl,
             'next.example.com',
             [Record\RecordType::A, Record\RecordType::RRSIG],
+            [63],
         )];
-        yield 'NSEC3' => [new Record\NSEC3Record($name, $ttl, 1, 1, 3, 'salt', 'ABCDEF', [Record\RecordType::NS])];
+        yield 'NSEC3' => [new Record\NSEC3Record(
+            $name,
+            $ttl,
+            1,
+            1,
+            3,
+            'salt',
+            'ABCDEF',
+            [Record\RecordType::NS],
+            [63],
+        )];
         yield 'NSEC3PARAM' => [new Record\NSEC3PARAMRecord($name, $ttl, 1, 0, 3, 'salt')];
         yield 'NS' => [new Record\NSRecord($name, $ttl, 'ns.example.com')];
         yield 'PTR' => [new Record\PTRRecord($name, $ttl, 'target.example.com')];
