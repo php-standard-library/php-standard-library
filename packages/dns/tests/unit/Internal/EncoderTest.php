@@ -224,4 +224,9 @@ final class EncoderTest extends TestCase
         static::assertSame('com', $reader->bytes(3));
         static::assertSame(0, $reader->u8());
     }
+
+    public function testEncodeNameKeepsALabelThatIsNotUtf8(): void
+    {
+        static::assertSame("\x06b\xFFcher\x07example\x00", Encoder::encodeName("b\xFFcher.example"));
+    }
 }

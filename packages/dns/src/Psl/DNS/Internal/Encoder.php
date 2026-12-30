@@ -72,7 +72,8 @@ final class Encoder
      * Encode a domain name as a sequence of length-prefixed labels
      * terminated by a zero byte.
      *
-     * Non-ASCII labels are converted to Punycode (ACE form) per RFC 5891.
+     * Non-ASCII labels are converted to Punycode (ACE form) per RFC 5891. A label that is not
+     * valid UTF-8 is kept as it is, since a DNS label can hold any octets (RFC 2181 section 11).
      *
      * @throws InvalidArgumentException If the domain name cannot be encoded to wire format.
      *
@@ -83,7 +84,7 @@ final class Encoder
         $labels = explode('.', $name);
         $encoded = '';
         foreach ($labels as $label) {
-            if ($label !== '' && !mb_check_encoding($label, 'ASCII')) {
+            if (!mb_check_encoding($label, 'ASCII') && mb_check_encoding($label, 'UTF-8')) {
                 try {
                     $label = 'xn--' . Punycode\encode($label);
                 } catch (ExceptionInterface $e) {
