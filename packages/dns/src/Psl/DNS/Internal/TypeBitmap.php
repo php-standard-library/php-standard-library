@@ -8,6 +8,7 @@ use OutOfBoundsException;
 use Psl\DNS\Exception\InvalidArgumentException;
 use Psl\DNS\Record\RecordType;
 
+use function array_map;
 use function chr;
 use function ksort;
 use function ord;
@@ -27,18 +28,27 @@ final class TypeBitmap
      * - 1 byte: bitmap length (1-32)
      * - N bytes: bitmap
      *
-     * Unknown type values are silently skipped.
+     * Type values that `RecordType` does not have go to `$unknownTypes`.
      *
      * @param non-negative-int $bitmapLength The total number of bytes in the bitmap section.
+     * @param list<int> $unknownTypes
+     *
+     * @param-out list<int> $unknownTypes
      *
      * @return list<RecordType>
      *
      * @throws InvalidArgumentException If the type bitmap data is invalid.
      * @throws OutOfBoundsException If the bitmap data is truncated.
      */
-    public static function decodeRaw(string $data, int &$offset, int $length, int $bitmapLength): array
-    {
+    public static function decodeRaw(
+        string $data,
+        int &$offset,
+        int $length,
+        int $bitmapLength,
+        array &$unknownTypes = [],
+    ): array {
         $types = [];
+        $unknownTypes = [];
         $bytesRead = 0;
 
         while ($bytesRead < $bitmapLength) {
@@ -77,6 +87,8 @@ final class TypeBitmap
                     $kind = RecordType::tryFrom($typeValue);
                     if ($kind !== null) {
                         $types[] = $kind;
+                    } else {
+                        $unknownTypes[] = $typeValue;
                     }
                 }
             }
@@ -89,21 +101,16 @@ final class TypeBitmap
      * Encode a list of record kinds into a type bitmap.
      *
      * @param list<RecordType> $types
+     * @param list<int> $unknownTypes The values of the types that `RecordType` does not have.
      *
      * @pure
      */
-    public static function encode(array $types): string
+    public static function encode(array $types, array $unknownTypes = []): string
     {
-        if ($types === []) {
-            return '';
-        }
-
         /** @var array<int, array<int, true>> $windows */
         $windows = [];
-        foreach ($types as $kind) {
-            $window = $kind->value >> 8;
-            $bit = $kind->value & 0xFF;
-            $windows[$window][$bit] = true;
+        foreach ([...array_map(static fn(RecordType $kind): int => $kind->value, $types), ...$unknownTypes] as $value) {
+            $windows[$value >> 8][$value & 0xFF] = true;
         }
 
         ksort($windows);

@@ -985,9 +985,10 @@ final class Decoder
             throw ProtocolException::forNSECNextDomainOverflow();
         }
 
-        $types = $bitmapLength > 0 ? TypeBitmap::decodeRaw($data, $offset, $length, $bitmapLength) : [];
+        $unknownTypes = [];
+        $types = TypeBitmap::decodeRaw($data, $offset, $length, $bitmapLength, $unknownTypes);
 
-        return new Record\NSECRecord($name, $duration, $nextDomainName, $types);
+        return new Record\NSECRecord($name, $duration, $nextDomainName, $types, $unknownTypes);
     }
 
     /**
@@ -1035,7 +1036,8 @@ final class Decoder
             throw ProtocolException::forNSEC3DataOverflow();
         }
 
-        $types = $bitmapLength > 0 ? TypeBitmap::decodeRaw($data, $offset, $length, $bitmapLength) : [];
+        $unknownTypes = [];
+        $types = TypeBitmap::decodeRaw($data, $offset, $length, $bitmapLength, $unknownTypes);
 
         return new Record\NSEC3Record(
             $name,
@@ -1046,6 +1048,7 @@ final class Decoder
             $salt,
             $nextHashedOwnerName,
             $types,
+            $unknownTypes,
         );
     }
 

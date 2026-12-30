@@ -7,8 +7,10 @@ namespace Psl\DNSSEC\Tests\Unit\Internal;
 use PHPUnit\Framework\TestCase;
 use Psl\DateTime\Duration;
 use Psl\DNS\DNSSEC\Algorithm;
+use Psl\DNS\Record\NSECRecord;
 use Psl\DNS\Record\NSRecord;
 use Psl\DNS\Record\RecordInterface;
+use Psl\DNS\Record\RecordType;
 use Psl\DNS\Record\RRSIGRecord;
 use Psl\DNSSEC\Internal\RRSIG\RRSIGVerifier;
 use ReflectionMethod;
@@ -33,6 +35,22 @@ final class SignedDataTest extends TestCase
         static::assertSame(
             self::rr("\x00\x02", "\x01a\x06longer\x07example\x00") . self::rr("\x00\x02", "\x02zz\x07example\x00"),
             self::signed([$short, $long]),
+        );
+    }
+
+    /**
+     * The NSEC record of the root holds type 63, for example.
+     */
+    public function testKeepsTheTypesThatHaveNoRecordType(): void
+    {
+        $nsec = new NSECRecord('example', Duration::seconds(300), 'a.example', [RecordType::A], [63, 65_534]);
+
+        static::assertSame(
+            self::rr(
+                "\x00\x2F",
+                "\x01a\x07example\x00\x00\x08\x40\0\0\0\0\0\0\x01\xFF\x20" . str_repeat("\0", 31) . "\x02",
+            ),
+            self::signed([$nsec]),
         );
     }
 

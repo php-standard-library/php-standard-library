@@ -20,12 +20,12 @@ use const JSON_THROW_ON_ERROR;
 final class ComposerRequirementsTest extends TestCase
 {
     /**
-     * `DNS\Record\DNAMERecord` and `DNS\Record\RecordType::DNAME`, which the alias
-     * validation uses, first ship in dns 6.4.0.
+     * `$unknownTypes` of `DNS\Record\NSECRecord` and `DNS\Record\NSEC3Record`, which the
+     * signature check of a denial uses, first ships in dns 6.4.5.
      */
-    public function testDnsRequirementCoversTheDnameRecord(): void
+    public function testDnsRequirementCoversTheUnknownTypes(): void
     {
-        static::assertSame('^6.4', self::requirements()['php-standard-library/dns']);
+        static::assertSame('^6.4.5', self::requirements()['php-standard-library/dns']);
     }
 
     /**

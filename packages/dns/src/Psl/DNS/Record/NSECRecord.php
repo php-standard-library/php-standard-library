@@ -27,6 +27,7 @@ final class NSECRecord implements RecordInterface
      * @param Duration $duration The time-to-live for this record.
      * @param string $nextDomainName The next owner name in the canonical ordering of the zone.
      * @param list<RecordType> $types The record types that exist at this owner name.
+     * @param list<int> $unknownTypes The values of the types there that `RecordType` does not have.
      *
      * @psalm-mutation-free
      */
@@ -35,5 +36,6 @@ final class NSECRecord implements RecordInterface
         public readonly Duration $duration,
         public readonly string $nextDomainName,
         public readonly array $types,
+        public readonly array $unknownTypes = [],
     ) {}
 }

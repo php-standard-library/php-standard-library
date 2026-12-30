@@ -291,7 +291,10 @@ final class RRSIGVerifier
         }
 
         if ($record instanceof NSECRecord) {
-            return Encoder::encodeName(strtolower($record->nextDomainName)) . TypeBitmap::encode($record->types);
+            return (
+                Encoder::encodeName(strtolower($record->nextDomainName))
+                . TypeBitmap::encode($record->types, $record->unknownTypes)
+            );
         }
 
         if ($record instanceof NSEC3Record) {
@@ -311,7 +314,7 @@ final class RRSIGVerifier
                 . $saltBytes
                 . pack('C', strlen($nextHashBytes))
                 . $nextHashBytes
-                . TypeBitmap::encode($record->types)
+                . TypeBitmap::encode($record->types, $record->unknownTypes)
             );
         }
 

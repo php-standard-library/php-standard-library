@@ -145,4 +145,18 @@ final class TypeBitmapTest extends TestCase
 
         TypeBitmap::decodeRaw($data, $offset, strlen($data), 35);
     }
+
+    public function testUnknownTypesAreKeptApart(): void
+    {
+        // A, then types 63 and 65534, which `RecordType` does not have.
+        $data = "\x00\x08\x40\0\0\0\0\0\0\x01\xFF\x20" . str_repeat("\0", 31) . "\x02";
+        $offset = 0;
+        $unknownTypes = [];
+
+        $types = TypeBitmap::decodeRaw($data, $offset, strlen($data), strlen($data), $unknownTypes);
+
+        static::assertSame([RecordType::A], $types);
+        static::assertSame([63, 65_534], $unknownTypes);
+        static::assertSame($data, TypeBitmap::encode($types, $unknownTypes));
+    }
 }

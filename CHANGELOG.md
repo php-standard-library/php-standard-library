@@ -29,6 +29,11 @@
 - fix(dnssec): treat a signature as invalid when its records hold a name that is too long to encode; `TrustChainResolver::resolve()` threw `Psl\DNS\Exception\InvalidArgumentException`, so a DNS reply could make it throw
 - fix(dnssec): throw `Psl\DNS\Exception\ProtocolException` in `SecureResolver::query()` for a response with a name that cannot be encoded, such as a CNAME or DNAME target that is too long; it threw `Psl\DNS\Exception\InvalidArgumentException`, as if the query name were wrong
 - fix(dnssec): order the records of an RRset by their data and not by its length before checking a signature; `SecureResolver` rejected many genuine answers with records of different lengths, such as the NS records of `isc.org`
+- fix(dns, dnssec): keep the types that `RecordType` does not have when decoding an NSEC or NSEC3 record, in the new `$unknownTypes` property; without them the signature did not match, so `SecureResolver` rejected genuine denials, such as that of a top-level domain that does not exist
+
+### other
+
+- chore(dnssec): require `^6.4.5` of dns, so updating dnssec also brings in the DNS fixes above
 
 ## 6.4.4
 
