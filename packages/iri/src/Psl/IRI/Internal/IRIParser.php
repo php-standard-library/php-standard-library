@@ -52,7 +52,7 @@ final class IRIParser
     {
         $matches = [];
         if (preg_match('/[\x00-\x20\x7F-\x{9F}]/u', $input, $matches)) {
-            throw InvalidIRIException::forInvalidUnicodeCharacter(mb_ord($matches[0]));
+            throw InvalidIRIException::forInvalidUnicodeCharacter(mb_ord($matches[0], 'UTF-8'));
         }
 
         $normalized = IntlNormalizer::normalize($input, IntlNormalizer::FORM_C);
@@ -117,11 +117,11 @@ final class IRIParser
      */
     private static function validateIRICharacters(string $component, bool $allowPrivateUse): void
     {
-        $length = mb_strlen($component);
+        $length = mb_strlen($component, 'UTF-8');
 
         for ($i = 0; $i < $length; $i++) {
-            $char = mb_substr($component, $i, 1);
-            $cp = mb_ord($char);
+            $char = mb_substr($component, $i, 1, 'UTF-8');
+            $cp = mb_ord($char, 'UTF-8');
 
             if ($cp < 0x80) {
                 continue;
@@ -284,7 +284,7 @@ final class IRIParser
             }
         }
 
-        $hostString = mb_strtolower($hostString);
+        $hostString = mb_strtolower($hostString, 'UTF-8');
 
         /** @var non-empty-string $hostString */
         return [new RegisteredNameHost($hostString), $port];

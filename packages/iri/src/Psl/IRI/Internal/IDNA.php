@@ -70,7 +70,7 @@ final readonly class IDNA
 
             self::validateLabel($label);
 
-            $encoded = Punycode\encode(mb_strtolower($label));
+            $encoded = Punycode\encode(mb_strtolower($label, 'UTF-8'));
             $asciiLabels[] = self::ACE_PREFIX . $encoded;
         }
 
@@ -123,16 +123,16 @@ final readonly class IDNA
      */
     private static function validateLabel(string $label): void
     {
-        $normalized = mb_strtolower($label);
+        $normalized = mb_strtolower($label, 'UTF-8');
 
         if (str_starts_with($normalized, '-') || str_ends_with($normalized, '-')) {
             throw InvalidIRIException::forInvalidIDNALabel($label);
         }
 
-        $length = mb_strlen($normalized);
+        $length = mb_strlen($normalized, 'UTF-8');
         for ($i = 0; $i < $length; $i++) {
-            $char = mb_substr($normalized, $i, 1);
-            $cp = mb_ord($char);
+            $char = mb_substr($normalized, $i, 1, 'UTF-8');
+            $cp = mb_ord($char, 'UTF-8');
 
             if ($cp < 0x20 || $cp >= 0x7F && $cp <= 0x9F) {
                 throw InvalidIRIException::forInvalidIDNALabel($label);
