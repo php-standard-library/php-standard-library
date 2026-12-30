@@ -66,6 +66,10 @@ final class DenialProofTest extends TestCase
             ['*.w' => $a, 'a.b.w' => $a, 'z' => $a],
             ['q.w', 'q.q.w', 'w', 'q.b.w', 'nope', 'zz'],
         ];
+        yield 'wildcard without records' => [
+            ['a.*' => $a, 'host' => $a],
+            ['*', 'a.*', 'q', 'q.q', 'host', 'q.host', 'zz'],
+        ];
         yield 'wildcard alias' => [['*' => [RecordType::CNAME], 'host' => $a], ['nope', 'host', 'q.host']];
         yield 'delegations' => [
             ['a' => $a, 's' => [RecordType::NS, RecordType::DS], 'u' => [RecordType::NS], 'z' => $a],
@@ -248,7 +252,7 @@ final class DenialProofTest extends TestCase
                 static fn(string $a): bool => isset($exists[$a]),
             ))[0];
             $name = '*.' . $encloser;
-            if (!isset($names[$name])) {
+            if (!isset($exists[$name])) {
                 return self::NXDOMAIN;
             }
         }

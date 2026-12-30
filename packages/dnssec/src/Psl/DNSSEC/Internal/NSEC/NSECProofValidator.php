@@ -190,25 +190,24 @@ final class NSECProofValidator
     {
         $wildcard = self::findWildcard($queryName, $nsecRecords);
         foreach ($nsecRecords as $nsec) {
-            if (
-                DNSName::caselessEquals($nsec->name, $queryName)
-                || $wildcard !== null && DNSName::caselessEquals($nsec->name, $wildcard)
-            ) {
-                $type = self::findContradiction($nsec->types, $queryName, $queryKind);
-                if ($type !== null) {
-                    throw InvalidProofException::forTypeExists($queryName, $type->name);
+            foreach ($wildcard === null ? [$queryName] : [$queryName, $wildcard] as $name) {
+                if (DNSName::caselessEquals($nsec->name, $name)) {
+                    $type = self::findContradiction($nsec->types, $queryName, $queryKind);
+                    if ($type !== null) {
+                        throw InvalidProofException::forTypeExists($queryName, $type->name);
+                    }
+
+                    return;
                 }
 
-                return;
-            }
-
-            // A name without records of its own exists when the next name is below it.
-            if (
-                self::nsecCoversName($nsec, $queryName)
-                && self::isBelow($nsec->nextDomainName, $queryName)
-                && !self::isCut($nsec, $queryName)
-            ) {
-                return;
+                // A name without records of its own exists when the next name is below it.
+                if (
+                    self::nsecCoversName($nsec, $name)
+                    && self::isBelow($nsec->nextDomainName, $name)
+                    && !self::isCut($nsec, $name)
+                ) {
+                    return;
+                }
             }
         }
 
