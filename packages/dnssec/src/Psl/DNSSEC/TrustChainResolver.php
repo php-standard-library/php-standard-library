@@ -19,6 +19,7 @@ use Psl\DNS\Record\RRSIGRecord;
 use Psl\DNS\ResolverInterface;
 use Psl\DNS\Response;
 use Psl\DNSSEC\Exception\SignatureFailedException;
+use Psl\DNSSEC\Internal\AnswerRrsets;
 use Psl\DNSSEC\Internal\DNSSECVerification;
 use Psl\DNSSEC\Internal\DS\DSVerifier;
 use Psl\DNSSEC\Internal\KeyTag;
@@ -279,30 +280,31 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
     }
 
     /**
-     * Find the record in a DS response that makes the zone an alias: a CNAME at its name, or a DNAME above it.
+     * Find the record in a DS response that makes the zone an alias: a DNAME above its name, or a CNAME at it.
+     *
+     * The CNAME that comes with a DNAME has no signature, so the DNAME goes first.
      *
      * @pure
      */
     private static function findAlias(string $zone, Response $dsResponse): null|RecordInterface
     {
+        $cname = null;
         foreach ($dsResponse->answers as $record) {
             $name = DNSName::canonicalize($record->name);
-            if (
-                $record->kind === RecordType::CNAME && $name === $zone
-                || $record->kind === RecordType::DNAME && str_ends_with($zone, '.' . $name)
-            ) {
+            if ($record->kind === RecordType::DNAME && str_ends_with($zone, '.' . $name)) {
                 return $record;
+            }
+
+            if ($record->kind === RecordType::CNAME && $name === $zone) {
+                $cname = $record;
             }
         }
 
-        return null;
+        return $cname;
     }
 
     /**
      * Validate an alias in a DS response, and keep the parent's keys, since an alias is not a delegation.
-     *
-     * An alias from a wildcard needs no proof here that the name itself does not exist. The only effect of a replayed one
-     * is that the parent's keys stay in use, and `SecureResolver` asks for that proof before it trusts an answer.
      *
      * @param array<string, list<DNSKEYRecord>> $validated
      *
@@ -324,12 +326,85 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
             ),
         ));
 
-        $failure = self::verifyRrsigs([$alias], $rrsigs, $parentKeys, allowWildcard: true);
-        if ($failure === null) {
+        $failure = self::enforceRecordLimits($parentKeys, $rrsigs);
+        if ($failure !== null) {
+            return $failure;
+        }
+
+        $failure = ChainFailure::UnsignedDs;
+        foreach ($rrsigs as $rrsig) {
+            $failure = self::verifyRrsigs([$alias], [$rrsig], $parentKeys, allowWildcard: true);
+            if ($failure !== null || !$rrsig instanceof RRSIGRecord) {
+                continue;
+            }
+
+            if (RRSIGVerifier::isWildcardExpansion($rrsig)) {
+                return self::validateWildcardAlias($zone, $rrsig, $dsResponse, $validated);
+            }
+
             $validated[$zone] = $parentKeys;
+
+            return null;
         }
 
         return $failure;
+    }
+
+    /**
+     * Require proof that the name of an alias from a wildcard does not exist, since it could be a delegation otherwise.
+     *
+     * With NSEC3 Opt-Out, the name could still be an unsigned delegation, so the parent's keys do not stay in use.
+     *
+     * @param array<string, list<DNSKEYRecord>> $validated
+     *
+     * @throws DNSInvalidArgumentException If the zone name cannot be encoded.
+     */
+    private static function validateWildcardAlias(
+        string $zone,
+        RRSIGRecord $aliasSignature,
+        Response $dsResponse,
+        array &$validated,
+    ): null|ChainFailure {
+        $parentKeys = $validated[array_key_last($validated) ?? '.'] ?? [];
+        $signer = DNSName::canonicalize($aliasSignature->signer);
+        // A resolver follows the alias, so the response can also hold the proofs of the target's zone.
+        $rrsigs = [];
+        $signed = [];
+        foreach ($dsResponse->authority as $record) {
+            if (!$record instanceof RRSIGRecord || DNSName::canonicalize($record->signer) !== $signer) {
+                continue;
+            }
+
+            $rrsigs[] = $record;
+            $signed[AnswerRrsets::id($record->name, $record->typeCovered)] = true;
+        }
+
+        $proofs = array_values(array_filter(
+            $dsResponse->authority,
+            static fn(RecordInterface $record): bool => (
+                isset($signed[AnswerRrsets::id($record->name, $record->kind)])
+                && (
+                    $record->kind === RecordType::NSEC
+                    || $record->kind === RecordType::NSEC3
+                    && DNSName::canonicalize(DNSName::getParentName(DNSName::canonicalize($record->name))) === $signer
+                )
+            ),
+        ));
+
+        $failure = self::verifyRrsigs($proofs, $rrsigs, $parentKeys);
+        if ($failure !== null) {
+            return $failure;
+        }
+
+        try {
+            if (NSECProofValidator::validateWildcard($zone, $aliasSignature->labels, $proofs, $signer)) {
+                $validated[$zone] = $parentKeys;
+            }
+        } catch (ProtocolException|DNSInvalidArgumentException|RuntimeException|Exception\RuntimeException) {
+            return ChainFailure::MissingDs;
+        }
+
+        return null;
     }
 
     /**

@@ -150,8 +150,80 @@ final class ZoneCutTest extends TestCase
         static::assertSame(TrustChainStatus::Bogus, $chain->resolve($name)->status);
     }
 
+    public function testAliasBelowADnameCanComeWithAnUnsignedCname(): void
+    {
+        $duration = Duration::seconds(300);
+        $cname = new CNAMERecord('a.branch.example', $duration, 'a.test');
+        [$chain, $parent] = $this->chain(
+            false,
+            [RecordType::DNAME],
+            alias: new DNAMERecord('branch.example', $duration, 'test'),
+            extraAnswers: [$cname],
+        );
+        $result = $chain->resolve('a.branch.example');
+
+        static::assertSame(TrustChainStatus::Secure, $result->status);
+        static::assertSame([$parent], $result->keys);
+    }
+
+    /**
+     * @return iterable<string, array{list<RecordInterface>, TrustChainStatus}>
+     */
+    public static function wildcardAliasProofs(): iterable
+    {
+        $duration = Duration::seconds(300);
+        $nsec = static fn(string $owner, string $next): NSECRecord => new NSECRecord(
+            $owner,
+            $duration,
+            $next,
+            [RecordType::A],
+        );
+        $nsec3 = static fn(int $flags): NSEC3Record => new NSEC3Record(
+            '00000000000000000000000000000000.example',
+            $duration,
+            1,
+            $flags,
+            0,
+            '',
+            'VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV',
+            [RecordType::A],
+        );
+
+        yield 'no proof' => [[], TrustChainStatus::Bogus];
+        yield 'NSEC that covers the name' => [[$nsec('a.example', 'c.example')], TrustChainStatus::Secure];
+        yield 'NSEC that matches the name' => [[$nsec('branch.example', 'c.example')], TrustChainStatus::Bogus];
+        yield 'NSEC that covers another name' => [[$nsec('c.example', 'd.example')], TrustChainStatus::Bogus];
+        yield 'NSEC3' => [[$nsec3(0)], TrustChainStatus::Secure];
+        yield 'NSEC3 with Opt-Out' => [[$nsec3(1)], TrustChainStatus::Insecure];
+    }
+
+    /**
+     * The signature of a wildcard fits every name below its parent, so it could be replayed for a delegation.
+     *
+     * @param list<RecordInterface> $proofs
+     */
+    #[DataProvider('wildcardAliasProofs')]
+    public function testAliasFromAWildcardNeedsProofThatTheNameDoesNotExist(
+        array $proofs,
+        TrustChainStatus $status,
+    ): void {
+        [$chain, $parent] = $this->chain(
+            false,
+            [],
+            alias: new CNAMERecord('branch.example', Duration::seconds(300), 'elsewhere.test'),
+            isAliasFromWildcard: true,
+            aliasProofs: $proofs,
+        );
+        $result = $chain->resolve('branch.example');
+
+        static::assertSame($status, $result->status);
+        static::assertSame($status === TrustChainStatus::Secure ? [$parent] : [], $result->keys);
+    }
+
     /**
      * @param list<RecordType> $types
+     * @param list<RecordInterface> $extraAnswers
+     * @param list<RecordInterface> $aliasProofs
      * @return array{TrustChainResolver, DNSKEYRecord, DNSKEYRecord, ResolverInterface}
      */
     private function chain(
@@ -160,6 +232,9 @@ final class ZoneCutTest extends TestCase
         bool $emptyNonterminal = false,
         null|RecordInterface $alias = null,
         bool $isAliasForged = false,
+        array $extraAnswers = [],
+        bool $isAliasFromWildcard = false,
+        array $aliasProofs = [],
     ): array {
         $rootPair = sodium_crypto_sign_keypair();
         $root = self::key('.', $rootPair);
@@ -221,7 +296,14 @@ final class ZoneCutTest extends TestCase
         if ($alias !== null) {
             $signature = $isAliasForged
                 ? self::sign([$alias], $child, $childPair)
-                : self::sign([$alias], $parent, $parentPair);
+                : self::sign([$alias], $parent, $parentPair, $isAliasFromWildcard ? 1 : null);
+            // The proof of the target's zone has nothing to do with the alias.
+            $aliasAuthority = [new NSECRecord('test', Duration::seconds(300), 'z.test', [RecordType::SOA])];
+            foreach ($aliasProofs as $aliasProof) {
+                $aliasAuthority[] = $aliasProof;
+                $aliasAuthority[] = self::sign([$aliasProof], $parent, $parentPair);
+            }
+
             $target = new DSRecord(
                 'elsewhere.test',
                 Duration::seconds(300),
@@ -230,7 +312,13 @@ final class ZoneCutTest extends TestCase
                 DigestAlgorithm::SHA256,
                 'aa',
             );
-            $aliasResponse = new Response(1, ResponseCode::NoError, [$alias, $signature, $target], [], []);
+            $aliasResponse = new Response(
+                1,
+                ResponseCode::NoError,
+                [...$extraAnswers, $alias, $signature, $target],
+                $aliasAuthority,
+                [],
+            );
         }
 
         $answer = new Response(
@@ -286,7 +374,7 @@ final class ZoneCutTest extends TestCase
     }
 
     /** @param non-empty-list<RecordInterface> $rrset */
-    private static function sign(array $rrset, DNSKEYRecord $key, string $pair): RRSIGRecord
+    private static function sign(array $rrset, DNSKEYRecord $key, string $pair, null|int $labels = null): RRSIGRecord
     {
         $now = time();
         $unsigned = new RRSIGRecord(
@@ -294,7 +382,7 @@ final class ZoneCutTest extends TestCase
             Duration::seconds(300),
             $rrset[0]->kind,
             Algorithm::ED25519,
-            $rrset[0]->name === '.' ? 0 : substr_count($rrset[0]->name, '.') + 1,
+            $labels ?? ($rrset[0]->name === '.' ? 0 : substr_count($rrset[0]->name, '.') + 1),
             300,
             $now + 3600,
             $now - 3600,
