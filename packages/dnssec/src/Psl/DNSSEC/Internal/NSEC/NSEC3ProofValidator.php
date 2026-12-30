@@ -13,11 +13,11 @@ use Psl\DNSSEC\Exception\InvalidProofException;
 
 use function array_filter;
 use function array_values;
+use function explode;
 use function in_array;
+use function ltrim;
 use function strcmp;
-use function strpos;
 use function strtoupper;
-use function substr;
 
 /**
  * Validates NSEC3 denial-of-existence proofs per RFC 5155.
@@ -328,9 +328,6 @@ final class NSEC3ProofValidator
      */
     private static function extractOwnerHash(NSEC3Record $nsec3): string
     {
-        $name = strtoupper(DNSName::canonicalize($nsec3->name));
-        $dotPos = strpos($name, '.');
-
-        return $dotPos === false ? $name : substr($name, 0, $dotPos);
+        return strtoupper(explode('.', ltrim($nsec3->name, '.'), 2)[0]);
     }
 }
