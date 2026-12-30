@@ -33,9 +33,7 @@ use function array_values;
 use function count;
 use function explode;
 use function implode;
-use function rtrim;
 use function str_ends_with;
-use function strtolower;
 
 /**
  * Default trust chain resolver that walks the DNSSEC chain of trust from the
@@ -96,7 +94,8 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
      */
     private function doResolve(string $zone, CancellationTokenInterface $cancellation): TrustChainResult
     {
-        $zone = $zone === '' || $zone === '.' ? '.' : $zone;
+        $zone = DNSName::canonicalize($zone);
+        $zone = $zone === '' ? '.' : $zone;
         $zones = self::buildZoneChain($zone);
 
         /** @var array<string, list<DNSKEYRecord>> $validated */
@@ -166,7 +165,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
             $dsResponse->answers,
             static fn(RecordInterface $record): bool => (
                 $record instanceof DSRecord
-                && rtrim(strtolower($record->name), '.') === rtrim(strtolower($zone), '.')
+                && DNSName::canonicalize($record->name) === DNSName::canonicalize($zone)
             ),
         ));
 
@@ -317,10 +316,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
         foreach ($authority as $record) {
             if (
                 $record->kind === RecordType::NSEC3
-                && rtrim(strtolower(DNSName::getParentName(rtrim($record->name, '.'))), '.') !== rtrim(
-                    strtolower($parentKeys[0]->name),
-                    '.',
-                )
+                && DNSName::canonicalize(DNSName::getParentName(DNSName::canonicalize($record->name))) !== DNSName::canonicalize($parentKeys[0]->name)
             ) {
                 return ChainFailure::MissingDs;
             }
@@ -356,7 +352,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
     private static function matchDsToKey(array $dsRecords, array $dnskeys, string $zone): bool
     {
         foreach ($dsRecords as $ds) {
-            if (!$ds instanceof DSRecord || rtrim(strtolower($ds->name), '.') !== rtrim(strtolower($zone), '.')) {
+            if (!$ds instanceof DSRecord || DNSName::canonicalize($ds->name) !== DNSName::canonicalize($zone)) {
                 continue;
             }
 
@@ -465,7 +461,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
             $rrsigs,
             static fn(RecordInterface $rrsig): bool => (
                 $rrsig instanceof RRSIGRecord
-                && rtrim(strtolower($rrsig->signer), '.') === rtrim(strtolower($dnskeys[0]->name ?? '.'), '.')
+                && DNSName::canonicalize($rrsig->signer) === DNSName::canonicalize($dnskeys[0]->name ?? '.')
             ),
         );
         if ($parentSignatures === []) {
@@ -475,7 +471,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
         /** @var array<string, non-empty-list<RecordInterface>> $rrsets */
         $rrsets = [];
         foreach ($answers as $record) {
-            $rrsets[rtrim(strtolower($record->name), '.') . ':' . $record->kind->value][] = $record;
+            $rrsets[DNSName::canonicalize($record->name) . ':' . $record->kind->value][] = $record;
         }
 
         foreach ($rrsets as $rrset) {
@@ -485,7 +481,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
                     !$rrsig instanceof RRSIGRecord
                     || $rrsig->typeCovered !== $rrset[0]->kind
                     || RRSIGVerifier::isWildcardExpansion($rrsig)
-                    || rtrim(strtolower($rrsig->name), '.') !== rtrim(strtolower($rrset[0]->name), '.')
+                    || DNSName::canonicalize($rrsig->name) !== DNSName::canonicalize($rrset[0]->name)
                 ) {
                     continue;
                 }

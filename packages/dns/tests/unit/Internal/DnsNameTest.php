@@ -7,6 +7,8 @@ namespace Psl\DNS\Tests\Unit\Internal;
 use PHPUnit\Framework\TestCase;
 use Psl\DNS\Internal\DNSName;
 
+use function str_repeat;
+
 final class DnsNameTest extends TestCase
 {
     public function testCaselessEqualsMatchesSameCase(): void
@@ -54,6 +56,29 @@ final class DnsNameTest extends TestCase
     {
         static::assertLessThan(0, DNSName::canonicalOrder('a.example.com', 'b.example.com'));
         static::assertGreaterThan(0, DNSName::canonicalOrder('z.example.com', 'a.example.com'));
+    }
+
+    public function testCanonicalizeGivesNamesWithOneEncodedFormOneSpelling(): void
+    {
+        static::assertSame('www.example.com', DNSName::canonicalize('WWW..Example.com.'));
+        static::assertSame('xn--bcher-kva.example', DNSName::canonicalize('bücher.example'));
+        static::assertSame("\x00.example", DNSName::canonicalize("\x00.example"));
+        static::assertSame('', DNSName::canonicalize('.'));
+        static::assertSame('', DNSName::canonicalize(''));
+    }
+
+    public function testCanonicalizeKeepsANameThatCannotBeEncoded(): void
+    {
+        $label = str_repeat('a', 64);
+
+        static::assertSame($label . '.example', DNSName::canonicalize($label . '.EXAMPLE.'));
+    }
+
+    public function testComparisonsIgnoreTheSpelling(): void
+    {
+        static::assertTrue(DNSName::caselessEquals('m..example', 'm.example.'));
+        static::assertSame(0, DNSName::canonicalOrder('m..example', 'm.example.'));
+        static::assertGreaterThan(0, DNSName::canonicalOrder('bücher.example', 'c.example'));
     }
 
     public function testCanonicalOrderComparesDigitsAsOctets(): void

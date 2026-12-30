@@ -37,7 +37,6 @@ use function array_values;
 use function count;
 use function rtrim;
 use function strpos;
-use function strtolower;
 use function substr;
 use function substr_count;
 use function usort;
@@ -91,10 +90,11 @@ final readonly class SecureResolver implements ResolverInterface
     ): Response {
         $response = $this->resolver->query($name, $type, $cancellation, $ednsOptions);
 
+        $queryName = DNSName::canonicalize($name);
         try {
             return $response->answers === []
-                ? $this->validateNegativeResponse($response, $name, $type, $cancellation)
-                : $this->validateResponse($response, $name, $type, $cancellation);
+                ? $this->validateNegativeResponse($response, $queryName, $type, $cancellation)
+                : $this->validateResponse($response, $queryName, $type, $cancellation);
         } catch (InvalidArgumentException $e) {
             // This throws again when the query name is at fault. Otherwise the name comes from the response.
             Encoder::encodeName($name);
@@ -147,7 +147,7 @@ final readonly class SecureResolver implements ResolverInterface
                 ),
             ));
             // DS records belong to the parent zone, even at a signed delegation.
-            $owner = self::normalizeName($record->name);
+            $owner = DNSName::canonicalize($record->name);
             $zone = $owner;
             if ($record->kind === RecordType::DS) {
                 $dot = strpos($owner, '.');
@@ -254,17 +254,9 @@ final readonly class SecureResolver implements ResolverInterface
      */
     private static function labelCount(string $name): int
     {
-        $name = self::normalizeName($name);
+        $name = DNSName::canonicalize($name);
 
         return $name === '' ? 0 : substr_count($name, '.') + 1;
-    }
-
-    /**
-     * @pure
-     */
-    private static function normalizeName(string $name): string
-    {
-        return rtrim(strtolower($name), '.');
     }
 
     /**
@@ -298,7 +290,7 @@ final readonly class SecureResolver implements ResolverInterface
                 throw InvalidProofException::forSignedResponse($queryName);
             }
 
-            $result = $this->trustChainResolver->resolve($queryName, $cancellation);
+            $result = $this->trustChainResolver->resolve($queryName === '' ? '.' : $queryName, $cancellation);
             if ($result->status === TrustChainStatus::Insecure) {
                 return self::withoutAuthenticatedData($response);
             }
@@ -348,7 +340,7 @@ final readonly class SecureResolver implements ResolverInterface
         CancellationTokenInterface $cancellation,
         array $verifiedAuthority = [],
     ): array {
-        $zone = self::normalizeName($queryName);
+        $zone = $queryName;
         if ($queryKind === RecordType::DS) {
             $zone = DNSName::getParentName($zone);
         }
@@ -405,7 +397,7 @@ final readonly class SecureResolver implements ResolverInterface
             }
 
             foreach ($dnskeys as $key) {
-                if (self::normalizeName($key->name) !== self::normalizeName($rrsig->signer)) {
+                if (DNSName::canonicalize($key->name) !== DNSName::canonicalize($rrsig->signer)) {
                     continue;
                 }
 
@@ -528,7 +520,7 @@ final readonly class SecureResolver implements ResolverInterface
                 // NSEC3 owners contain exactly one hash label before the zone.
                 if (
                     $rrset[0] instanceof NSEC3Record
-                    && self::normalizeName(DNSName::getParentName(self::normalizeName($rrsig->name))) !== self::normalizeName($rrsig->signer)
+                    && DNSName::canonicalize(DNSName::getParentName(DNSName::canonicalize($rrsig->name))) !== DNSName::canonicalize($rrsig->signer)
                 ) {
                     continue;
                 }

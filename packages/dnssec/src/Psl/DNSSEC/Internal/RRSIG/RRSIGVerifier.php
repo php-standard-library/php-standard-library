@@ -7,6 +7,7 @@ namespace Psl\DNSSEC\Internal\RRSIG;
 use Psl\DateTime\Timestamp;
 use Psl\DNS\Exception\InvalidArgumentException;
 use Psl\DNS\Internal\Base32Hex;
+use Psl\DNS\Internal\DNSName;
 use Psl\DNS\Internal\Encoder;
 use Psl\DNS\Internal\TypeBitmap;
 use Psl\DNS\Record\AAAARecord;
@@ -45,7 +46,6 @@ use function explode;
 use function hex2bin;
 use function implode;
 use function pack;
-use function rtrim;
 use function sort;
 use function str_ends_with;
 use function strlen;
@@ -90,7 +90,7 @@ final class RRSIGVerifier
         int $clockSkew = self::DEFAULT_CLOCK_SKEW_SECONDS,
     ): bool {
         if (
-            rtrim(strtolower($dnskey->name), '.') !== rtrim(strtolower($rrsig->signer), '.')
+            DNSName::canonicalize($dnskey->name) !== DNSName::canonicalize($rrsig->signer)
             || !self::isSignerForName($rrsig->signer, $rrsig->name)
         ) {
             return false;
@@ -100,7 +100,7 @@ final class RRSIGVerifier
             if (
                 !self::isSignerForName($rrsig->signer, $record->name)
                 || $record instanceof DNAMERecord
-                && $rrsig->labels !== (substr_count(rtrim($record->name, '.'), '.') + 1)
+                && $rrsig->labels !== (substr_count(DNSName::canonicalize($record->name), '.') + 1)
             ) {
                 return false;
             }
@@ -122,8 +122,8 @@ final class RRSIGVerifier
      */
     public static function isSignerForName(string $signer, string $name): bool
     {
-        $signer = rtrim(strtolower($signer), '.');
-        $name = rtrim(strtolower($name), '.');
+        $signer = DNSName::canonicalize($signer);
+        $name = DNSName::canonicalize($name);
 
         return $signer === '' || $name === $signer || str_ends_with($name, '.' . $signer);
     }
@@ -138,7 +138,7 @@ final class RRSIGVerifier
      */
     public static function isWildcardExpansion(RRSIGRecord $rrsig): bool
     {
-        $labels = explode('.', rtrim($rrsig->name, '.'));
+        $labels = explode('.', DNSName::canonicalize($rrsig->name));
 
         // The label count of a signature leaves out the root and a leading `*` (RFC 4034 section 3.1.3).
         return (

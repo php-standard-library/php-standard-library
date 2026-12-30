@@ -6,11 +6,10 @@ namespace Psl\DNSSEC;
 
 use Psl\Async\CancellationTokenInterface;
 use Psl\Async\NullCancellationToken;
+use Psl\DNS\Internal\DNSName;
 use Psl\DNS\Record\DNSKEYRecord;
 
-use function rtrim;
 use function strpos;
-use function strtolower;
 use function substr;
 
 /**
@@ -31,7 +30,7 @@ final readonly class StaticTrustChainResolver implements TrustChainResolverInter
     private array $keys;
 
     /**
-     * Set of lowercased zone names that are proven unsigned (insecure).
+     * Set of canonical zone names that are proven unsigned (insecure).
      *
      * @var array<string, true>
      */
@@ -47,14 +46,14 @@ final readonly class StaticTrustChainResolver implements TrustChainResolverInter
     {
         $normalized = [];
         foreach ($keys as $zone => $dnskeys) {
-            $normalized[rtrim(strtolower($zone), '.')] = $dnskeys;
+            $normalized[DNSName::canonicalize($zone)] = $dnskeys;
         }
 
         $this->keys = $normalized;
 
         $normalizedInsecure = [];
         foreach ($insecureZones as $zone) {
-            $normalizedInsecure[rtrim(strtolower($zone), '.')] = true;
+            $normalizedInsecure[DNSName::canonicalize($zone)] = true;
         }
 
         $this->insecureZones = $normalizedInsecure;
@@ -69,7 +68,7 @@ final readonly class StaticTrustChainResolver implements TrustChainResolverInter
         string $zone,
         CancellationTokenInterface $cancellation = new NullCancellationToken(),
     ): TrustChainResult {
-        $normalizedZone = rtrim(strtolower($zone), '.');
+        $normalizedZone = DNSName::canonicalize($zone);
 
         while (true) {
             if (isset($this->insecureZones[$normalizedZone])) {

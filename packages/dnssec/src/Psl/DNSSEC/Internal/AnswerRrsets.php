@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Psl\DNSSEC\Internal;
 
 use Psl\DNS\Exception\InvalidArgumentException;
+use Psl\DNS\Internal\DNSName;
 use Psl\DNS\Internal\Encoder;
 use Psl\DNS\Record\CNAMERecord;
 use Psl\DNS\Record\DNAMERecord;
@@ -14,10 +15,8 @@ use Psl\DNS\Record\RRSIGRecord;
 use Psl\DNSSEC\Exception\InvalidProofException;
 
 use function count;
-use function rtrim;
 use function str_ends_with;
 use function strlen;
-use function strtolower;
 use function substr;
 
 /**
@@ -55,7 +54,7 @@ final class AnswerRrsets
         $synthesized = [];
         $visited = [];
         $answered = false;
-        $name = self::normalizeName($queryName);
+        $name = DNSName::canonicalize($queryName);
         while (true) {
             if (isset($visited[$name]) || count($visited) > count($rrsets)) {
                 throw InvalidProofException::forRRSIG($queryName);
@@ -70,8 +69,11 @@ final class AnswerRrsets
                 $candidate = $rrset[0];
                 if (
                     $candidate instanceof DNAMERecord
-                    && str_ends_with($name, '.' . self::normalizeName($candidate->name))
-                    && ($dname === null || strlen($candidate->name) > strlen($dname->name))
+                    && str_ends_with($name, '.' . DNSName::canonicalize($candidate->name))
+                    && (
+                        $dname === null
+                        || strlen(DNSName::canonicalize($candidate->name)) > strlen(DNSName::canonicalize($dname->name))
+                    )
                 ) {
                     $dname = $candidate;
                 }
@@ -84,12 +86,13 @@ final class AnswerRrsets
                 }
 
                 $selected[$dnameId] = $rrsets[$dnameId];
-                $target = self::normalizeName(
-                    substr($name, 0, -strlen(self::normalizeName($dname->name))) . self::normalizeName($dname->target),
+                $target = DNSName::canonicalize(
+                    substr($name, 0, -strlen(DNSName::canonicalize($dname->name)))
+                        . DNSName::canonicalize($dname->target),
                 );
                 Encoder::encodeName($target);
                 if ($cname instanceof CNAMERecord) {
-                    if (count($rrsets[$cnameId]) !== 1 || self::normalizeName($cname->target) !== $target) {
+                    if (count($rrsets[$cnameId]) !== 1 || DNSName::canonicalize($cname->target) !== $target) {
                         throw InvalidProofException::forRRSIG($name);
                     }
 
@@ -122,7 +125,7 @@ final class AnswerRrsets
             }
 
             $selected[$cnameId] = $rrsets[$cnameId];
-            $name = self::normalizeName($cname->target);
+            $name = DNSName::canonicalize($cname->target);
         }
 
         if ($selected === []) {
@@ -135,16 +138,8 @@ final class AnswerRrsets
     /**
      * @pure
      */
-    private static function normalizeName(string $name): string
-    {
-        return rtrim(strtolower($name), '.');
-    }
-
-    /**
-     * @pure
-     */
     public static function id(string $name, RecordType $type): string
     {
-        return self::normalizeName($name) . '/' . $type->value;
+        return DNSName::canonicalize($name) . '/' . $type->value;
     }
 }

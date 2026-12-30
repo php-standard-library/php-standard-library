@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 namespace Psl\DNS\Internal;
 
+use Psl\DNS\Exception\InvalidArgumentException;
+
 use function array_reverse;
 use function count;
 use function explode;
+use function implode;
 use function min;
+use function ord;
+use function rtrim;
 use function strcmp;
 use function strpos;
 use function strtolower;
@@ -21,13 +26,39 @@ use function substr;
 final class DNSName
 {
     /**
-     * Case-insensitive DNS name comparison.
+     * Get the one spelling of a name that all others with the same encoded form share.
+     *
+     * It is in lowercase, has no trailing dot or empty labels, and has its Unicode labels in Punycode, like the name
+     * that a signature covers. The root is an empty string. A name that cannot be encoded only loses its case and
+     * trailing dot.
+     *
+     * @pure
+     */
+    public static function canonicalize(string $name): string
+    {
+        $name = strtolower($name);
+        try {
+            $wire = Encoder::encodeName($name, allowNull: true);
+        } catch (InvalidArgumentException) {
+            return rtrim($name, '.');
+        }
+
+        $labels = [];
+        for ($offset = 0; ($length = ord($wire[$offset])) > 0; $offset += $length + 1) {
+            $labels[] = substr($wire, $offset + 1, $length);
+        }
+
+        return implode('.', $labels);
+    }
+
+    /**
+     * Compare two names in their canonical form.
      *
      * @pure
      */
     public static function caselessEquals(string $a, string $b): bool
     {
-        return strtolower($a) === strtolower($b);
+        return self::canonicalize($a) === self::canonicalize($b);
     }
 
     /**
@@ -39,8 +70,10 @@ final class DNSName
      */
     public static function canonicalOrder(string $a, string $b): int
     {
-        $labelsA = $a !== '.' && $a !== '' ? explode('.', strtolower($a)) : [];
-        $labelsB = $b !== '.' && $b !== '' ? explode('.', strtolower($b)) : [];
+        $a = self::canonicalize($a);
+        $b = self::canonicalize($b);
+        $labelsA = $a !== '' ? explode('.', $a) : [];
+        $labelsB = $b !== '' ? explode('.', $b) : [];
 
         $labelsA = array_reverse($labelsA);
         $labelsB = array_reverse($labelsB);

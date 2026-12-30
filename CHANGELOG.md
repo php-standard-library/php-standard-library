@@ -6,6 +6,7 @@
 
 - fix(dnssec): reject an NSEC, NSEC3, SOA or DS record used as a proof when its signature is that of a wildcard; the signed NSEC record of `*.example` could be replayed under the name of an existing host, so `SecureResolver` accepted a forged "no such record" answer as authenticated
 - fix(dns, dnssec): compare the labels of names, and NSEC3 hashes, octet by octet in denial proofs; labels made of digits were compared as numbers, so in a zone such as a reverse zone a genuine NSEC record could be replayed to deny names that exist
+- fix(dns, dnssec): compare names in the form that their signatures cover, without a trailing dot or empty labels and with Unicode labels in Punycode; a trailing dot in the query, or another spelling of the owner of a genuine NSEC record, let that record deny names that exist, and `SecureResolver` rejected genuine answers to a query name with a trailing dot or a Unicode label
 
 ### type system
 
