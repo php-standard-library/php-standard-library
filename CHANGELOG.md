@@ -13,6 +13,7 @@
 - fix(uri): count the characters of a template prefix, such as `{word:2}`, in UTF-8, whatever `mb_internal_encoding()` is
 - fix(mime): parse media types, media ranges, parameters and `Content-Transfer-Encoding` headers, and look up file extensions, whatever `mb_internal_encoding()` is; with `UTF-16`, `MediaType::parse('image/png')` threw
 - fix(type): coerce `"true"` and `"false"` in `bool()`, whatever `mb_internal_encoding()` is
+- fix(terminal): place the cursor of `TextInput` by UTF-8 characters, whatever `mb_internal_encoding()` is
 
 ## 6.4.4
 

@@ -123,22 +123,22 @@ final class TextInput implements WidgetInterface
             $text = Str\width_slice($this->placeholder, 0, $width);
             $buffer->setString($area->x, $y, $text, $this->placeholderStyle);
 
-            $buffer->set($area->x, $y, new Cell(mb_substr($this->placeholder, 0, 1), $this->cursorStyle));
+            $buffer->set($area->x, $y, new Cell(mb_substr($this->placeholder, 0, 1, 'UTF-8'), $this->cursorStyle));
 
             return;
         }
 
-        $valueLen = mb_strlen($this->value);
+        $valueLen = mb_strlen($this->value, 'UTF-8');
         /** @var non-negative-int $cursor */
         $cursor = Math\clamp($this->cursor, 0, $valueLen);
 
-        $widthToCursor = Str\width(mb_substr($this->value, 0, $cursor));
+        $widthToCursor = Str\width(mb_substr($this->value, 0, $cursor, 'UTF-8'));
         $scrollOffset = 0;
         if ($widthToCursor >= $width) {
             for ($offset = 1; $offset <= $cursor; $offset++) {
                 /** @var non-negative-int $len */
                 $len = $cursor - $offset;
-                if (Str\width(mb_substr($this->value, $offset, $len)) < $width) {
+                if (Str\width(mb_substr($this->value, $offset, $len, 'UTF-8')) < $width) {
                     $scrollOffset = $offset;
                     break;
                 }
@@ -151,9 +151,9 @@ final class TextInput implements WidgetInterface
 
         /** @var non-negative-int $beforeLen */
         $beforeLen = $cursor - $scrollOffset;
-        $cursorX = $area->x + Str\width(mb_substr($this->value, $scrollOffset, $beforeLen));
+        $cursorX = $area->x + Str\width(mb_substr($this->value, $scrollOffset, $beforeLen, 'UTF-8'));
         if ($cursorX < $area->right()) {
-            $cursorChar = $cursor < $valueLen ? mb_substr($this->value, $cursor, 1) : "\u{2588}";
+            $cursorChar = $cursor < $valueLen ? mb_substr($this->value, $cursor, 1, 'UTF-8') : "\u{2588}";
 
             $buffer->set($cursorX, $y, new Cell($cursorChar, $this->cursorStyle));
         }
