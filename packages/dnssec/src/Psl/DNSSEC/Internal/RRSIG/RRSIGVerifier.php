@@ -417,7 +417,8 @@ final class RRSIGVerifier
         }
 
         if ($record instanceof SVCBRecord || $record instanceof HTTPSRecord) {
-            $result = pack('n', $record->priority) . Encoder::encodeName(strtolower($record->target), raw: true);
+            // Only the types in RFC 4034 section 6.2 have their names in lowercase.
+            $result = pack('n', $record->priority) . Encoder::encodeName($record->target, raw: true);
             foreach ($record->params as $key => $value) {
                 $result .= pack('nn', $key, strlen($value)) . $value;
             }

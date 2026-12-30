@@ -7,11 +7,13 @@ namespace Psl\DNSSEC\Tests\Unit\Internal;
 use PHPUnit\Framework\TestCase;
 use Psl\DateTime\Duration;
 use Psl\DNS\DNSSEC\Algorithm;
+use Psl\DNS\Record\HTTPSRecord;
 use Psl\DNS\Record\NSECRecord;
 use Psl\DNS\Record\NSRecord;
 use Psl\DNS\Record\RecordInterface;
 use Psl\DNS\Record\RecordType;
 use Psl\DNS\Record\RRSIGRecord;
+use Psl\DNS\Record\SVCBRecord;
 use Psl\DNSSEC\Internal\RRSIG\RRSIGVerifier;
 use ReflectionMethod;
 
@@ -72,6 +74,21 @@ final class SignedDataTest extends TestCase
         $nsec = new NSECRecord('example', Duration::seconds(300), "b\xC3\xBC.example", [RecordType::A]);
 
         static::assertSame(self::rr("\x00\x2F", "\x03b\xC3\xBC\x07example\x00\x00\x01\x40"), self::signed([$nsec]));
+    }
+
+    /**
+     * The names in these types are not among those that become lowercase (RFC 4034 section 6.2).
+     */
+    public function testKeepsTheCaseOfServiceTargets(): void
+    {
+        static::assertSame(
+            self::rr("\x00\x41", "\x00\x01\x03Svc\x07example\x00"),
+            self::signed([new HTTPSRecord('example', Duration::seconds(300), 1, 'Svc.example', [])]),
+        );
+        static::assertSame(
+            self::rr("\x00\x40", "\x00\x01\x03Svc\x07example\x00"),
+            self::signed([new SVCBRecord('example', Duration::seconds(300), 1, 'Svc.example', [])]),
+        );
     }
 
     /**

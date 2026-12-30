@@ -36,6 +36,7 @@
 - fix(dns, dnssec): keep the types that `RecordType` does not have when decoding an NSEC or NSEC3 record, in the new `$unknownTypes` property; without them the signature did not match, so `SecureResolver` rejected genuine denials, such as that of a top-level domain that does not exist
 - fix(dns, dnssec): check the signature of an NSEC record over its next name as it is, with its case and any null byte; `SecureResolver` rejected every answer that needs a denial from zones on Cloudflare, such as `www.example.com`
 - fix(dnssec): keep the keys of the parent zone in `TrustChainResolver` when a DS query finds a signed CNAME, or a DNAME above the name; an alias is not a delegation, and every signed answer that starts at one, such as `www.icann.org`, was rejected
+- fix(dnssec): check the signature of an HTTPS or SVCB record over its target with its case; `SecureResolver` rejected such records with an uppercase letter in their target
 
 ### other
 
