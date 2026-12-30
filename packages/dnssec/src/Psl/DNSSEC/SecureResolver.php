@@ -33,8 +33,11 @@ use Psl\DNSSEC\Internal\RRSIG\RRSIGVerifier;
 use Psl\Exception\LogicException;
 
 use function array_filter;
+use function array_slice;
 use function array_values;
 use function count;
+use function explode;
+use function implode;
 use function rtrim;
 use function spl_object_id;
 use function strpos;
@@ -155,7 +158,7 @@ final readonly class SecureResolver implements ResolverInterface
                 $zone = $dot === false ? '.' : substr($owner, $dot + 1);
             }
 
-            $results[$zone] ??= $this->trustChainResolver->resolve($zone === '' ? '.' : $zone, $cancellation);
+            $results[$zone] ??= $this->resolveChain($zone, $cancellation);
             $result = $results[$zone];
             if ($result->status === TrustChainStatus::Bogus) {
                 throw BrokenTrustChainException::forValidationFailure($result->failure->name ?? 'unknown');
@@ -259,6 +262,29 @@ final readonly class SecureResolver implements ResolverInterface
     }
 
     /**
+     * Get the trust chain of the zone that a canonical name is in.
+     *
+     * A query has Unicode labels in Punycode, which is another name than one with raw octets in a response. The chain can
+     * say nothing about such a name, so its closest ancestor without such labels has to vouch for it.
+     *
+     * @throws RuntimeException If a DNS query fails due to a transport or encoding error.
+     * @throws InvalidArgumentException If the name cannot be encoded.
+     * @throws ProtocolException If a response is malformed or violates the DNS protocol.
+     */
+    private function resolveChain(string $name, CancellationTokenInterface $cancellation): TrustChainResult
+    {
+        $labels = explode('.', DNSName::canonicalize($name));
+        $start = count($labels);
+        while ($start > 0 && DNSName::canonicalizeQuery($labels[$start - 1]) === $labels[$start - 1]) {
+            $start--;
+        }
+
+        $name = implode('.', array_slice($labels, $start));
+
+        return $this->trustChainResolver->resolve($name === '' ? '.' : $name, $cancellation);
+    }
+
+    /**
      * @pure
      */
     private static function labelCount(string $name): int
@@ -301,7 +327,7 @@ final readonly class SecureResolver implements ResolverInterface
                 throw InvalidProofException::forSignedResponse($queryName);
             }
 
-            $result = $this->trustChainResolver->resolve($queryName === '' ? '.' : $queryName, $cancellation);
+            $result = $this->resolveChain($queryName, $cancellation);
             if ($result->status === TrustChainStatus::Insecure) {
                 return self::withoutAuthenticatedData($response);
             }
@@ -361,7 +387,7 @@ final readonly class SecureResolver implements ResolverInterface
             $zone = DNSName::getParentName($zone);
         }
 
-        $result = $this->trustChainResolver->resolve($zone === '' ? '.' : $zone, $cancellation);
+        $result = $this->resolveChain($zone, $cancellation);
         if ($result->status === TrustChainStatus::Insecure) {
             return [false, []];
         }

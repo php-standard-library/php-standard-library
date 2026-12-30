@@ -9,6 +9,7 @@ use PHPUnit\Framework\TestCase;
 use Psl\DateTime\Duration;
 use Psl\DNS\DNSSEC\Algorithm;
 use Psl\DNS\Record\ARecord;
+use Psl\DNS\Record\CNAMERecord;
 use Psl\DNS\Record\DNSKEYRecord;
 use Psl\DNS\Record\NSECRecord;
 use Psl\DNS\Record\RecordInterface;
@@ -89,13 +90,48 @@ final class NameSpellingTest extends TestCase
     }
 
     /**
+     * @return iterable<string, array{bool}>
+     */
+    public static function signatures(): iterable
+    {
+        yield 'signed' => [true];
+        yield 'forged' => [false];
+    }
+
+    /**
+     * An unsigned zone at `xn--bcher-kva.example` says nothing about the name with raw octets, which is another one.
+     */
+    #[DataProvider('signatures')]
+    public function testARawUnicodeTargetDoesNotGetTheStatusOfItsPunycodeName(bool $isSigned): void
+    {
+        $alias = new CNAMERecord('www.example', Duration::seconds(300), 'bücher.example');
+        $target = new ARecord('bücher.example', Duration::seconds(300), Address::v4('192.0.2.1'));
+        $resolver = $this->resolver(
+            $isSigned ? [$alias, $target] : [$alias],
+            [],
+            insecure: ['xn--bcher-kva.example'],
+            unsigned: $isSigned ? [] : [$target],
+        );
+
+        if (!$isSigned) {
+            $this->expectException(InvalidProofException::class);
+        }
+
+        static::assertTrue($resolver->query('www.example', RecordType::A)->authenticatedData);
+    }
+
+    /**
      * @param list<RecordInterface> $answers
      * @param list<RecordInterface> $authority
+     * @param list<string> $insecure
+     * @param list<RecordInterface> $unsigned
      */
     private function resolver(
         array $answers,
         array $authority,
         ResponseCode $code = ResponseCode::NoError,
+        array $insecure = [],
+        array $unsigned = [],
     ): SecureResolver {
         $pair = sodium_crypto_sign_keypair();
         $key = new DNSKEYRecord(
@@ -114,14 +150,14 @@ final class NameSpellingTest extends TestCase
                 new Response(
                     1,
                     $code,
-                    array_merge(...array_map($sign, $answers)),
+                    [...array_merge(...array_map($sign, $answers)), ...$unsigned],
                     array_merge(...array_map($sign, $authority)),
                     [],
                     authenticatedData: true,
                 ),
             );
 
-        return new SecureResolver($inner, new StaticTrustChainResolver(['example' => [$key]]));
+        return new SecureResolver($inner, new StaticTrustChainResolver(['example' => [$key]], $insecure));
     }
 
     private static function sign(RecordInterface $record, DNSKEYRecord $key, string $pair): RRSIGRecord
