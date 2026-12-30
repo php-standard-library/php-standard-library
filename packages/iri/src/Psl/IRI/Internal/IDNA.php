@@ -11,9 +11,8 @@ use function explode;
 use function implode;
 use function mb_check_encoding;
 use function mb_ord;
-use function mb_strlen;
+use function mb_str_split;
 use function mb_strtolower;
-use function mb_substr;
 use function preg_match;
 use function str_ends_with;
 use function str_starts_with;
@@ -134,9 +133,7 @@ final readonly class IDNA
             throw InvalidIRIException::forInvalidIDNALabel($label);
         }
 
-        $length = mb_strlen($normalized, 'UTF-8');
-        for ($i = 0; $i < $length; $i++) {
-            $char = mb_substr($normalized, $i, 1, 'UTF-8');
+        foreach (mb_str_split($normalized, 1, 'UTF-8') as $char) {
             $cp = mb_ord($char, 'UTF-8');
 
             if ($cp < 0x20 || $cp >= 0x7F && $cp <= 0x9F) {

@@ -15,6 +15,7 @@ use function array_fill;
 use function function_exists;
 use function implode;
 use function mb_strlen;
+use function str_repeat;
 
 final class ParseTest extends TestCase
 {
@@ -496,5 +497,16 @@ final class ParseTest extends TestCase
         $this->expectExceptionMessage('The IRI is not valid UTF-8.');
 
         IRI\parse($input);
+    }
+
+    /**
+     * The time must not grow with the square of the length.
+     */
+    public function testLongUnicodeComponents(): void
+    {
+        $long = str_repeat('é', 100_000);
+
+        static::assertSame('/' . $long, IRI\parse('http://example.com/' . $long)->path);
+        static::assertSame($long, IRI\parse('http://example.com/?' . $long)->query);
     }
 }

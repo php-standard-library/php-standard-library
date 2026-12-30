@@ -19,6 +19,7 @@
 - fix(dns): keep a label that is not valid UTF-8 as it is when encoding a name; it was turned into a wrong Punycode label, so DNSSEC signatures over such names never matched
 - fix(punycode): throw `EncodingException` for a string that is not valid UTF-8 in `encode()`, which encoded `?` in place of the invalid bytes
 - fix(iri): throw `InvalidIRIException` for a string that is not valid UTF-8 in `parse()`, which returned an empty IRI, and for a host that is not valid UTF-8 in `IRI::toURI()`
+- fix(iri): parse and convert long IRIs in time that grows with their length, not with its square; a path of 20,000 non-ASCII characters took about a second
 
 ## 6.4.4
 

@@ -17,9 +17,8 @@ use Psl\URI\Internal\Normalizer;
 use Psl\URI\PathKind;
 
 use function mb_ord;
-use function mb_strlen;
+use function mb_str_split;
 use function mb_strtolower;
-use function mb_substr;
 use function preg_match;
 use function str_starts_with;
 use function strpos;
@@ -117,10 +116,7 @@ final class IRIParser
      */
     private static function validateIRICharacters(string $component, bool $allowPrivateUse): void
     {
-        $length = mb_strlen($component, 'UTF-8');
-
-        for ($i = 0; $i < $length; $i++) {
-            $char = mb_substr($component, $i, 1, 'UTF-8');
+        foreach (mb_str_split($component, 1, 'UTF-8') as $char) {
             $cp = mb_ord($char, 'UTF-8');
 
             if ($cp < 0x80) {
