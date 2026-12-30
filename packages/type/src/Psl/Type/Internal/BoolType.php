@@ -11,7 +11,7 @@ use Psl\Type\Exception\CoercionException;
 
 use function is_bool;
 use function is_string;
-use function mb_strtolower;
+use function strtolower;
 
 /**
  * @extends Type\Type<bool>
@@ -52,7 +52,7 @@ final readonly class BoolType extends Type\Type
         }
 
         if (is_string($value)) {
-            $lower = mb_strtolower($value);
+            $lower = strtolower($value);
             if ('true' === $lower) {
                 return true;
             }

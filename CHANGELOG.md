@@ -12,6 +12,7 @@
 - fix(iri): read an IRI as UTF-8, whatever `mb_internal_encoding()` is; with `ISO-8859-1`, `IRI::toURI()` threw for `https://BÜCHER.example/`, and `parse()` threw for some valid characters
 - fix(uri): count the characters of a template prefix, such as `{word:2}`, in UTF-8, whatever `mb_internal_encoding()` is
 - fix(mime): parse media types, media ranges, parameters and `Content-Transfer-Encoding` headers, and look up file extensions, whatever `mb_internal_encoding()` is; with `UTF-16`, `MediaType::parse('image/png')` threw
+- fix(type): coerce `"true"` and `"false"` in `bool()`, whatever `mb_internal_encoding()` is
 
 ## 6.4.4
 
