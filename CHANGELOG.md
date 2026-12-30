@@ -10,6 +10,10 @@
 - fix(dnssec): check all that an NSEC record must prove; genuine records of a delegation, a DNAME record or an alias could be replayed to deny names and types that exist, and `SecureResolver` rejected genuine denials that involve a wildcard, a name that only has names below it, or a zone with a single name
 - fix(dnssec): check all that an NSEC3 record must prove; genuine records of a delegation, a DNAME record or an alias, or records with the Opt-Out flag, could be replayed to deny names and types that exist, and `SecureResolver` rejected genuine denials from zones that do not use Opt-Out. When the record that covers the name has the Opt-Out flag, the denial no longer counts as authenticated, as RFC 5155 requires
 
+### features
+
+- feat(type): add `Type\discriminated_union()`, which reads a key of the value and validates it against the type given for that key's value only, so an error names the path inside that type - [#814](https://github.com/php-standard-library/php-standard-library/pull/814) by @veewee
+
 ### type system
 
 - mark the functions and static methods without side effects as `@pure`, and the methods and constructors without side effects as `@psalm-mutation-free`, across the packages, so Mago accepts them in conditions when `allow-side-effects-in-conditions` is `false`, as in `if ($address->isGlobalUnicast())`. What reads the file system, a process, the clock or a random source, or runs a closure or iterates an iterable that you pass, stays unmarked, except `Type\TypeInterface::matches()`, which can still iterate a `Traversable`.
@@ -385,7 +389,6 @@
 ### features
 
 * feat(type): add `numeric` type - [#793](https://github.com/php-standard-library/php-standard-library/pull/793) by @gsteel
-* feat(type): add `discriminated_union` type - [#TBD](https://github.com/php-standard-library/php-standard-library/pull/TBD)
 
 ### fixes
 
