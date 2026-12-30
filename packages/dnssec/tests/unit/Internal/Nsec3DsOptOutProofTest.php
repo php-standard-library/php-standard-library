@@ -28,6 +28,20 @@ final class Nsec3DsOptOutProofTest extends TestCase
         static::assertTrue(NSEC3ProofValidator::validateDsNonExistence('leaf.unsigned.example.com', $records));
     }
 
+    /**
+     * The name can be an unsigned delegation without a record, so the wildcard says nothing about it.
+     */
+    public function testOptOutProofComesBeforeAWildcardAlias(): void
+    {
+        $records = [
+            self::matching('example.com'),
+            self::covering('unsigned.example.com'),
+            self::matching('*.example.com', [RecordType::CNAME]),
+        ];
+
+        static::assertFalse(NSEC3ProofValidator::validateNodata('unsigned.example.com', RecordType::DS, $records));
+    }
+
     public function testProofWithoutOptOutShowsThatThereIsNoDelegation(): void
     {
         $records = [self::matching('example.com'), self::covering('unsigned.example.com', 0)];

@@ -87,11 +87,13 @@ final class NSEC3ProofValidator
             }
 
             $secure = !self::isOptOut($covering);
+            if ($queryKind === RecordType::DS && !$secure) {
+                return false;
+            }
+
             $matching = self::findMatching($usable, self::hash($wildcard, $nsec3Records[0]));
             if ($matching === null) {
-                return $queryKind === RecordType::DS && !$secure
-                    ? false
-                    : throw InvalidProofException::forNSEC3NameNotMatched($queryName);
+                throw InvalidProofException::forNSEC3NameNotMatched($queryName);
             }
         }
 

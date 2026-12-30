@@ -220,6 +220,7 @@ final readonly class SecureResolver implements ResolverInterface
                 $queryType,
                 $cancellation,
                 $verifiedAuthority,
+                $secure,
             );
             $secure = $authoritySecure && $secure;
         }
@@ -245,7 +246,14 @@ final readonly class SecureResolver implements ResolverInterface
         );
 
         return $negative
-            ? $this->validateNegativeResponse($validated, $terminalName, $queryType, $cancellation, $verifiedAuthority)
+            ? $this->validateNegativeResponse(
+                $validated,
+                $terminalName,
+                $queryType,
+                $cancellation,
+                $verifiedAuthority,
+                $secure,
+            )
             : $validated;
     }
 
@@ -263,6 +271,7 @@ final readonly class SecureResolver implements ResolverInterface
      * Validate a negative response (NXDOMAIN or NODATA) using NSEC/NSEC3 proofs.
      *
      * @param array<string, true> $verifiedAuthority Proof RRsets checked for earlier wildcard aliases.
+     * @param bool $areAliasesSecure Whether the zones of all earlier aliases are signed.
      *
      * @throws RuntimeException If a DNS query fails due to a transport or encoding error.
      * @throws InvalidArgumentException If the query name or options are invalid.
@@ -278,6 +287,7 @@ final readonly class SecureResolver implements ResolverInterface
         RecordType $queryKind,
         CancellationTokenInterface $cancellation,
         array $verifiedAuthority = [],
+        bool $areAliasesSecure = true,
     ): Response {
         $nsecPresent =
             DNSSECVerification::filterRecords($response->authority, RecordType::NSEC) !== []
@@ -312,6 +322,7 @@ final readonly class SecureResolver implements ResolverInterface
             $queryKind,
             $cancellation,
             $verifiedAuthority,
+            $areAliasesSecure,
         );
         if (!$secure) {
             return self::withoutAuthenticatedData($response);
@@ -328,7 +339,11 @@ final readonly class SecureResolver implements ResolverInterface
     /**
      * Authenticate terminal proofs and require coverage for all authority proof RRsets.
      *
+     * After an insecure alias, such as one from a wildcard in a zone with NSEC3 Opt-Out, the response is not authenticated
+     * in any case, and the proofs of the alias's zone can stay unchecked.
+     *
      * @param array<string, true> $verifiedAuthority Proof RRsets checked for earlier wildcard aliases.
+     * @param bool $areAliasesSecure Whether the zones of all earlier aliases are signed.
      *
      * @return array{bool, list<RecordInterface>} Whether the zone is secure, and its verified proofs.
      */
@@ -338,6 +353,7 @@ final readonly class SecureResolver implements ResolverInterface
         RecordType $queryKind,
         CancellationTokenInterface $cancellation,
         array $verifiedAuthority = [],
+        bool $areAliasesSecure = true,
     ): array {
         $zone = $queryName;
         if ($queryKind === RecordType::DS) {
@@ -359,7 +375,7 @@ final readonly class SecureResolver implements ResolverInterface
         }
 
         foreach (self::proofRecords($response->authority) as $proof) {
-            if (!isset($verifiedAuthority[AnswerRrsets::id($proof->name, $proof->kind)])) {
+            if ($areAliasesSecure && !isset($verifiedAuthority[AnswerRrsets::id($proof->name, $proof->kind)])) {
                 throw SignatureFailedException::forRRSIG($proof->kind->name);
             }
         }

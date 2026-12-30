@@ -17,6 +17,7 @@ use Psl\DNS\Record\RRSIGRecord;
 use Psl\DNS\ResolverInterface;
 use Psl\DNS\Response;
 use Psl\DNS\ResponseCode;
+use Psl\DNSSEC\Exception\InvalidProofException;
 use Psl\DNSSEC\Exception\SignatureFailedException;
 use Psl\DNSSEC\Internal\KeyTag;
 use Psl\DNSSEC\Internal\RRSIG\RRSIGVerifier;
@@ -173,15 +174,70 @@ final class MixedWildcardProofTest extends TestCase
     }
 
     /**
+     * In a zone with NSEC3 Opt-Out, the name of a wildcard alias counts as insecure, since it can be an unsigned
+     * delegation. The response still holds the proof of that zone.
+     */
+    public function testProofOfAnInsecureAliasDoesNotHideAValidTargetProof(): void
+    {
+        [$answers, $authority, $target] = self::insecureAliasDenial('other');
+        $response = $this->resolver(
+            $answers,
+            $authority,
+            [$target],
+            ResponseCode::NonExistentDomain,
+            ['www.example'],
+        )->query('www.example', RecordType::A);
+
+        static::assertFalse($response->authenticatedData);
+        static::assertSame(ResponseCode::NonExistentDomain, $response->code);
+    }
+
+    public function testInsecureAliasDoesNotReplaceTheTargetProof(): void
+    {
+        [$answers, $authority, $target] = self::insecureAliasDenial('z.other');
+        $resolver = $this->resolver($answers, $authority, [$target], ResponseCode::NonExistentDomain, ['www.example']);
+
+        $this->expectException(InvalidProofException::class);
+        $resolver->query('www.example', RecordType::A);
+    }
+
+    /**
+     * @return array{list<RecordInterface>, list<RecordInterface>, DNSKEYRecord} The answer, authority and target key.
+     */
+    private static function insecureAliasDenial(string $targetProofOwner): array
+    {
+        $sourcePair = sodium_crypto_sign_keypair();
+        $source = self::key('example', $sourcePair);
+        $targetPair = sodium_crypto_sign_keypair();
+        $target = self::key('other', $targetPair);
+        $alias = new CNAMERecord('www.example', Duration::seconds(300), 'missing.other');
+        $sourceProof = new NSECRecord('example', Duration::seconds(300), 'zzz.example', [RecordType::SOA]);
+        $targetProof = new NSECRecord($targetProofOwner, Duration::seconds(300), 'zzz.other', [RecordType::SOA]);
+
+        return [
+            [$alias, self::sign($alias, $source, $sourcePair, 1)],
+            [
+                $sourceProof,
+                self::sign($sourceProof, $source, $sourcePair),
+                $targetProof,
+                self::sign($targetProof, $target, $targetPair),
+            ],
+            $target,
+        ];
+    }
+
+    /**
      * @param list<RecordInterface> $answers
      * @param list<RecordInterface> $authority
      * @param list<DNSKEYRecord> $keys
+     * @param list<string> $insecure
      */
     private function resolver(
         array $answers,
         array $authority,
         array $keys,
         ResponseCode $code = ResponseCode::NoError,
+        array $insecure = [],
     ): SecureResolver {
         $inner = $this->createStub(ResolverInterface::class);
         $inner->method('query')->willReturn(new Response(1, $code, $answers, $authority, [], authenticatedData: true));
@@ -190,7 +246,7 @@ final class MixedWildcardProofTest extends TestCase
             $zones[$key->name][] = $key;
         }
 
-        return new SecureResolver($inner, new StaticTrustChainResolver($zones));
+        return new SecureResolver($inner, new StaticTrustChainResolver($zones, $insecure));
     }
 
     private static function key(string $zone, string $pair): DNSKEYRecord
