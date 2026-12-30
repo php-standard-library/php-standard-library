@@ -33,6 +33,17 @@ final class PunycodeTest extends TestCase
         yield 'German bücher' => ['bcher-kva', 'bücher'];
     }
 
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function invalidUtf8Provider(): iterable
+    {
+        yield 'byte that UTF-8 never uses' => ["b\xFFcher"];
+        yield 'cut off sequence' => ["b\xC3"];
+        yield 'surrogate' => ["\xED\xA0\x80"];
+        yield 'overlong form' => ["\xC0\xAF"];
+    }
+
     #[DataProvider('encodeProvider')]
     public function testEncode(string $input, string $expected): void
     {
@@ -158,5 +169,14 @@ final class PunycodeTest extends TestCase
         $decoded = Punycode\decode($encoded);
 
         static::assertSame($input, $decoded);
+    }
+
+    #[DataProvider('invalidUtf8Provider')]
+    public function testEncodeRejectsInvalidUtf8(string $input): void
+    {
+        $this->expectException(EncodingException::class);
+        $this->expectExceptionMessage('Invalid Punycode input: not valid UTF-8.');
+
+        Punycode\encode($input);
     }
 }

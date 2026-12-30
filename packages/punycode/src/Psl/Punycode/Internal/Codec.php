@@ -14,6 +14,7 @@ use function chr;
 use function count;
 use function implode;
 use function intdiv;
+use function mb_check_encoding;
 use function mb_chr;
 use function mb_ord;
 use function mb_strlen;
@@ -278,10 +279,16 @@ final class Codec
     /**
      * @return list<int>
      *
+     * @throws EncodingException If the input is not valid UTF-8.
+     *
      * @pure
      */
     private static function toCodePoints(string $input): array
     {
+        if (!mb_check_encoding($input, 'UTF-8')) {
+            throw EncodingException::forInvalidInput('not valid UTF-8');
+        }
+
         $points = [];
         $length = mb_strlen($input, 'UTF-8');
         for ($i = 0; $i < $length; $i++) {

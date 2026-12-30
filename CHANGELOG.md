@@ -17,6 +17,7 @@
 - fix(message): keep a display name that cannot be decoded, such as one with an unknown charset, in `Mailbox::parse()` and `Group::parse()`; they threw `Psl\Encoding\Exception\ParsingException`, so one such `From` header made `new Message()` throw
 - fix(encoding): reject names that are not a charset in `EncodedWord\decode()`: `auto`, which let `mb_language()` choose the charset, lists such as `UTF-8,SJIS`, and `HTML`, `BASE64`, `Quoted-Printable` and `uuencode`, which decoded the text a second time
 - fix(dns): keep a label that is not valid UTF-8 as it is when encoding a name; it was turned into a wrong Punycode label, so DNSSEC signatures over such names never matched
+- fix(punycode): throw `EncodingException` for a string that is not valid UTF-8 in `encode()`, which encoded `?` in place of the invalid bytes
 
 ## 6.4.4
 
