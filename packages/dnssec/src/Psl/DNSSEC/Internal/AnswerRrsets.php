@@ -14,8 +14,8 @@ use Psl\DNS\Record\RecordType;
 use Psl\DNS\Record\RRSIGRecord;
 use Psl\DNSSEC\Exception\InvalidProofException;
 
+use function array_slice;
 use function count;
-use function str_ends_with;
 use function strlen;
 use function substr;
 
@@ -65,22 +65,17 @@ final class AnswerRrsets
             $cnameId = self::id($name, RecordType::CNAME);
             $cname = $rrsets[$cnameId][0] ?? null;
             $dname = null;
-            foreach ($rrsets as $rrset) {
-                $candidate = $rrset[0];
-                if (
-                    $candidate instanceof DNAMERecord
-                    && str_ends_with($name, '.' . DNSName::canonicalize($candidate->name))
-                    && (
-                        $dname === null
-                        || strlen(DNSName::canonicalize($candidate->name)) > strlen(DNSName::canonicalize($dname->name))
-                    )
-                ) {
-                    $dname = $candidate;
+            $dnameId = '';
+            // The closest DNAME above the name applies. The root has none.
+            foreach (array_slice(DNSName::getAncestors($name), 1, -1) as $ancestor) {
+                $dnameId = $ancestor . '/' . RecordType::DNAME->value;
+                $dname = $rrsets[$dnameId][0] ?? null;
+                if ($dname !== null) {
+                    break;
                 }
             }
 
-            if ($dname !== null) {
-                $dnameId = self::id($dname->name, RecordType::DNAME);
+            if ($dname instanceof DNAMERecord) {
                 if (count($rrsets[$dnameId]) !== 1) {
                     throw InvalidProofException::forRRSIG($name);
                 }
@@ -90,7 +85,7 @@ final class AnswerRrsets
                     substr($name, 0, -strlen(DNSName::canonicalize($dname->name)))
                         . DNSName::canonicalize($dname->target),
                 );
-                Encoder::encodeName($target);
+                Encoder::encodeName($target, raw: true);
                 if ($cname instanceof CNAMERecord) {
                     if (count($rrsets[$cnameId]) !== 1 || DNSName::canonicalize($cname->target) !== $target) {
                         throw InvalidProofException::forRRSIG($name);

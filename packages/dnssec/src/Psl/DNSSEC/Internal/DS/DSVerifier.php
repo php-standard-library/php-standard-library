@@ -45,7 +45,7 @@ final class DSVerifier
             DigestAlgorithm::SHA384 => Hash\Algorithm::Sha384,
         };
 
-        $ownerWire = Encoder::encodeName(strtolower($ownerName));
+        $ownerWire = Encoder::encodeName(strtolower($ownerName), raw: true);
         $dnskeyRdata = pack('nCC', $dnskey->flags, $dnskey->protocol, $dnskey->algorithm->value) . $dnskey->publicKey;
 
         $digest = Hash\hash($ownerWire . $dnskeyRdata, $hashAlgorithm);

@@ -65,6 +65,16 @@ final class SignedDataTest extends TestCase
     }
 
     /**
+     * A label can hold any octets (RFC 2181 section 11), and the signature covers them as they were sent.
+     */
+    public function testKeepsUnicodeLabelsAsTheyAre(): void
+    {
+        $nsec = new NSECRecord('example', Duration::seconds(300), "b\xC3\xBC.example", [RecordType::A]);
+
+        static::assertSame(self::rr("\x00\x2F", "\x03b\xC3\xBC\x07example\x00\x00\x01\x40"), self::signed([$nsec]));
+    }
+
+    /**
      * @param non-empty-list<RecordInterface> $rrset
      */
     private static function signed(array $rrset): string

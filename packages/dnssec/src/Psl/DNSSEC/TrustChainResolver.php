@@ -94,7 +94,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
      */
     private function doResolve(string $zone, CancellationTokenInterface $cancellation): TrustChainResult
     {
-        $zone = DNSName::canonicalize($zone);
+        $zone = DNSName::canonicalizeQuery($zone);
         $zone = $zone === '' ? '.' : $zone;
         $zones = self::buildZoneChain($zone);
 

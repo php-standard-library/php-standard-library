@@ -90,7 +90,7 @@ final readonly class SecureResolver implements ResolverInterface
     ): Response {
         $response = $this->resolver->query($name, $type, $cancellation, $ednsOptions);
 
-        $queryName = DNSName::canonicalize($name);
+        $queryName = DNSName::canonicalizeQuery($name);
         try {
             return $response->answers === []
                 ? $this->validateNegativeResponse($response, $queryName, $type, $cancellation)

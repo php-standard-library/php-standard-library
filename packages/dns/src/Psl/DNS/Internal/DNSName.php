@@ -6,13 +6,13 @@ namespace Psl\DNS\Internal;
 
 use Psl\DNS\Exception\InvalidArgumentException;
 
+use function array_filter;
 use function array_reverse;
 use function count;
 use function explode;
 use function implode;
 use function min;
 use function ord;
-use function rtrim;
 use function strcmp;
 use function strpos;
 use function strtolower;
@@ -26,21 +26,34 @@ use function substr;
 final class DNSName
 {
     /**
-     * Get the one spelling of a name that all others with the same encoded form share.
+     * Get the spelling of a name that all its other spellings share: in lowercase, without a trailing dot or empty labels.
      *
-     * It is in lowercase, has no trailing dot or empty labels, and has its Unicode labels in Punycode, like the name
-     * that a signature covers. The root is an empty string. A name that cannot be encoded only loses its case and
-     * trailing dot.
+     * The root is an empty string. Unicode labels stay as they are, since a label in a response can hold any octets, and
+     * its signature covers those. Use `canonicalizeQuery()` for a name from a caller.
      *
      * @pure
      */
     public static function canonicalize(string $name): string
     {
-        $name = strtolower($name);
+        return implode('.', array_filter(
+            explode('.', strtolower($name)),
+            static fn(string $label): bool => $label !== '',
+        ));
+    }
+
+    /**
+     * Get the canonical form of a name from a caller, with its Unicode labels in Punycode, as in the query that is sent.
+     *
+     * A name that cannot be encoded keeps its Unicode labels.
+     *
+     * @pure
+     */
+    public static function canonicalizeQuery(string $name): string
+    {
         try {
-            $wire = Encoder::encodeName($name, allowNull: true);
+            $wire = Encoder::encodeName($name);
         } catch (InvalidArgumentException) {
-            return rtrim($name, '.');
+            return self::canonicalize($name);
         }
 
         $labels = [];
@@ -48,7 +61,7 @@ final class DNSName
             $labels[] = substr($wire, $offset + 1, $length);
         }
 
-        return implode('.', $labels);
+        return strtolower(implode('.', $labels));
     }
 
     /**

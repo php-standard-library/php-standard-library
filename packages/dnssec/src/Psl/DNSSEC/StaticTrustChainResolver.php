@@ -23,7 +23,7 @@ use function substr;
 final readonly class StaticTrustChainResolver implements TrustChainResolverInterface
 {
     /**
-     * Map of lowercased zone names to validated DNSKEY records.
+     * Map of canonical zone names to validated DNSKEY records.
      *
      * @var array<string, list<DNSKEYRecord>>
      */
@@ -46,14 +46,14 @@ final readonly class StaticTrustChainResolver implements TrustChainResolverInter
     {
         $normalized = [];
         foreach ($keys as $zone => $dnskeys) {
-            $normalized[DNSName::canonicalize($zone)] = $dnskeys;
+            $normalized[DNSName::canonicalizeQuery($zone)] = $dnskeys;
         }
 
         $this->keys = $normalized;
 
         $normalizedInsecure = [];
         foreach ($insecureZones as $zone) {
-            $normalizedInsecure[DNSName::canonicalize($zone)] = true;
+            $normalizedInsecure[DNSName::canonicalizeQuery($zone)] = true;
         }
 
         $this->insecureZones = $normalizedInsecure;
@@ -68,7 +68,7 @@ final readonly class StaticTrustChainResolver implements TrustChainResolverInter
         string $zone,
         CancellationTokenInterface $cancellation = new NullCancellationToken(),
     ): TrustChainResult {
-        $normalizedZone = DNSName::canonicalize($zone);
+        $normalizedZone = DNSName::canonicalizeQuery($zone);
 
         while (true) {
             if (isset($this->insecureZones[$normalizedZone])) {

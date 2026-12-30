@@ -173,9 +173,10 @@ final class EncoderTest extends TestCase
         Encoder::encodeName("exam\x00ple.com");
     }
 
-    public function testEncodeNameKeepsAnAllowedNullByte(): void
+    public function testEncodeNameKeepsRawLabels(): void
     {
-        static::assertSame("\x01\x00\x07example\x00", Encoder::encodeName("\x00.example", allowNull: true));
+        static::assertSame("\x01\x00\x07example\x00", Encoder::encodeName("\x00.example", raw: true));
+        static::assertSame("\x03b\xC3\xBC\x07example\x00", Encoder::encodeName("b\xC3\xBC.example", raw: true));
     }
 
     public function testEncodeNameTotalTooLong(): void

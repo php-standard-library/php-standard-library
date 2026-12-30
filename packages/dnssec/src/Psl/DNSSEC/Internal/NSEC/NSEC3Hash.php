@@ -50,7 +50,7 @@ final class NSEC3Hash
         }
 
         try {
-            $wireOwner = Encoder::encodeName(strtolower($name));
+            $wireOwner = Encoder::encodeName(strtolower($name), raw: true);
             $saltBinary = $salt !== '' ? hex2bin($salt) : '';
             if (false === $saltBinary) {
                 $saltBinary = '';

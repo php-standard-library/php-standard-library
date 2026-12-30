@@ -58,27 +58,33 @@ final class DnsNameTest extends TestCase
         static::assertGreaterThan(0, DNSName::canonicalOrder('z.example.com', 'a.example.com'));
     }
 
-    public function testCanonicalizeGivesNamesWithOneEncodedFormOneSpelling(): void
+    public function testCanonicalizeGivesOneSpelling(): void
     {
         static::assertSame('www.example.com', DNSName::canonicalize('WWW..Example.com.'));
-        static::assertSame('xn--bcher-kva.example', DNSName::canonicalize('bücher.example'));
+        static::assertSame('bücher.example', DNSName::canonicalize('bücher.example'));
         static::assertSame("\x00.example", DNSName::canonicalize("\x00.example"));
         static::assertSame('', DNSName::canonicalize('.'));
         static::assertSame('', DNSName::canonicalize(''));
     }
 
-    public function testCanonicalizeKeepsANameThatCannotBeEncoded(): void
+    public function testCanonicalizeQueryUsesPunycode(): void
+    {
+        static::assertSame('xn--bcher-kva.example', DNSName::canonicalizeQuery('Bücher..Example.'));
+        static::assertSame('0.example', DNSName::canonicalizeQuery('0.example'));
+        static::assertSame('', DNSName::canonicalizeQuery('.'));
+    }
+
+    public function testCanonicalizeQueryKeepsANameThatCannotBeEncoded(): void
     {
         $label = str_repeat('a', 64);
 
-        static::assertSame($label . '.example', DNSName::canonicalize($label . '.EXAMPLE.'));
+        static::assertSame($label . '.example', DNSName::canonicalizeQuery($label . '.EXAMPLE.'));
     }
 
     public function testComparisonsIgnoreTheSpelling(): void
     {
         static::assertTrue(DNSName::caselessEquals('m..example', 'm.example.'));
         static::assertSame(0, DNSName::canonicalOrder('m..example', 'm.example.'));
-        static::assertGreaterThan(0, DNSName::canonicalOrder('bücher.example', 'c.example'));
     }
 
     public function testCanonicalOrderComparesDigitsAsOctets(): void

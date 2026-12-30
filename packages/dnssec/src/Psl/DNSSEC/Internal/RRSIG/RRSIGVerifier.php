@@ -178,7 +178,7 @@ final class RRSIGVerifier
      */
     private static function buildSignedData(RRSIGRecord $rrsig, array $rrset): string
     {
-        $signerWire = Encoder::encodeName(strtolower($rrsig->signer));
+        $signerWire = Encoder::encodeName(strtolower($rrsig->signer), raw: true);
 
         $rrsigPrefix =
             pack(
@@ -223,7 +223,7 @@ final class RRSIGVerifier
 
         return Encoder::encodeName(
             $expanded > 0 ? '*.' . implode('.', array_slice($labels, $expanded)) : $name,
-            allowNull: true,
+            raw: true,
         );
     }
 
@@ -245,15 +245,15 @@ final class RRSIGVerifier
         }
 
         if ($record instanceof NSRecord) {
-            return Encoder::encodeName(strtolower($record->host));
+            return Encoder::encodeName(strtolower($record->host), raw: true);
         }
 
         if ($record instanceof CNAMERecord || $record instanceof DNAMERecord) {
-            return Encoder::encodeName(strtolower($record->target));
+            return Encoder::encodeName(strtolower($record->target), raw: true);
         }
 
         if ($record instanceof MXRecord) {
-            return pack('n', $record->preference) . Encoder::encodeName(strtolower($record->exchange));
+            return pack('n', $record->preference) . Encoder::encodeName(strtolower($record->exchange), raw: true);
         }
 
         if ($record instanceof TXTRecord) {
@@ -267,8 +267,8 @@ final class RRSIGVerifier
 
         if ($record instanceof SOARecord) {
             return (
-                Encoder::encodeName(strtolower($record->masterName))
-                . Encoder::encodeName(strtolower($record->responsibleName))
+                Encoder::encodeName(strtolower($record->masterName), raw: true)
+                . Encoder::encodeName(strtolower($record->responsibleName), raw: true)
                 . pack(
                     'NNNNN',
                     $record->serial,
@@ -296,7 +296,7 @@ final class RRSIGVerifier
         if ($record instanceof NSECRecord) {
             // Unlike other names, the next name keeps its case (RFC 6840 section 5.1).
             return (
-                Encoder::encodeName($record->nextDomainName, allowNull: true)
+                Encoder::encodeName($record->nextDomainName, raw: true)
                 . TypeBitmap::encode($record->types, $record->unknownTypes)
             );
         }
@@ -339,7 +339,7 @@ final class RRSIGVerifier
         }
 
         if ($record instanceof PTRRecord) {
-            return Encoder::encodeName(strtolower($record->target));
+            return Encoder::encodeName(strtolower($record->target), raw: true);
         }
 
         if ($record instanceof CAARecord) {
@@ -349,7 +349,7 @@ final class RRSIGVerifier
         if ($record instanceof SRVRecord) {
             return (
                 pack('nnn', $record->priority, $record->weight, $record->port)
-                . Encoder::encodeName(strtolower($record->target))
+                . Encoder::encodeName(strtolower($record->target), raw: true)
             );
         }
 
@@ -395,7 +395,7 @@ final class RRSIGVerifier
                 . $record->services
                 . pack('C', strlen($record->regexp))
                 . $record->regexp
-                . Encoder::encodeName(strtolower($record->replacement))
+                . Encoder::encodeName(strtolower($record->replacement), raw: true)
             );
         }
 
@@ -411,13 +411,13 @@ final class RRSIGVerifier
                     $record->inception,
                     $record->keyTag,
                 )
-                . Encoder::encodeName(strtolower($record->signer))
+                . Encoder::encodeName(strtolower($record->signer), raw: true)
                 . $record->signature
             );
         }
 
         if ($record instanceof SVCBRecord || $record instanceof HTTPSRecord) {
-            $result = pack('n', $record->priority) . Encoder::encodeName(strtolower($record->target));
+            $result = pack('n', $record->priority) . Encoder::encodeName(strtolower($record->target), raw: true);
             foreach ($record->params as $key => $value) {
                 $result .= pack('nn', $key, strlen($value)) . $value;
             }

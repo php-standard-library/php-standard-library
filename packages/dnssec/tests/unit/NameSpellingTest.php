@@ -17,7 +17,9 @@ use Psl\DNS\Record\RRSIGRecord;
 use Psl\DNS\ResolverInterface;
 use Psl\DNS\Response;
 use Psl\DNS\ResponseCode;
+use Psl\DNSSEC\Exception\ExceptionInterface;
 use Psl\DNSSEC\Exception\InvalidProofException;
+use Psl\DNSSEC\Exception\SignatureFailedException;
 use Psl\DNSSEC\Internal\KeyTag;
 use Psl\DNSSEC\Internal\RRSIG\RRSIGVerifier;
 use Psl\DNSSEC\SecureResolver;
@@ -31,29 +33,33 @@ use function sodium_crypto_sign_detached;
 use function sodium_crypto_sign_keypair;
 use function sodium_crypto_sign_publickey;
 use function sodium_crypto_sign_secretkey;
+use function str_contains;
 
 final class NameSpellingTest extends TestCase
 {
     /**
-     * Each spelling has the encoded form of the owner, so the signature of its record is valid for it too.
+     * Spellings of `xn--bcher-kva.example`, whose record is signed.
      *
-     * @return iterable<string, array{string}>
+     * @return iterable<string, array{string, class-string<ExceptionInterface>}>
      */
     public static function spellings(): iterable
     {
-        yield 'label that ends in a dot' => ['xn--bcher-kva..example'];
-        yield 'label that starts with a dot' => ['.xn--bcher-kva.example'];
-        yield 'Unicode label' => ['bücher.example'];
+        yield 'label that ends in a dot' => ['xn--bcher-kva..example', InvalidProofException::class];
+        yield 'label that starts with a dot' => ['.xn--bcher-kva.example', InvalidProofException::class];
+        yield 'Unicode label' => ['bücher.example', SignatureFailedException::class];
     }
 
+    /**
+     * @param class-string<ExceptionInterface> $exception
+     */
     #[DataProvider('spellings')]
-    public function testAnotherSpellingOfAnOwnerDoesNotWidenItsDenial(string $owner): void
+    public function testAnotherSpellingOfAnOwnerDoesNotWidenItsDenial(string $owner, string $exception): void
     {
         $apex = new NSECRecord('example', Duration::seconds(300), 'a.example', [RecordType::SOA]);
         $nsec = new NSECRecord($owner, Duration::seconds(300), 'z.example', [RecordType::A]);
         $resolver = $this->resolver([], [$apex, $nsec], ResponseCode::NonExistentDomain);
 
-        $this->expectException(InvalidProofException::class);
+        $this->expectException($exception);
         $resolver->query('host.example', RecordType::A);
     }
 
@@ -133,7 +139,11 @@ final class NameSpellingTest extends TestCase
             $key->name,
             $signature,
         );
-        $data = new ReflectionMethod(RRSIGVerifier::class, 'buildSignedData')->invoke(null, $rrsig(''), [$record]);
+        // The zone signs its own spelling of the owner, whatever the record says.
+        $signed = $record instanceof NSECRecord && str_contains($record->name, 'cher')
+            ? new NSECRecord('xn--bcher-kva.example', $record->duration, $record->nextDomainName, $record->types)
+            : $record;
+        $data = new ReflectionMethod(RRSIGVerifier::class, 'buildSignedData')->invoke(null, $rrsig(''), [$signed]);
 
         return $rrsig(sodium_crypto_sign_detached($data, sodium_crypto_sign_secretkey($pair)));
     }

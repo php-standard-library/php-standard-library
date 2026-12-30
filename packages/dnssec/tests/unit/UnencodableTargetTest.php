@@ -25,6 +25,10 @@ use Psl\DNSSEC\TrustChainResult;
 use Psl\DNSSEC\TrustChainStatus;
 use Psl\IP\Address;
 
+use function array_fill;
+use function implode;
+use function str_repeat;
+
 final class UnencodableTargetTest extends TestCase
 {
     /**
@@ -45,7 +49,7 @@ final class UnencodableTargetTest extends TestCase
             [new SOARecord('example', $ttl, 'ns.example', 'mail.example', 1, $ttl, $ttl, $ttl, $ttl)],
         ];
         yield 'CNAME and its target' => [[$cname, new ARecord($cname->target, $ttl, Address::v4('192.0.2.1'))]];
-        yield 'DNAME' => [[new DNAMERecord('example', $ttl, self::LONG_LABEL)]];
+        yield 'DNAME' => [[new DNAMERecord('example', $ttl, implode('.', array_fill(0, 4, str_repeat('a', 62))))]];
     }
 
     /**
@@ -59,7 +63,7 @@ final class UnencodableTargetTest extends TestCase
         $inner->method('query')->willReturn(new Response(1, ResponseCode::NoError, $answers, $authority, []));
 
         $this->expectException(ProtocolException::class);
-        $this->expectExceptionMessage('exceeds maximum length of 63 octets');
+        $this->expectExceptionMessageMatches('/exceeds maximum (encoded )?length of (63|255) octets/');
 
         $this->secure($inner)->query('www.example', RecordType::A);
     }
