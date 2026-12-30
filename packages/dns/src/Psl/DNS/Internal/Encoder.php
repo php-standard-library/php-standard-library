@@ -75,11 +75,14 @@ final class Encoder
      * Non-ASCII labels are converted to Punycode (ACE form) per RFC 5891. A label that is not
      * valid UTF-8 is kept as it is, since a DNS label can hold any octets (RFC 2181 section 11).
      *
+     * @param bool $allowNull Whether a label can hold a null byte, as in the NSEC records of servers that make one
+     *                        for each query (RFC 4470). A name from a caller never should.
+     *
      * @throws InvalidArgumentException If the domain name cannot be encoded to wire format.
      *
      * @pure
      */
-    public static function encodeName(string $name): string
+    public static function encodeName(string $name, bool $allowNull = false): string
     {
         $labels = explode('.', $name);
         $encoded = '';
@@ -98,7 +101,7 @@ final class Encoder
             }
 
             if ($length > 0) {
-                if (str_contains($label, "\x00")) {
+                if (!$allowNull && str_contains($label, "\x00")) {
                     throw InvalidArgumentException::forLabelContainsNull();
                 }
 

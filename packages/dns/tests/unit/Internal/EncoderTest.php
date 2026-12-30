@@ -173,6 +173,11 @@ final class EncoderTest extends TestCase
         Encoder::encodeName("exam\x00ple.com");
     }
 
+    public function testEncodeNameKeepsAnAllowedNullByte(): void
+    {
+        static::assertSame("\x01\x00\x07example\x00", Encoder::encodeName("\x00.example", allowNull: true));
+    }
+
     public function testEncodeNameTotalTooLong(): void
     {
         $this->expectException(InvalidArgumentException::class);

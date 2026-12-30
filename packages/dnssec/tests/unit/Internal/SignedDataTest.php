@@ -55,6 +55,16 @@ final class SignedDataTest extends TestCase
     }
 
     /**
+     * A server that signs a denial for each query uses the name with a null byte before it as the next name.
+     */
+    public function testKeepsTheNextNameAsItIs(): void
+    {
+        $nsec = new NSECRecord('example', Duration::seconds(300), "\x00.WWW.example", [RecordType::A]);
+
+        static::assertSame(self::rr("\x00\x2F", "\x01\x00\x03WWW\x07example\x00\x00\x01\x40"), self::signed([$nsec]));
+    }
+
+    /**
      * @param non-empty-list<RecordInterface> $rrset
      */
     private static function signed(array $rrset): string

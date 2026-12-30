@@ -30,6 +30,7 @@
 - fix(dnssec): throw `Psl\DNS\Exception\ProtocolException` in `SecureResolver::query()` for a response with a name that cannot be encoded, such as a CNAME or DNAME target that is too long; it threw `Psl\DNS\Exception\InvalidArgumentException`, as if the query name were wrong
 - fix(dnssec): order the records of an RRset by their data and not by its length before checking a signature; `SecureResolver` rejected many genuine answers with records of different lengths, such as the NS records of `isc.org`
 - fix(dns, dnssec): keep the types that `RecordType` does not have when decoding an NSEC or NSEC3 record, in the new `$unknownTypes` property; without them the signature did not match, so `SecureResolver` rejected genuine denials, such as that of a top-level domain that does not exist
+- fix(dns, dnssec): check the signature of an NSEC record over its next name as it is, with its case and any null byte; `SecureResolver` rejected every answer that needs a denial from zones on Cloudflare, such as `www.example.com`
 
 ### other
 

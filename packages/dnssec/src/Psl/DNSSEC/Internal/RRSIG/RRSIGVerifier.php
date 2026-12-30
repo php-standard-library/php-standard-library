@@ -178,7 +178,7 @@ final class RRSIGVerifier
      */
     private static function buildSignedData(RRSIGRecord $rrsig, array $rrset): string
     {
-        $signerWire = Encoder::encodeName($rrsig->signer);
+        $signerWire = Encoder::encodeName(strtolower($rrsig->signer));
 
         $rrsigPrefix =
             pack(
@@ -221,7 +221,10 @@ final class RRSIGVerifier
         $labels = array_values(array_filter(explode('.', $name), static fn(string $l): bool => $l !== ''));
         $expanded = count($labels) - $signedLabels;
 
-        return Encoder::encodeName($expanded > 0 ? '*.' . implode('.', array_slice($labels, $expanded)) : $name);
+        return Encoder::encodeName(
+            $expanded > 0 ? '*.' . implode('.', array_slice($labels, $expanded)) : $name,
+            allowNull: true,
+        );
     }
 
     /**
@@ -291,8 +294,9 @@ final class RRSIGVerifier
         }
 
         if ($record instanceof NSECRecord) {
+            // Unlike other names, the next name keeps its case (RFC 6840 section 5.1).
             return (
-                Encoder::encodeName(strtolower($record->nextDomainName))
+                Encoder::encodeName($record->nextDomainName, allowNull: true)
                 . TypeBitmap::encode($record->types, $record->unknownTypes)
             );
         }
