@@ -17,9 +17,7 @@ use function count;
 use function explode;
 use function implode;
 use function in_array;
-use function rtrim;
 use function str_ends_with;
-use function strtolower;
 
 /**
  * Validates NSEC/NSEC3 denial-of-existence proofs per RFC 4034 and RFC 5155.
@@ -118,15 +116,15 @@ final class NSECProofValidator
      */
     public static function validateWildcard(string $queryName, int $labels, array $authorityRecords, string $zone): bool
     {
-        $name = rtrim(strtolower($queryName), '.');
+        $name = DNSName::canonicalize($queryName);
         $parts = explode('.', $name);
         if ($labels < 0 || $labels >= count($parts)) {
             throw InvalidProofException::forNSECProof($queryName);
         }
 
         $closest = implode('.', array_slice($parts, count($parts) - $labels));
-        $zone = rtrim(strtolower($zone), '.');
-        if ($zone !== '' && $closest !== $zone && !str_ends_with($closest, '.' . $zone)) {
+        $zone = DNSName::canonicalize($zone);
+        if ($closest !== $zone && !self::isBelow($closest, $zone)) {
             throw InvalidProofException::forNSECProof($queryName);
         }
 
@@ -137,30 +135,7 @@ final class NSECProofValidator
         }
 
         foreach (self::filterNsec($authorityRecords) as $nsec) {
-            $owner = rtrim(strtolower($nsec->name), '.');
-            $next = rtrim(strtolower($nsec->nextDomainName), '.');
-            if (
-                in_array(RecordType::DNAME, $nsec->types, true)
-                || in_array(RecordType::NS, $nsec->types, true) && !in_array(RecordType::SOA, $nsec->types, true)
-            ) {
-                if ($name === $owner || str_ends_with($name, '.' . $owner)) {
-                    throw InvalidProofException::forNSECProof($queryName);
-                }
-            }
-
-            // Descendants of an empty nonterminal prove that the closer name exists.
-            if (
-                $owner === $nextCloser
-                || str_ends_with($owner, '.' . $nextCloser)
-                || $next === $nextCloser
-                || str_ends_with($next, '.' . $nextCloser)
-            ) {
-                throw InvalidProofException::forNSECProof($queryName);
-            }
-        }
-
-        foreach (self::filterNsec($authorityRecords) as $nsec) {
-            if (self::nsecCoversName($nsec, $nextCloser)) {
+            if (self::nsecDeniesName($nsec, $nextCloser)) {
                 return true;
             }
         }
@@ -179,40 +154,27 @@ final class NSECProofValidator
      */
     private static function validateNsecNxdomain(string $queryName, array $nsecRecords): void
     {
-        $nameCovered = false;
-        foreach ($nsecRecords as $nsec) {
-            if (!self::nsecCoversName($nsec, $queryName)) {
-                continue;
-            }
-
-            $nameCovered = true;
-        }
-
-        if (!$nameCovered) {
+        $wildcard = self::findWildcard($queryName, $nsecRecords);
+        if ($wildcard === null) {
             throw InvalidProofException::forNameNotCovered($queryName);
         }
 
-        $closestEncloser = self::findNsecClosestEncloser($queryName, $nsecRecords);
-        $wildcard = '*.' . $closestEncloser;
-
-        $wildcardCovered = false;
+        $denied = false;
         foreach ($nsecRecords as $nsec) {
             if (DNSName::caselessEquals($nsec->name, $wildcard)) {
                 throw InvalidProofException::forWildcardExists($wildcard, $queryName);
             }
 
-            if (self::nsecCoversName($nsec, $wildcard)) {
-                $wildcardCovered = true;
-            }
+            $denied = $denied || self::nsecDeniesName($nsec, $wildcard);
         }
 
-        if (!$wildcardCovered) {
+        if (!$denied) {
             throw InvalidProofException::forWildcardNotCovered($queryName);
         }
     }
 
     /**
-     * NSEC NODATA: the name exists but the queried type does not.
+     * NSEC NODATA: the name, or the wildcard that answers for it, exists but the queried type does not.
      *
      * @param list<NSECRecord> $nsecRecords
      *
@@ -222,21 +184,91 @@ final class NSECProofValidator
      */
     private static function validateNsecNodata(string $queryName, RecordType $queryKind, array $nsecRecords): void
     {
+        $wildcard = self::findWildcard($queryName, $nsecRecords);
         foreach ($nsecRecords as $nsec) {
-            if (!DNSName::caselessEquals($nsec->name, $queryName)) {
-                continue;
-            }
-
-            foreach ($nsec->types as $type) {
-                if ($type === $queryKind) {
-                    throw InvalidProofException::forTypeExists($queryName, $queryKind->name);
+            if (
+                DNSName::caselessEquals($nsec->name, $queryName)
+                || $wildcard !== null && DNSName::caselessEquals($nsec->name, $wildcard)
+            ) {
+                $type = self::findContradiction($nsec->types, $queryName, $queryKind);
+                if ($type !== null) {
+                    throw InvalidProofException::forTypeExists($queryName, $type->name);
                 }
+
+                return;
             }
 
-            return;
+            // A name without records of its own exists when the next name is below it.
+            if (
+                self::nsecCoversName($nsec, $queryName)
+                && self::isBelow($nsec->nextDomainName, $queryName)
+                && !self::isCut($nsec, $queryName)
+            ) {
+                return;
+            }
         }
 
         throw InvalidProofException::forNameNotMatched($queryName);
+    }
+
+    /**
+     * Find a type at a name that stops its record from proving that the name lacks the queried type.
+     *
+     * An alias has no other types, but does have an answer (RFC 6840 section 4.3). A parent's record at a delegation
+     * proves the absence of DS records only, and a child's record the absence of all others (RFC 6840 section 4.1).
+     *
+     * @param list<RecordType> $types The types in the NSEC or NSEC3 record that matches the name.
+     *
+     * @pure
+     */
+    public static function findContradiction(array $types, string $queryName, RecordType $queryKind): null|RecordType
+    {
+        $isApex = in_array(RecordType::SOA, $types, true);
+
+        return match (true) {
+            in_array($queryKind, $types, true) => $queryKind,
+            in_array(RecordType::CNAME, $types, true) => RecordType::CNAME,
+            $queryKind === RecordType::DS => $isApex && DNSName::canonicalize($queryName) !== ''
+                ? RecordType::SOA
+                : null,
+            default => !$isApex && in_array(RecordType::NS, $types, true) ? RecordType::NS : null,
+        };
+    }
+
+    /**
+     * Check if the types at a name move the names below it out of the zone, with a delegation or a DNAME record.
+     *
+     * @param list<RecordType> $types
+     *
+     * @pure
+     */
+    public static function cutsZone(array $types): bool
+    {
+        return (
+            in_array(RecordType::DNAME, $types, true)
+            || in_array(RecordType::NS, $types, true) && !in_array(RecordType::SOA, $types, true)
+        );
+    }
+
+    /**
+     * Check if an NSEC record says nothing about a name, since the name is below its owner's delegation or DNAME.
+     *
+     * @pure
+     */
+    private static function isCut(NSECRecord $nsec, string $name): bool
+    {
+        return self::isBelow($name, $nsec->name) && self::cutsZone($nsec->types);
+    }
+
+    /**
+     * @pure
+     */
+    private static function isBelow(string $name, string $ancestor): bool
+    {
+        $name = DNSName::canonicalize($name);
+        $ancestor = DNSName::canonicalize($ancestor);
+
+        return $ancestor === '' ? $name !== '' : str_ends_with($name, '.' . $ancestor);
     }
 
     /**
@@ -246,52 +278,60 @@ final class NSECProofValidator
      */
     private static function nsecCoversName(NSECRecord $nsec, string $name): bool
     {
-        $owner = strtolower($nsec->name);
-        $next = strtolower($nsec->nextDomainName);
-        $target = strtolower($name);
-
-        $ownerOrder = DNSName::canonicalOrder($owner, $next);
-
-        if ($ownerOrder > 0) {
-            return DNSName::canonicalOrder($target, $next) < 0 || DNSName::canonicalOrder($owner, $target) < 0;
+        if (DNSName::canonicalOrder($nsec->name, $name) >= 0) {
+            return false;
         }
 
-        return DNSName::canonicalOrder($owner, $target) < 0 && DNSName::canonicalOrder($target, $next) < 0;
+        // The next name of the last record is the zone's apex, which is also the last record when it is the only one.
+        return (
+            DNSName::canonicalOrder($name, $nsec->nextDomainName) < 0
+            || DNSName::canonicalOrder($nsec->nextDomainName, $nsec->name) <= 0
+        );
     }
 
     /**
-     * Find the closest encloser from NSEC owner/next names.
-     *
-     * @param list<NSECRecord> $nsecRecords
+     * Check if an NSEC record proves that a name does not exist, not even as the parent of another name.
      *
      * @pure
      */
-    private static function findNsecClosestEncloser(string $queryName, array $nsecRecords): string
+    private static function nsecDeniesName(NSECRecord $nsec, string $name): bool
     {
-        $ancestors = DNSName::getAncestors($queryName);
+        return (
+            self::nsecCoversName($nsec, $name)
+            && !self::isBelow($nsec->nextDomainName, $name)
+            && !self::isCut($nsec, $name)
+        );
+    }
 
-        foreach ($ancestors as $ancestor) {
-            if ($ancestor === '.') {
-                return '';
+    /**
+     * Find the wildcard that would answer for a name that does not exist.
+     *
+     * It is below the closest encloser: the longest ancestor of the name that exists. That is the longest one
+     * that the name shares with either end of the gap it is in.
+     *
+     * @param list<NSECRecord> $nsecRecords
+     *
+     * @return null|string The wildcard, or null if no record proves that the name does not exist.
+     *
+     * @pure
+     */
+    private static function findWildcard(string $queryName, array $nsecRecords): null|string
+    {
+        foreach ($nsecRecords as $nsec) {
+            if (!self::nsecDeniesName($nsec, $queryName)) {
+                continue;
             }
 
-            foreach ($nsecRecords as $nsec) {
-                if (DNSName::caselessEquals($nsec->name, $ancestor)) {
-                    return $ancestor;
-                }
-
-                if (DNSName::caselessEquals($nsec->nextDomainName, $ancestor)) {
-                    return $ancestor;
-                }
-
-                $nsecZone = DNSName::getParentName($nsec->name);
-                if ($nsecZone !== '.' && DNSName::caselessEquals($nsecZone, $ancestor)) {
-                    return $ancestor;
+            foreach (array_slice(DNSName::getAncestors(DNSName::canonicalize($queryName)), 1) as $ancestor) {
+                foreach ([$nsec->name, $nsec->nextDomainName] as $end) {
+                    if (DNSName::caselessEquals($end, $ancestor) || self::isBelow($end, $ancestor)) {
+                        return $ancestor === '.' ? '*' : '*.' . $ancestor;
+                    }
                 }
             }
         }
 
-        return '';
+        return null;
     }
 
     /**
@@ -339,11 +379,7 @@ final class NSECProofValidator
                 continue;
             }
 
-            if (
-                in_array(RecordType::NS, $nsec->types, true)
-                && !in_array(RecordType::SOA, $nsec->types, true)
-                && str_ends_with(rtrim(strtolower($queryName), '.'), '.' . rtrim(strtolower($nsec->name), '.'))
-            ) {
+            if (self::isCut($nsec, $queryName)) {
                 throw InvalidProofException::forDSNotProven($queryName);
             }
 
