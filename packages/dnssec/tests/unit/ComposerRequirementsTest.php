@@ -21,11 +21,11 @@ final class ComposerRequirementsTest extends TestCase
 {
     /**
      * `$unknownTypes` of `DNS\Record\NSECRecord` and `DNS\Record\NSEC3Record`, which the
-     * signature check of a denial uses, first ships in dns 6.4.5.
+     * signature check of a denial uses, first ships in dns 6.5.0.
      */
     public function testDnsRequirementCoversTheUnknownTypes(): void
     {
-        static::assertSame('^6.4.5', self::requirements()['php-standard-library/dns']);
+        static::assertSame('^6.5', self::requirements()['php-standard-library/dns']);
     }
 
     /**

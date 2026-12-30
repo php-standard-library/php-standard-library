@@ -1,6 +1,6 @@
 # Changelog
 
-## 6.4.5
+## 6.5.0
 
 ### security
 
@@ -41,7 +41,7 @@
 
 ### other
 
-- chore(dnssec): require `^6.4.5` of dns, so updating dnssec also brings in the DNS fixes above
+- chore(dnssec): require `^6.5` of dns, so updating dnssec also brings in the DNS fixes above
 
 ## 6.4.4
 

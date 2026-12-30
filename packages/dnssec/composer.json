@@ -26,7 +26,7 @@
         "php-standard-library/cache": "^6.4",
         "php-standard-library/crypto": "^6.4",
         "php-standard-library/date-time": "^6.4",
-        "php-standard-library/dns": "^6.4.5",
+        "php-standard-library/dns": "^6.5",
         "php-standard-library/foundation": "^6.0",
         "php-standard-library/hash": "^6.0"
     },
@@ -58,7 +58,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-next": "6.4.x-dev"
+            "dev-next": "6.5.x-dev"
         }
     }
 }
