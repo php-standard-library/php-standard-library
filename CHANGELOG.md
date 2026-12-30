@@ -21,6 +21,7 @@
 - fix(iri): throw `InvalidIRIException` for a string that is not valid UTF-8 in `parse()`, which returned an empty IRI, and for a host that is not valid UTF-8 in `IRI::toURI()`
 - fix(iri): parse and convert long IRIs in time that grows with their length, not with its square; a path of 20,000 non-ASCII characters took about a second
 - fix(punycode): throw `EncodingException` in `decode()` for surrogates, code points above U+10FFFF and non-ASCII bytes before the last hyphen; it dropped or misread them, so two different `xn--` names could give the same host, and very long numbers threw a `TypeError`
+- fix(punycode): encode and decode long strings faster; the time grew with the square of the length for any non-ASCII string
 
 ## 6.4.4
 

@@ -209,4 +209,14 @@ final class PunycodeTest extends TestCase
         static::assertSame("\u{E000}", Punycode\decode('0y0c'));
         static::assertSame("\u{10FFFF}", Punycode\decode('dn32g'));
     }
+
+    /**
+     * The time must not grow with the square of the length.
+     */
+    public function testEncodeALongString(): void
+    {
+        $input = str_repeat('é', 100_000);
+
+        static::assertSame($input, Punycode\decode(Punycode\encode($input)));
+    }
 }

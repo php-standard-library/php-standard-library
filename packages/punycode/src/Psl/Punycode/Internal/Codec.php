@@ -6,8 +6,6 @@ namespace Psl\Punycode\Internal;
 
 use Psl\Punycode\Exception\EncodingException;
 
-use function array_merge;
-use function array_slice;
 use function array_unique;
 use function array_values;
 use function chr;
@@ -16,14 +14,16 @@ use function implode;
 use function intdiv;
 use function mb_check_encoding;
 use function mb_chr;
+use function mb_convert_encoding;
 use function mb_ord;
-use function mb_strlen;
-use function mb_substr;
+use function mb_str_split;
 use function ord;
+use function pack;
 use function sort;
 use function strlen;
 use function strrpos;
 use function substr;
+use function substr_replace;
 
 use const PHP_INT_MAX;
 
@@ -50,6 +50,7 @@ final class Codec
     private const int INITIAL_BIAS = 72;
     private const int INITIAL_N = 128;
     private const int MAX_CODE_POINT = 0x10_FFFF;
+    private const int UTF32_WIDTH = 4;
 
     /**
      * Encode a Unicode string to Punycode.
@@ -151,11 +152,9 @@ final class Codec
             throw EncodingException::forInvalidInput('non-ASCII character before the last hyphen');
         }
 
-        /** @var list<int> $output */
-        $output = [];
-        for ($j = 0; $j < strlen($basic); $j++) {
-            $output[] = ord($basic[$j]);
-        }
+        // In UTF-32 every character has the same width, so its offset follows from its index.
+        $output = (string) mb_convert_encoding($basic, 'UTF-32BE', 'ASCII');
+        $outputLen = strlen($basic);
 
         $pos = 0;
         $encodedLen = strlen($encoded);
@@ -194,7 +193,7 @@ final class Codec
                 $w *= self::BASE - $t;
             }
 
-            $outputLen = count($output) + 1;
+            $outputLen++;
             $bias = self::adapt($i - $oldi, $outputLen, $oldi === 0);
             if (intdiv($i, $outputLen) > (self::MAX_CODE_POINT - $n)) {
                 throw EncodingException::forInvalidInput('code point above U+10FFFF');
@@ -203,14 +202,15 @@ final class Codec
             $n += intdiv($i, $outputLen);
             $i %= $outputLen;
 
-            /** @var non-negative-int $i */
-            $before = array_slice($output, 0, $i);
-            $after = array_slice($output, $i);
-            $output = array_merge($before, [$n], $after);
+            if (mb_chr($n, 'UTF-8') === false) {
+                throw EncodingException::forInvalidInput('surrogate code point');
+            }
+
+            $output = substr_replace($output, pack('N', $n), $i * self::UTF32_WIDTH, 0);
             $i++;
         }
 
-        return self::fromCodePoints($output);
+        return (string) mb_convert_encoding($output, 'UTF-8', 'UTF-32BE');
     }
 
     /**
@@ -303,34 +303,10 @@ final class Codec
         }
 
         $points = [];
-        $length = mb_strlen($input, 'UTF-8');
-        for ($i = 0; $i < $length; $i++) {
-            $char = mb_substr($input, $i, 1, 'UTF-8');
+        foreach (mb_str_split($input, 1, 'UTF-8') as $char) {
             $points[] = mb_ord($char, 'UTF-8');
         }
 
         return $points;
-    }
-
-    /**
-     * @param list<int> $codePoints
-     *
-     * @throws EncodingException If a code point is a surrogate.
-     *
-     * @pure
-     */
-    private static function fromCodePoints(array $codePoints): string
-    {
-        $result = '';
-        foreach ($codePoints as $cp) {
-            $char = mb_chr($cp, 'UTF-8');
-            if ($char === false) {
-                throw EncodingException::forInvalidInput('surrogate code point');
-            }
-
-            $result .= $char;
-        }
-
-        return $result;
     }
 }
