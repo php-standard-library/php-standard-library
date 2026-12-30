@@ -283,10 +283,10 @@ final class Codec
     private static function toCodePoints(string $input): array
     {
         $points = [];
-        $length = mb_strlen($input);
+        $length = mb_strlen($input, 'UTF-8');
         for ($i = 0; $i < $length; $i++) {
-            $char = mb_substr($input, $i, 1);
-            $points[] = mb_ord($char);
+            $char = mb_substr($input, $i, 1, 'UTF-8');
+            $points[] = mb_ord($char, 'UTF-8');
         }
 
         return $points;
@@ -301,7 +301,7 @@ final class Codec
     {
         $result = '';
         foreach ($codePoints as $cp) {
-            $result .= (string) mb_chr($cp);
+            $result .= (string) mb_chr($cp, 'UTF-8');
         }
 
         return $result;
