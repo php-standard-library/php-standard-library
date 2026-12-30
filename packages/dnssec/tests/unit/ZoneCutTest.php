@@ -13,6 +13,8 @@ use Psl\DNS\DNSSEC\DigestAlgorithm;
 use Psl\DNS\Internal\Base32Hex;
 use Psl\DNS\Internal\Encoder;
 use Psl\DNS\Record\ARecord;
+use Psl\DNS\Record\CNAMERecord;
+use Psl\DNS\Record\DNAMERecord;
 use Psl\DNS\Record\DNSKEYRecord;
 use Psl\DNS\Record\DSRecord;
 use Psl\DNS\Record\NSEC3Record;
@@ -117,11 +119,48 @@ final class ZoneCutTest extends TestCase
     }
 
     /**
+     * @return iterable<string, array{RecordInterface, string}>
+     */
+    public static function aliases(): iterable
+    {
+        $duration = Duration::seconds(300);
+
+        yield 'CNAME' => [new CNAMERecord('branch.example', $duration, 'elsewhere.test'), 'branch.example'];
+        yield 'DNAME above the name' => [new DNAMERecord('branch.example', $duration, 'test'), 'a.branch.example'];
+    }
+
+    /**
+     * A resolver follows the alias, so its reply can also hold the DS records of the target.
+     */
+    #[DataProvider('aliases')]
+    public function testAliasKeepsParentKeys(RecordInterface $alias, string $name): void
+    {
+        [$chain, $parent] = $this->chain(false, [RecordType::DNAME], alias: $alias);
+        $result = $chain->resolve($name);
+
+        static::assertSame(TrustChainStatus::Secure, $result->status);
+        static::assertSame([$parent], $result->keys);
+    }
+
+    #[DataProvider('aliases')]
+    public function testAliasNeedsASignatureOfTheParent(RecordInterface $alias, string $name): void
+    {
+        [$chain] = $this->chain(false, [RecordType::DNAME], alias: $alias, isAliasForged: true);
+
+        static::assertSame(TrustChainStatus::Bogus, $chain->resolve($name)->status);
+    }
+
+    /**
      * @param list<RecordType> $types
      * @return array{TrustChainResolver, DNSKEYRecord, DNSKEYRecord, ResolverInterface}
      */
-    private function chain(bool $nsec3, array $types, bool $emptyNonterminal = false): array
-    {
+    private function chain(
+        bool $nsec3,
+        array $types,
+        bool $emptyNonterminal = false,
+        null|RecordInterface $alias = null,
+        bool $isAliasForged = false,
+    ): array {
         $rootPair = sodium_crypto_sign_keypair();
         $root = self::key('.', $rootPair);
         $parentPair = sodium_crypto_sign_keypair();
@@ -178,6 +217,22 @@ final class ZoneCutTest extends TestCase
             [],
         );
         $proofResponse = new Response(1, ResponseCode::NoError, [], $authority, []);
+        $aliasResponse = $proofResponse;
+        if ($alias !== null) {
+            $signature = $isAliasForged
+                ? self::sign([$alias], $child, $childPair)
+                : self::sign([$alias], $parent, $parentPair);
+            $target = new DSRecord(
+                'elsewhere.test',
+                Duration::seconds(300),
+                1,
+                Algorithm::ED25519,
+                DigestAlgorithm::SHA256,
+                'aa',
+            );
+            $aliasResponse = new Response(1, ResponseCode::NoError, [$alias, $signature, $target], [], []);
+        }
+
         $answer = new Response(
             1,
             ResponseCode::NoError,
@@ -193,7 +248,8 @@ final class ZoneCutTest extends TestCase
                 ['example.', RecordType::DNSKEY] => $parentResponse,
                 ['signed.branch.example.', RecordType::DNSKEY] => $childResponse,
                 ['example.', RecordType::DS] => $parentDsResponse,
-                ['branch.example.', RecordType::DS] => $proofResponse,
+                ['branch.example.', RecordType::DS] => $alias instanceof CNAMERecord ? $aliasResponse : $proofResponse,
+                ['a.branch.example.', RecordType::DS] => $aliasResponse,
                 ['signed.branch.example.', RecordType::DS] => $childDsResponse,
                 ['branch.example', RecordType::A] => $answer,
                 default => throw new LogicException('Unexpected query: ' . $name . ' ' . $type->name),

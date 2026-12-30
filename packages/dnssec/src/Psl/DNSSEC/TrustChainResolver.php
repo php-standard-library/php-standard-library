@@ -170,7 +170,10 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
         ));
 
         if ($dsRecords === []) {
-            $failure = $this->validateDsNonExistence($zone, $dsResponse, $validated);
+            $alias = self::findAlias($zone, $dsResponse);
+            $failure = $alias !== null
+                ? self::validateAlias($zone, $alias, $dsResponse, $validated)
+                : $this->validateDsNonExistence($zone, $dsResponse, $validated);
             if ($failure !== null) {
                 return new TrustChainResult(TrustChainStatus::Bogus, [], $failure);
             }
@@ -273,6 +276,60 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
         $validated['.'] = $records;
 
         return null;
+    }
+
+    /**
+     * Find the record in a DS response that makes the zone an alias: a CNAME at its name, or a DNAME above it.
+     *
+     * @pure
+     */
+    private static function findAlias(string $zone, Response $dsResponse): null|RecordInterface
+    {
+        foreach ($dsResponse->answers as $record) {
+            $name = DNSName::canonicalize($record->name);
+            if (
+                $record->kind === RecordType::CNAME && $name === $zone
+                || $record->kind === RecordType::DNAME && str_ends_with($zone, '.' . $name)
+            ) {
+                return $record;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Validate an alias in a DS response, and keep the parent's keys, since an alias is not a delegation.
+     *
+     * An alias from a wildcard needs no proof here that the name itself does not exist. The only effect of a replayed one
+     * is that the parent's keys stay in use, and `SecureResolver` asks for that proof before it trusts an answer.
+     *
+     * @param array<string, list<DNSKEYRecord>> $validated
+     *
+     * @throws DNSInvalidArgumentException If the zone name cannot be encoded.
+     */
+    private static function validateAlias(
+        string $zone,
+        RecordInterface $alias,
+        Response $dsResponse,
+        array &$validated,
+    ): null|ChainFailure {
+        $parentKeys = $validated[array_key_last($validated) ?? '.'] ?? [];
+        $rrsigs = array_values(array_filter(
+            $dsResponse->answers,
+            static fn(RecordInterface $record): bool => (
+                $record instanceof RRSIGRecord
+                && $record->typeCovered === $alias->kind
+                && DNSName::caselessEquals($record->name, $alias->name)
+            ),
+        ));
+
+        $failure = self::verifyRrsigs([$alias], $rrsigs, $parentKeys, allowWildcard: true);
+        if ($failure === null) {
+            $validated[$zone] = $parentKeys;
+        }
+
+        return $failure;
     }
 
     /**
@@ -442,7 +499,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
     }
 
     /**
-     * Require a valid RRSIG for every RRset, made for its owner and not for a wildcard.
+     * Require a valid RRSIG for every RRset, made for its owner and, unless allowed, not for a wildcard.
      *
      * @param list<RecordInterface> $answers
      * @param list<RecordInterface> $rrsigs
@@ -450,8 +507,12 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
      *
      * @throws DNSInvalidArgumentException If the zone name cannot be encoded.
      */
-    private static function verifyRrsigs(array $answers, array $rrsigs, array $dnskeys): null|ChainFailure
-    {
+    private static function verifyRrsigs(
+        array $answers,
+        array $rrsigs,
+        array $dnskeys,
+        bool $allowWildcard = false,
+    ): null|ChainFailure {
         $failure = self::enforceRecordLimits($dnskeys, $rrsigs);
         if ($failure !== null) {
             return $failure;
@@ -480,7 +541,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
                 if (
                     !$rrsig instanceof RRSIGRecord
                     || $rrsig->typeCovered !== $rrset[0]->kind
-                    || RRSIGVerifier::isWildcardExpansion($rrsig)
+                    || !$allowWildcard && RRSIGVerifier::isWildcardExpansion($rrsig)
                     || DNSName::canonicalize($rrsig->name) !== DNSName::canonicalize($rrset[0]->name)
                 ) {
                     continue;
