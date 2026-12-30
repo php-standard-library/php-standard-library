@@ -20,6 +20,7 @@ use Psl\DNS\Record\RRSIGRecord;
 use Psl\DNS\ResolverInterface;
 use Psl\DNS\Response;
 use Psl\DNS\ResponseCode;
+use Psl\DNSSEC\ChainFailure;
 use Psl\DNSSEC\Exception\BrokenTrustChainException;
 use Psl\DNSSEC\Internal\KeyTag;
 use Psl\DNSSEC\Internal\RRSIG\RRSIGVerifier;
@@ -42,6 +43,11 @@ use function time;
 
 final class TrustChainRrsetCoverageTest extends TestCase
 {
+    /**
+     * 60 octets as UTF-8, which fits in a reply, and more than 63 as Punycode, which cannot be encoded.
+     */
+    private const string LONG_LABEL = '春眠不覚暁処処聞啼鳥夜来風雨声花落知多少';
+
     public function testRejectsUnsignedDsBesideIrrelevantRrsig(): void
     {
         $rootPair = sodium_crypto_sign_keypair();
@@ -232,6 +238,79 @@ final class TrustChainRrsetCoverageTest extends TestCase
         static::assertSame(
             TrustChainStatus::Secure,
             new TrustChainResolver($inner, new TrustAnchor([self::ds($root)]))->resolve('example')->status,
+        );
+    }
+
+    public function testRejectsADnskeyWithANameThatCannotBeEncoded(): void
+    {
+        $rootPair = sodium_crypto_sign_keypair();
+        $root = self::key('.', $rootPair);
+        $inner = $this->createStub(ResolverInterface::class);
+        $inner
+            ->method('query')
+            ->willReturn(
+                new Response(
+                    1,
+                    ResponseCode::NoError,
+                    [
+                        self::key(self::LONG_LABEL, $rootPair),
+                        self::junkSignature(self::LONG_LABEL, RecordType::DNSKEY, self::LONG_LABEL, $root),
+                    ],
+                    [],
+                    [],
+                ),
+            );
+
+        $result = new TrustChainResolver($inner, new TrustAnchor([self::ds($root)]))->resolve('.');
+
+        static::assertSame(TrustChainStatus::Bogus, $result->status);
+        static::assertSame(ChainFailure::SignatureVerificationFailed, $result->failure);
+    }
+
+    public function testRejectsAnNsecWithANextNameThatCannotBeEncoded(): void
+    {
+        $rootPair = sodium_crypto_sign_keypair();
+        $root = self::key('.', $rootPair);
+        $nsec = new NSECRecord('example', Duration::seconds(300), self::LONG_LABEL, [RecordType::NS]);
+        $signature = self::junkSignature('example', RecordType::NSEC, '.', $root);
+        $inner = $this->createStub(ResolverInterface::class);
+        $inner
+            ->method('query')
+            ->willReturnCallback(static fn(string $_name, RecordType $type): Response => match ($type) {
+                RecordType::DNSKEY => new Response(
+                    1,
+                    ResponseCode::NoError,
+                    [$root, self::sign([$root], $root, $rootPair)],
+                    [],
+                    [],
+                ),
+                default => new Response(1, ResponseCode::NoError, [], [$nsec, $signature], []),
+            });
+
+        $result = new TrustChainResolver($inner, new TrustAnchor([self::ds($root)]))->resolve('example');
+
+        static::assertSame(TrustChainStatus::Bogus, $result->status);
+        static::assertSame(ChainFailure::SignatureVerificationFailed, $result->failure);
+    }
+
+    private static function junkSignature(
+        string $name,
+        RecordType $covered,
+        string $signer,
+        DNSKEYRecord $key,
+    ): RRSIGRecord {
+        return new RRSIGRecord(
+            $name,
+            Duration::seconds(300),
+            $covered,
+            Algorithm::ED25519,
+            1,
+            300,
+            time() + 3600,
+            time() - 3600,
+            KeyTag::compute($key),
+            $signer,
+            str_repeat("\0", 64),
         );
     }
 

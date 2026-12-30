@@ -436,7 +436,7 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
                     if (RRSIGVerifier::verify($rrsig, $dnskey, $rrset)) {
                         return null;
                     }
-                } catch (SignatureFailedException|InvalidArgumentException|LogicException) {
+                } catch (SignatureFailedException|InvalidArgumentException|DNSInvalidArgumentException|LogicException) {
                     // @mago-expect lint:no-empty-catch-clause - continue to the next key
                 }
             }
@@ -496,7 +496,9 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
 
                     try {
                         $verified = RRSIGVerifier::verify($rrsig, $dnskey, $rrset);
-                    } catch (SignatureFailedException|InvalidArgumentException|LogicException) {
+                    } catch (
+                        SignatureFailedException|InvalidArgumentException|DNSInvalidArgumentException|LogicException
+                    ) {
                         continue;
                     }
 

@@ -22,6 +22,7 @@
 - fix(iri): parse and convert long IRIs in time that grows with their length, not with its square; a path of 20,000 non-ASCII characters took about a second
 - fix(punycode): throw `EncodingException` in `decode()` for surrogates, code points above U+10FFFF and non-ASCII bytes before the last hyphen; it dropped or misread them, so two different `xn--` names could give the same host, and very long numbers threw a `TypeError`
 - fix(punycode): encode and decode long strings faster; the time grew with the square of the length for any non-ASCII string
+- fix(dnssec): treat a signature as invalid when its records hold a name that is too long to encode; `TrustChainResolver::resolve()` threw `Psl\DNS\Exception\InvalidArgumentException`, so a DNS reply could make it throw
 
 ## 6.4.4
 
