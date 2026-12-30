@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Psl\DNSSEC\Internal\DS;
 
 use Psl\DNS\DNSSEC\DigestAlgorithm;
-use Psl\DNS\Exception\NameEncodingException;
+use Psl\DNS\Exception\InvalidArgumentException;
 use Psl\DNS\Internal\Encoder;
 use Psl\DNS\Record\DNSKEYRecord;
 use Psl\DNS\Record\DSRecord;
@@ -32,7 +32,7 @@ final class DSVerifier
      *
      * @param string $ownerName The domain name that owns the DNSKEY record.
      *
-     * @throws NameEncodingException If the owner name cannot be encoded to wire format.
+     * @throws InvalidArgumentException If the owner name cannot be encoded to wire format.
      * @throws RuntimeException If the hash computation fails.
      *
      * @pure
