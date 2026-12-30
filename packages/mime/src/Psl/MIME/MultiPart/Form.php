@@ -18,7 +18,7 @@ use Psl\MIME\Part\Part;
 use Psl\MIME\Part\PartInterface;
 use Psl\MIME\TransferEncoding;
 
-use function mb_strtolower;
+use function strtolower;
 use function strtr;
 use function trim;
 
@@ -136,16 +136,16 @@ final class Form implements MultiPartInterface
         // As in Parser, the last Content-Transfer-Encoding header decides how the body is encoded.
         $encoding = null;
         foreach ($part->headers->pairs() as [$headerName, $headerValue]) {
-            if (mb_strtolower($headerName) !== 'content-transfer-encoding') {
+            if (strtolower($headerName) !== 'content-transfer-encoding') {
                 continue;
             }
 
-            $encoding = TransferEncoding::tryFrom(mb_strtolower(trim($headerValue, " \t")));
+            $encoding = TransferEncoding::tryFrom(strtolower(trim($headerValue, " \t")));
         }
 
         $headers = [['Content-Disposition', $disposition->toString()]];
         foreach ($part->headers->pairs() as [$headerName, $headerValue]) {
-            $lowerName = mb_strtolower($headerName);
+            $lowerName = strtolower($headerName);
             if ($lowerName === 'content-disposition') {
                 continue;
             }

@@ -20,7 +20,6 @@ use function array_values;
 use function explode;
 use function is_array;
 use function max;
-use function mb_strtolower;
 use function preg_match;
 use function rtrim;
 use function str_replace;
@@ -29,6 +28,7 @@ use function strlen;
 use function strpbrk;
 use function strpos;
 use function strspn;
+use function strtolower;
 use function substr;
 use function trim;
 
@@ -285,8 +285,8 @@ final class Parser implements ParserInterface
         $encoding = null;
         $filteredHeaders = [];
         foreach ($part->headers->pairs() as [$name, $value]) {
-            if (mb_strtolower($name) === 'content-transfer-encoding') {
-                $encoding = TransferEncoding::tryFrom(mb_strtolower(trim($value, " \t")));
+            if (strtolower($name) === 'content-transfer-encoding') {
+                $encoding = TransferEncoding::tryFrom(strtolower(trim($value, " \t")));
             } else {
                 $filteredHeaders[] = [$name, $value];
             }

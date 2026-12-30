@@ -10,7 +10,6 @@ use Psl\MIME\Internal\MediaTypeParser;
 use Psl\MIME\Internal\Registry\Types;
 use Stringable;
 
-use function mb_strtolower;
 use function ord;
 use function str_contains;
 use function str_starts_with;
@@ -116,7 +115,7 @@ final readonly class MediaType implements Stringable
      */
     public static function fromExtension(string $extension): null|self
     {
-        $essence = Types::EXTENSION_TO_TYPE[mb_strtolower($extension)] ?? null;
+        $essence = Types::EXTENSION_TO_TYPE[strtolower($extension)] ?? null;
         if ($essence === null) {
             return null;
         }

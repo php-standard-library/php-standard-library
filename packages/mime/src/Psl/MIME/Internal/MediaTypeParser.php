@@ -13,7 +13,6 @@ use function ctype_xdigit;
 use function intval;
 use function ksort;
 use function mb_convert_encoding;
-use function mb_strtolower;
 use function ord;
 use function preg_match;
 use function str_contains;
@@ -98,8 +97,8 @@ final class MediaTypeParser
             throw MediaTypeParsingException::forInvalidMediaType($input);
         }
 
-        $type = mb_strtolower($type);
-        $subtype = mb_strtolower($subtype);
+        $type = strtolower($type);
+        $subtype = strtolower($subtype);
 
         self::validateType($type, $input, $allowWildcards);
         self::validateSubtype($subtype, $input, $allowWildcards);
@@ -478,7 +477,7 @@ final class MediaTypeParser
             throw ParameterParsingException::forInvalidParameter($value);
         }
 
-        $charset = mb_strtolower(substr($value, 0, $firstQuote));
+        $charset = strtolower(substr($value, 0, $firstQuote));
         $encoded = substr($value, $secondQuote + 1);
         $decoded = self::percentDecode($encoded);
 
