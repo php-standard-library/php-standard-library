@@ -1,4 +1,11 @@
 {
+    "lsp": {
+        "mago": {
+            "initialization_options": {
+                "config": "config/mago.toml",
+            },
+        },
+    },
     "languages": {
         "PHP": {
             "format_on_save": "on",
@@ -9,10 +16,10 @@
                         "--config",
                         "config/mago.toml",
                         "format",
-                        "--stdin-input"
-                    ]
-                }
-            }
-        }
-    }
+                        "--stdin-input",
+                    ],
+                },
+            },
+        },
+    },
 }
