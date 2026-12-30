@@ -179,4 +179,34 @@ final class PunycodeTest extends TestCase
 
         Punycode\encode($input);
     }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function malformedPunycodeProvider(): iterable
+    {
+        yield 'surrogate, first' => ['ib9b', 'surrogate code point'];
+        yield 'surrogate, last' => ['zy0c', 'surrogate code point'];
+        yield 'above U+10FFFF' => ['en32g', 'code point above U+10FFFF'];
+        yield 'above U+10FFFF after ASCII' => ['ab-9999999a', 'code point above U+10FFFF'];
+        yield 'integer overflow' => ['9999999999999999999999999a', 'integer overflow'];
+        yield 'byte above 127 before the hyphen' => ["\xFF-kva", 'non-ASCII character before the last hyphen'];
+        yield 'UTF-8 before the hyphen' => ['ü-kva', 'non-ASCII character before the last hyphen'];
+    }
+
+    #[DataProvider('malformedPunycodeProvider')]
+    public function testDecodeRejectsMalformedInput(string $input, string $message): void
+    {
+        $this->expectException(EncodingException::class);
+        $this->expectExceptionMessage($message);
+
+        Punycode\decode($input);
+    }
+
+    public function testDecodeKeepsCodePointsNextToTheRejectedOnes(): void
+    {
+        static::assertSame("\u{D7FF}", Punycode\decode('hb9b'));
+        static::assertSame("\u{E000}", Punycode\decode('0y0c'));
+        static::assertSame("\u{10FFFF}", Punycode\decode('dn32g'));
+    }
 }

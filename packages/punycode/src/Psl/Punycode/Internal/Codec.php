@@ -25,6 +25,8 @@ use function strlen;
 use function strrpos;
 use function substr;
 
+use const PHP_INT_MAX;
+
 /**
  * RFC 3492 Punycode bootstring codec.
  *
@@ -47,6 +49,7 @@ final class Codec
     private const int DAMP = 700;
     private const int INITIAL_BIAS = 72;
     private const int INITIAL_N = 128;
+    private const int MAX_CODE_POINT = 0x10_FFFF;
 
     /**
      * Encode a Unicode string to Punycode.
@@ -144,6 +147,10 @@ final class Codec
         $basic = $lastDelim !== false ? substr($input, 0, $lastDelim) : '';
         $encoded = $lastDelim !== false ? substr($input, $lastDelim + 1) : $input;
 
+        if (!mb_check_encoding($basic, 'ASCII')) {
+            throw EncodingException::forInvalidInput('non-ASCII character before the last hyphen');
+        }
+
         /** @var list<int> $output */
         $output = [];
         for ($j = 0; $j < strlen($basic); $j++) {
@@ -169,24 +176,30 @@ final class Codec
 
                 $pos++;
 
-                $i += $digit * $w;
-                if ($i < 0) {
+                if ($digit > intdiv(PHP_INT_MAX - $i, $w)) {
                     throw EncodingException::forOverflow();
                 }
+
+                $i += $digit * $w;
 
                 $t = self::threshold($k, $bias);
                 if ($digit < $t) {
                     break;
                 }
 
-                $w *= self::BASE - $t;
-                if ($w < 0) {
+                if ($w > intdiv(PHP_INT_MAX, self::BASE - $t)) {
                     throw EncodingException::forOverflow();
                 }
+
+                $w *= self::BASE - $t;
             }
 
             $outputLen = count($output) + 1;
             $bias = self::adapt($i - $oldi, $outputLen, $oldi === 0);
+            if (intdiv($i, $outputLen) > (self::MAX_CODE_POINT - $n)) {
+                throw EncodingException::forInvalidInput('code point above U+10FFFF');
+            }
+
             $n += intdiv($i, $outputLen);
             $i %= $outputLen;
 
@@ -302,13 +315,20 @@ final class Codec
     /**
      * @param list<int> $codePoints
      *
+     * @throws EncodingException If a code point is a surrogate.
+     *
      * @pure
      */
     private static function fromCodePoints(array $codePoints): string
     {
         $result = '';
         foreach ($codePoints as $cp) {
-            $result .= (string) mb_chr($cp, 'UTF-8');
+            $char = mb_chr($cp, 'UTF-8');
+            if ($char === false) {
+                throw EncodingException::forInvalidInput('surrogate code point');
+            }
+
+            $result .= $char;
         }
 
         return $result;
