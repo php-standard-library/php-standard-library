@@ -28,6 +28,14 @@ final class Nsec3DsOptOutProofTest extends TestCase
         static::assertTrue(NSEC3ProofValidator::validateDsNonExistence('leaf.unsigned.example.com', $records));
     }
 
+    public function testProofWithoutOptOutShowsThatThereIsNoDelegation(): void
+    {
+        $records = [self::matching('example.com'), self::covering('unsigned.example.com', 0)];
+
+        static::assertFalse(NSEC3ProofValidator::validateDsNonExistence('unsigned.example.com', $records));
+        static::assertFalse(NSEC3ProofValidator::validateDsNonExistence('leaf.unsigned.example.com', $records));
+    }
+
     /** @param list<NSEC3Record> $records */
     #[DataProvider('invalidProofs')]
     public function testRejectsIncompleteOrInvalidProof(array $records): void
@@ -45,10 +53,6 @@ final class Nsec3DsOptOutProofTest extends TestCase
         yield 'query cover is not next closer cover' => [[
             self::matching('example.com'),
             self::covering('leaf.unsigned.example.com'),
-        ]];
-        yield 'next closer has no opt-out flag' => [[
-            self::matching('example.com'),
-            self::covering('unsigned.example.com', 0),
         ]];
         yield 'closest encloser is a DNAME' => [[
             self::matching('example.com', [RecordType::DNAME]),

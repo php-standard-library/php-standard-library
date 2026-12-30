@@ -317,13 +317,12 @@ final readonly class SecureResolver implements ResolverInterface
             return self::withoutAuthenticatedData($response);
         }
 
-        if ($response->code === ResponseCode::NonExistentDomain) {
-            NSECProofValidator::validateNxdomain($queryName, $proofs);
-        } else {
-            NSECProofValidator::validateNodata($queryName, $queryKind, $proofs);
-        }
+        // An Opt-Out proof leaves room for an unsigned delegation, so it is not authenticated (RFC 5155 section 9.2).
+        $secure = $response->code === ResponseCode::NonExistentDomain
+            ? NSECProofValidator::validateNxdomain($queryName, $proofs)
+            : NSECProofValidator::validateNodata($queryName, $queryKind, $proofs);
 
-        return $response;
+        return $secure ? $response : self::withoutAuthenticatedData($response);
     }
 
     /**

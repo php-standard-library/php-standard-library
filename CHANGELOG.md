@@ -8,6 +8,7 @@
 - fix(dns, dnssec): compare the labels of names, and NSEC3 hashes, octet by octet in denial proofs; labels made of digits were compared as numbers, so in a zone such as a reverse zone a genuine NSEC record could be replayed to deny names that exist
 - fix(dns, dnssec): compare names in the form that their signatures cover, without a trailing dot or empty labels and with Unicode labels in Punycode; a trailing dot in the query, or another spelling of the owner of a genuine NSEC record, let that record deny names that exist, and `SecureResolver` rejected genuine answers to a query name with a trailing dot or a Unicode label
 - fix(dnssec): check all that an NSEC record must prove; genuine records of a delegation, a DNAME record or an alias could be replayed to deny names and types that exist, and `SecureResolver` rejected genuine denials that involve a wildcard, a name that only has names below it, or a zone with a single name
+- fix(dnssec): check all that an NSEC3 record must prove; genuine records of a delegation, a DNAME record or an alias, or records with the Opt-Out flag, could be replayed to deny names and types that exist, and `SecureResolver` rejected genuine denials from zones that do not use Opt-Out. A denial by a record with the Opt-Out flag no longer counts as authenticated, as RFC 5155 requires
 
 ### type system
 

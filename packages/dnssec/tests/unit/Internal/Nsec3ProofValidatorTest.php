@@ -119,9 +119,19 @@ final class Nsec3ProofValidatorTest extends TestCase
 
         $nsec3Nc = self::coveringNsec3WithFlags($ncHash, $algorithm, $iterations, $salt, 1, [RecordType::NS]);
 
-        NSEC3ProofValidator::validateNxdomain('nonexistent.example.com', [$nsec3Ce, $nsec3Nc]);
+        $wcHash = Byte\uppercase(Base32Hex::encode(NSEC3Hash::compute(
+            '*.example.com',
+            $algorithm,
+            $iterations,
+            $salt,
+        )));
+        $nsec3Wc = self::coveringNsec3WithFlags($wcHash, $algorithm, $iterations, $salt, 1, [RecordType::RRSIG]);
 
-        static::assertTrue(true);
+        static::assertFalse(NSEC3ProofValidator::validateNxdomain('nonexistent.example.com', [
+            $nsec3Ce,
+            $nsec3Nc,
+            $nsec3Wc,
+        ]));
     }
 
     public function testValidateNodataSuccess(): void

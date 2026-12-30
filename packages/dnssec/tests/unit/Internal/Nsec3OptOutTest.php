@@ -47,9 +47,19 @@ final class Nsec3OptOutTest extends TestCase
 
         $nsec3Nc = self::coveringNsec3WithFlags($ncHash, $algorithm, $iterations, $salt, 1, [RecordType::RRSIG]);
 
-        NSEC3ProofValidator::validateNxdomain('unsigned.example.com', [$nsec3Ce, $nsec3Nc]);
+        $wcHash = Byte\uppercase(Base32Hex::encode(NSEC3Hash::compute(
+            '*.example.com',
+            $algorithm,
+            $iterations,
+            $salt,
+        )));
+        $nsec3Wc = self::coveringNsec3WithFlags($wcHash, $algorithm, $iterations, $salt, 1, [RecordType::RRSIG]);
 
-        static::assertTrue(true);
+        static::assertFalse(NSEC3ProofValidator::validateNxdomain('unsigned.example.com', [
+            $nsec3Ce,
+            $nsec3Nc,
+            $nsec3Wc,
+        ]));
     }
 
     public function testOptOutAcceptsWithNsAndDsInBitmap(): void
@@ -90,9 +100,19 @@ final class Nsec3OptOutTest extends TestCase
             [RecordType::NS, RecordType::DS],
         );
 
-        NSEC3ProofValidator::validateNxdomain('signed.example.com', [$nsec3Ce, $nsec3Nc]);
+        $wcHash = Byte\uppercase(Base32Hex::encode(NSEC3Hash::compute(
+            '*.example.com',
+            $algorithm,
+            $iterations,
+            $salt,
+        )));
+        $nsec3Wc = self::coveringNsec3WithFlags($wcHash, $algorithm, $iterations, $salt, 1, [RecordType::RRSIG]);
 
-        static::assertTrue(true);
+        static::assertFalse(NSEC3ProofValidator::validateNxdomain('signed.example.com', [
+            $nsec3Ce,
+            $nsec3Nc,
+            $nsec3Wc,
+        ]));
     }
 
     public function testOptOutAcceptsWithNsWithoutDs(): void
@@ -126,9 +146,19 @@ final class Nsec3OptOutTest extends TestCase
 
         $nsec3Nc = self::coveringNsec3WithFlags($ncHash, $algorithm, $iterations, $salt, 1, [RecordType::NS]);
 
-        NSEC3ProofValidator::validateNxdomain('delegation.example.com', [$nsec3Ce, $nsec3Nc]);
+        $wcHash = Byte\uppercase(Base32Hex::encode(NSEC3Hash::compute(
+            '*.example.com',
+            $algorithm,
+            $iterations,
+            $salt,
+        )));
+        $nsec3Wc = self::coveringNsec3WithFlags($wcHash, $algorithm, $iterations, $salt, 1, [RecordType::RRSIG]);
 
-        static::assertTrue(true);
+        static::assertFalse(NSEC3ProofValidator::validateNxdomain('delegation.example.com', [
+            $nsec3Ce,
+            $nsec3Nc,
+            $nsec3Wc,
+        ]));
     }
 
     public function testNoOptOutContinuesToWildcardCheck(): void

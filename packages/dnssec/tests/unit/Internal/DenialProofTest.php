@@ -7,6 +7,9 @@ namespace Psl\DNSSEC\Tests\Unit\Internal;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psl\DateTime\Duration;
+use Psl\DNS\Internal\Base32Hex;
+use Psl\DNS\Internal\Encoder;
+use Psl\DNS\Record\NSEC3Record;
 use Psl\DNS\Record\NSECRecord;
 use Psl\DNS\Record\RecordInterface;
 use Psl\DNS\Record\RecordType;
@@ -23,13 +26,17 @@ use function explode;
 use function implode;
 use function in_array;
 use function ksort;
+use function sha1;
 use function strpos;
+use function strval;
 use function substr;
 
 use const SORT_STRING;
 
 /**
  * Builds the denial records of small zones, and compares what each set of them proves with what the zone holds.
+ *
+ * @mago-expect lint:kan-defect
  */
 final class DenialProofTest extends TestCase
 {
@@ -95,6 +102,30 @@ final class DenialProofTest extends TestCase
     /**
      * @param array<string, list<RecordType>> $names
      * @param list<string> $queries
+     */
+    #[DataProvider('zones')]
+    public function testNsec3ProvesWhatTheZoneHolds(array $names, array $queries): void
+    {
+        $names = self::absolute($names);
+
+        $this->assertProofs($names, $queries, self::nsec3($names, 0));
+    }
+
+    /**
+     * @param array<string, list<RecordType>> $names
+     * @param list<string> $queries
+     */
+    #[DataProvider('zones')]
+    public function testNsec3OptOutProvesWhatTheZoneHolds(array $names, array $queries): void
+    {
+        $names = self::absolute($names);
+
+        $this->assertProofs($names, $queries, self::nsec3($names, 1));
+    }
+
+    /**
+     * @param array<string, list<RecordType>> $names
+     * @param list<string> $queries
      * @param non-empty-list<RecordInterface> $records All denial records of the zone.
      */
     private function assertProofs(array $names, array $queries, array $records): void
@@ -155,11 +186,9 @@ final class DenialProofTest extends TestCase
     private static function prove(string $claim, string $query, RecordType $kind, array $records): null|bool
     {
         try {
-            $claim === self::NXDOMAIN
+            return $claim === self::NXDOMAIN
                 ? NSECProofValidator::validateNxdomain($query, $records)
                 : NSECProofValidator::validateNodata($query, $kind, $records);
-
-            return true;
         } catch (InvalidProofException) {
             return null;
         }
@@ -229,6 +258,44 @@ final class DenialProofTest extends TestCase
         return in_array($kind, $types, true) || in_array(RecordType::CNAME, $types, true)
             ? self::NEITHER
             : self::NODATA;
+    }
+
+    /**
+     * @param array<string, list<RecordType>> $names
+     *
+     * @return non-empty-list<NSEC3Record>
+     */
+    private static function nsec3(array $names, int $flags): array
+    {
+        $hashes = [];
+        foreach ($names as $name => $types) {
+            $isUnsigned = $types === [RecordType::NS];
+            if ($flags === 1 && $isUnsigned) {
+                continue;
+            }
+
+            foreach (self::ancestors((string) $name) as $ancestor) {
+                $hashes[Base32Hex::encode(sha1(Encoder::encodeName($ancestor), true))] = $names[$ancestor] ?? [];
+            }
+        }
+
+        ksort($hashes, SORT_STRING);
+        $owners = array_map(strval(...), array_keys($hashes));
+        $records = [];
+        foreach ($owners as $i => $owner) {
+            $records[] = new NSEC3Record(
+                $owner . '.' . self::APEX,
+                Duration::seconds(300),
+                1,
+                $flags,
+                0,
+                '',
+                $owners[$i + 1] ?? $owners[0],
+                $hashes[$owner],
+            );
+        }
+
+        return $records;
     }
 
     /**

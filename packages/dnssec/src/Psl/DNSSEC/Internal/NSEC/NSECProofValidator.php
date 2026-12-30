@@ -40,6 +40,8 @@ final class NSECProofValidator
      *
      * @param list<RecordInterface> $authorityRecords
      *
+     * @return bool Whether the proof is secure rather than NSEC3 Opt-Out.
+     *
      * @throws InvalidProofException If the proof is invalid or incomplete.
      * @throws InvalidProofException If the NSEC3 iteration count exceeds safety limits.
      * @throws InvalidArgumentException If the zone name cannot be encoded.
@@ -50,19 +52,19 @@ final class NSECProofValidator
      *
      * @pure
      */
-    public static function validateNxdomain(string $queryName, array $authorityRecords): void
+    public static function validateNxdomain(string $queryName, array $authorityRecords): bool
     {
         $nsecRecords = self::filterNsec($authorityRecords);
         $nsec3Records = self::filterNsec3($authorityRecords);
 
         if ($nsec3Records !== []) {
-            NSEC3ProofValidator::validateNxdomain($queryName, $nsec3Records);
-            return;
+            return NSEC3ProofValidator::validateNxdomain($queryName, $nsec3Records);
         }
 
         if ($nsecRecords !== []) {
             self::validateNsecNxdomain($queryName, $nsecRecords);
-            return;
+
+            return true;
         }
 
         throw InvalidProofException::forNSECProof($queryName);
@@ -73,6 +75,8 @@ final class NSECProofValidator
      *
      * @param list<RecordInterface> $authorityRecords
      *
+     * @return bool Whether the proof is secure rather than NSEC3 Opt-Out.
+     *
      * @throws InvalidProofException If the proof is invalid or incomplete.
      * @throws InvalidProofException If the NSEC3 iteration count exceeds safety limits.
      * @throws InvalidArgumentException If the zone name cannot be encoded.
@@ -83,19 +87,19 @@ final class NSECProofValidator
      *
      * @pure
      */
-    public static function validateNodata(string $queryName, RecordType $queryKind, array $authorityRecords): void
+    public static function validateNodata(string $queryName, RecordType $queryKind, array $authorityRecords): bool
     {
         $nsecRecords = self::filterNsec($authorityRecords);
         $nsec3Records = self::filterNsec3($authorityRecords);
 
         if ($nsec3Records !== []) {
-            NSEC3ProofValidator::validateNodata($queryName, $queryKind, $nsec3Records);
-            return;
+            return NSEC3ProofValidator::validateNodata($queryName, $queryKind, $nsec3Records);
         }
 
         if ($nsecRecords !== []) {
             self::validateNsecNodata($queryName, $queryKind, $nsecRecords);
-            return;
+
+            return true;
         }
 
         throw InvalidProofException::forNODATAProof($queryName);

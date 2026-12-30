@@ -363,7 +363,7 @@ final class NsecProofValidatorAdditionalTest extends TestCase
         NSECProofValidator::validateNxdomain('nonexistent.example.com', [$nsec3Ce, $nsec3Nc]);
     }
 
-    public function testNsec3NxdomainWithOptOutReturnsEarly(): void
+    public function testNsec3NxdomainWithOptOutStillNeedsTheWildcard(): void
     {
         $salt = 'aabb';
         $iterations = 0;
@@ -393,9 +393,10 @@ final class NsecProofValidatorAdditionalTest extends TestCase
 
         $nsec3Nc = self::coveringNsec3WithOptOut($ncHash, $algorithm, $iterations, $salt);
 
-        NSECProofValidator::validateNxdomain('nonexistent.example.com', [$nsec3Ce, $nsec3Nc]);
+        $this->expectException(InvalidProofException::class);
+        $this->expectExceptionMessage('wildcard');
 
-        static::assertTrue(true);
+        NSECProofValidator::validateNxdomain('nonexistent.example.com', [$nsec3Ce, $nsec3Nc]);
     }
 
     public function testNsec3DsNonExistenceWithInconsistentParametersThrows(): void
