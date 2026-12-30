@@ -174,6 +174,54 @@ final class MixedWildcardProofTest extends TestCase
     }
 
     /**
+     * The parent's NSEC record at a delegation has the same owner as the one at the child's apex.
+     */
+    public function testProofsOnBothSidesOfADelegation(): void
+    {
+        $parentPair = sodium_crypto_sign_keypair();
+        $parent = self::key('example', $parentPair);
+        $childPair = sodium_crypto_sign_keypair();
+        $child = self::key('b.example', $childPair);
+        $alias = new CNAMERecord('c.example', Duration::seconds(300), 'missing.b.example');
+        $parentProof = new NSECRecord('b.example', Duration::seconds(300), 'z.example', [RecordType::NS]);
+        $childProof = new NSECRecord(
+            'b.example',
+            Duration::seconds(300),
+            'zz.b.example',
+            [
+                RecordType::NS,
+                RecordType::SOA,
+            ],
+        );
+        $answers = [$alias, self::sign($alias, $parent, $parentPair, 1)];
+        $authority = [
+            $parentProof,
+            self::sign($parentProof, $parent, $parentPair),
+            $childProof,
+            self::sign($childProof, $child, $childPair),
+        ];
+        $code = ResponseCode::NonExistentDomain;
+
+        static::assertTrue($this->resolver($answers, $authority, [$parent, $child], $code)->query(
+            'c.example',
+            RecordType::A,
+        )->authenticatedData);
+
+        // A record that no signature covers cannot hide behind the other.
+        $unsigned = new NSECRecord(
+            'b.example',
+            Duration::seconds(300),
+            'a.b.example',
+            [RecordType::NS, RecordType::SOA],
+        );
+        $this->expectException(SignatureFailedException::class);
+        $this->resolver($answers, [...$authority, $unsigned], [$parent, $child], $code)->query(
+            'c.example',
+            RecordType::A,
+        );
+    }
+
+    /**
      * In a zone with NSEC3 Opt-Out, the name of a wildcard alias counts as insecure, since it can be an unsigned
      * delegation. The response still holds the proof of that zone.
      */

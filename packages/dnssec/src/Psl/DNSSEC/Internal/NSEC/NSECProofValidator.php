@@ -239,6 +239,26 @@ final class NSECProofValidator
     }
 
     /**
+     * Check if an NSEC or NSEC3 record can come from a zone, by its owner and types.
+     *
+     * A delegation has two NSEC records with one owner: that of the parent, and that of the child, which has the SOA type.
+     *
+     * @pure
+     */
+    public static function isFromZone(RecordInterface $record, string $zone): bool
+    {
+        $owner = DNSName::canonicalize($record->name);
+        $zone = DNSName::canonicalize($zone);
+
+        return match (true) {
+            $record instanceof NSECRecord => in_array(RecordType::SOA, $record->types, true) === ($owner === $zone),
+            // An NSEC3 owner is one hash label before the zone.
+            $record instanceof NSEC3Record => DNSName::canonicalize(DNSName::getParentName($owner)) === $zone,
+            default => true,
+        };
+    }
+
+    /**
      * Check if the types at a name move the names below it out of the zone, with a delegation or a DNAME record.
      *
      * @param list<RecordType> $types

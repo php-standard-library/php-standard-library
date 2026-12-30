@@ -382,12 +382,9 @@ final readonly class TrustChainResolver implements TrustChainResolverInterface
         $proofs = array_values(array_filter(
             $dsResponse->authority,
             static fn(RecordInterface $record): bool => (
-                isset($signed[AnswerRrsets::id($record->name, $record->kind)])
-                && (
-                    $record->kind === RecordType::NSEC
-                    || $record->kind === RecordType::NSEC3
-                    && DNSName::canonicalize(DNSName::getParentName(DNSName::canonicalize($record->name))) === $signer
-                )
+                ($record->kind === RecordType::NSEC || $record->kind === RecordType::NSEC3)
+                && isset($signed[AnswerRrsets::id($record->name, $record->kind)])
+                && NSECProofValidator::isFromZone($record, $signer)
             ),
         ));
 

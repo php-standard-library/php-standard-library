@@ -36,6 +36,7 @@ use function array_filter;
 use function array_values;
 use function count;
 use function rtrim;
+use function spl_object_id;
 use function strpos;
 use function substr;
 use function substr_count;
@@ -192,7 +193,7 @@ final readonly class SecureResolver implements ResolverInterface
 
                 $proofs = self::verifyZoneProofs($response, $result->keys);
                 foreach ($proofs as $proof) {
-                    $verifiedAuthority[AnswerRrsets::id($proof->name, $proof->kind)] = true;
+                    $verifiedAuthority[spl_object_id($proof)] = true;
                 }
 
                 $secure =
@@ -211,7 +212,7 @@ final readonly class SecureResolver implements ResolverInterface
 
         $uncheckedProofs = array_filter(
             $proofs,
-            static fn(RecordInterface $r): bool => !isset($verifiedAuthority[AnswerRrsets::id($r->name, $r->kind)]),
+            static fn(RecordInterface $r): bool => !isset($verifiedAuthority[spl_object_id($r)]),
         );
         if (!$negative && $uncheckedProofs !== []) {
             [$authoritySecure] = $this->verifyAuthority(
@@ -270,7 +271,7 @@ final readonly class SecureResolver implements ResolverInterface
     /**
      * Validate a negative response (NXDOMAIN or NODATA) using NSEC/NSEC3 proofs.
      *
-     * @param array<string, true> $verifiedAuthority Proof RRsets checked for earlier wildcard aliases.
+     * @param array<int, true> $verifiedAuthority Object ids of the proofs checked for earlier wildcard aliases.
      * @param bool $areAliasesSecure Whether the zones of all earlier aliases are signed.
      *
      * @throws RuntimeException If a DNS query fails due to a transport or encoding error.
@@ -342,7 +343,7 @@ final readonly class SecureResolver implements ResolverInterface
      * After an insecure alias, such as one from a wildcard in a zone with NSEC3 Opt-Out, the response is not authenticated
      * in any case, and the proofs of the alias's zone can stay unchecked.
      *
-     * @param array<string, true> $verifiedAuthority Proof RRsets checked for earlier wildcard aliases.
+     * @param array<int, true> $verifiedAuthority Object ids of the proofs checked for earlier wildcard aliases.
      * @param bool $areAliasesSecure Whether the zones of all earlier aliases are signed.
      *
      * @return array{bool, list<RecordInterface>} Whether the zone is secure, and its verified proofs.
@@ -371,11 +372,11 @@ final readonly class SecureResolver implements ResolverInterface
 
         $proofs = self::verifyZoneProofs($response, $result->keys);
         foreach ($proofs as $proof) {
-            $verifiedAuthority[AnswerRrsets::id($proof->name, $proof->kind)] = true;
+            $verifiedAuthority[spl_object_id($proof)] = true;
         }
 
         foreach (self::proofRecords($response->authority) as $proof) {
-            if ($areAliasesSecure && !isset($verifiedAuthority[AnswerRrsets::id($proof->name, $proof->kind)])) {
+            if ($areAliasesSecure && !isset($verifiedAuthority[spl_object_id($proof)])) {
                 throw SignatureFailedException::forRRSIG($proof->kind->name);
             }
         }
@@ -423,7 +424,7 @@ final readonly class SecureResolver implements ResolverInterface
         $rrsets = [];
         foreach (self::proofRecords($response->authority) as $proof) {
             $id = AnswerRrsets::id($proof->name, $proof->kind);
-            if (isset($ids[$id])) {
+            if (isset($ids[$id]) && NSECProofValidator::isFromZone($proof, $dnskeys[0]->name ?? '.')) {
                 $rrsets[$id][] = $proof;
             }
         }
