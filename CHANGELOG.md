@@ -5,6 +5,7 @@
 ### fixes
 
 - fix(str): repeat a multibyte `$padString` from its start in `Str\pad_left()`; `Str\pad_left('x', 4, 'äb')` returned `ääbx` in place of `äbäx`
+- fix(iri): require `php-standard-library/punycode` 6.5 or later; with an older version, `IRI::toURI()` still encoded an internationalized host in the internal encoding
 
 ## 6.5.0
 
