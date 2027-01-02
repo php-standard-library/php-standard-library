@@ -55,19 +55,11 @@ function pad_left(
         }
     }
 
-    $padLength = namespace\length($padString, $encoding);
-    do {
-        $length = namespace\length($string, $encoding);
-        $remaining = $totalLength - $length;
-        if ($remaining <= 0) {
-            return $string;
-        }
+    $remaining = $totalLength - namespace\length($string, $encoding);
+    if ($remaining <= 0) {
+        return $string;
+    }
 
-        if ($remaining <= $padLength) {
-            $padString = namespace\slice($padString, 0, $remaining, $encoding);
-            $padLength = $remaining;
-        }
-
-        $string = $padString . $string;
-    } while (true);
+    // The pad string repeats from its start, so only its last repetition is cut short.
+    return namespace\pad_right('', $remaining, $padString, $encoding) . $string;
 }

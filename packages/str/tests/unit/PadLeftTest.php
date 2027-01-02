@@ -23,6 +23,8 @@ final class PadLeftTest extends TestCase
             ['Aaaay',    'aaay',  5, 'A'],
             ['Yeet',     'eet',   4, 'Yeeeee'],
             ['ممممرحبا', 'مرحبا', 8, 'م'],
+            ['äbäx',     'x',     4, 'äb'],
+            ['äbcäbx',   'x',     6, 'äbc'],
         ];
     }
 }

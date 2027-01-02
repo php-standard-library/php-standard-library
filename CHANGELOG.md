@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.5.1
+
+### fixes
+
+- fix(str): repeat a multibyte `$padString` from its start in `Str\pad_left()`; `Str\pad_left('x', 4, 'äb')` returned `ääbx` in place of `äbäx`
+
 ## 6.5.0
 
 ### security
